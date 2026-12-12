@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noesis Studio — Hydra Music Recorder</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #08090d;
+      --panel: #0f1118;
+      --panel-2: #141722;
+      --line: #232838;
+      --text: #e8ecf7;
+      --muted: #8b93a7;
+      --accent: #37e0b0;
+      --accent-2: #6c8cff;
+      --danger: #ff4d6d;
+      --warn: #ffb84d;
+      --radius: 14px;
+      --sidebar: 290px;
+      --inspector: 400px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+    body {
+      display: grid;
+      grid-template-columns: var(--sidebar) 1fr var(--inspector);
+      grid-template-rows: 52px 1fr 76px;
+      grid-template-areas:
+        "top top top"
+        "scenes stage inspector"
+        "transport transport transport";
+      height: 100vh;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+    }
+    button {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s, transform .1s;
+    }
+    button:hover { border-color: var(--accent); }
+    button:active { transform: translateY(1px); }
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: 0;
+      color: #04110d;
+      font-weight: 700;
+    }
+    button.danger { border-color: var(--danger); color: #ffd7de; }
+    button.ghost { background: transparent; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+
+    /* ---------- top bar ---------- */
+    #topbar {
+      grid-area: top;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 18px;
+      background: linear-gradient(180deg, #0d0f16, #0a0b10);
+      border-bottom: 1px solid var(--line);
+      z-index: 20;
+    }
+    #brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    #brand .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+    }
+    #brand small {
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: .02em;
+      margin-left: 6px;
+    }
+    #top-status {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+    }
+    #bmc-btn {
+      text-decoration: none;
+      color: var(--text);
+      gap: 6px;
+      font-weight: 600;
+    }
+    #bmc-btn:hover { border-color: var(--accent); color: var(--accent); }
+    #bmc-btn svg { flex: none; }
+    .pill .led {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--muted);
+    }
+    .pill.live .led { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .pill.rec .led { background: var(--danger); box-shadow: 0 0 10px var(--danger); animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
+
+    /* ---------- scenes sidebar ---------- */
+    #scenes {
+      grid-area: scenes;
+      background: linear-gradient(180deg, #10121a, #0b0d14);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .panel-head {
+      padding: 14px 14px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .panel-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    #scene-fold-btn {
+      width: 28px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    #scene-fold-btn:hover { color: var(--text); border-color: var(--accent); }
+    #scene-fold-btn svg { display: block; }
+    .panel-title {
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    #scene-search {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 11px;
+      outline: none;
+    }
+    #scene-search:focus { border-color: var(--accent); }
+    #scene-list {
+      list-style: none;
+      margin: 0;
+      padding: 4px 8px 12px;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
+    }
+    .scene-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      margin-bottom: 4px;
+    }
+    .scene-item:hover { background: var(--panel-2); }
+    .scene-item.active {
+      background: linear-gradient(135deg, rgba(55,224,176,.14), rgba(108,140,255,.14));
+      border-color: rgba(55,224,176,.45);
+    }
+    .scene-item .thumb {
+      width: 42px; height: 42px; border-radius: 8px;
+      background: radial-gradient(circle at 30% 30%, #2a3550, #10131c 70%);
+      border: 1px solid var(--line);
+      flex: none;
+      display: grid; place-items: center;
+      font-size: 10px; color: var(--muted);
+      overflow: hidden;
+    }
+    .scene-item .thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .scene-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px 7px;
+      margin: 8px 2px 3px;
+      list-style: none;
+      cursor: pointer;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      user-select: none;
+    }
+    .scene-group:hover { background: var(--panel-2); color: var(--text); }
+    .scene-group-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .scene-group-count {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 1px 7px;
+      font-size: 9.5px;
+      letter-spacing: 0;
+    }
+    .scene-group-chevron { font-size: 10px; }
+    .scene-item.active .thumb {
+      background: radial-gradient(circle at 30% 30%, var(--accent), #0b2a22 70%);
+      color: #04110d;
+    }
+    .scene-meta { min-width: 0; }
+    .scene-name {
+      font-size: 13px; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .scene-tags {
+      font-size: 10.5px; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sidebar-actions {
+      padding: 10px 14px 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 8px;
+    }
+    .sidebar-actions button { flex: 1; }
+
+    /* ---------- stage ---------- */
+    #stage {
+      grid-area: stage;
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    #hydra-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #stage.onset-click #hydra-canvas { cursor: crosshair; }
+    #stage-overlay {
+      position: absolute;
+      inset: auto 16px 16px 16px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+    #stage-overlay .badge {
+      pointer-events: auto;
+      background: rgba(8,9,13,.72);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    #stage-overlay .badge b { color: var(--text); font-weight: 600; }
+    #stage-hint {
+      position: absolute;
+      top: 14px; left: 16px;
+      background: rgba(8,9,13,.72);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      backdrop-filter: blur(8px);
+    }
+    #stage-hint kbd {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: monospace;
+      color: var(--text);
+    }
+
+    /* ---------- inspector ---------- */
+    #inspector {
+      grid-area: inspector;
+      background: linear-gradient(180deg, #10121a, #0b0d14);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    #tabs {
+      display: flex;
+      border-bottom: 1px solid var(--line);
+      padding: 8px 8px 0;
+      gap: 4px;
+    }
+    .tab {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      padding: 9px 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .tab.active { color: var(--text); border-bottom-color: var(--accent); }
+    .tab-panel {
+      display: none;
+      overflow-y: auto;
+      padding: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+    .tab-panel.active { display: block; }
+    #tab-audio.active {
+      display: grid;
+      grid-template-rows: repeat(4, auto) minmax(80px, 1fr);
+      gap: 10px;
+      overflow-y: auto;
+      padding: 12px;
+    }
+    #tab-audio .group { margin-bottom: 0; }
+    #tab-audio .group-title { margin-bottom: 6px; }
+    #tab-audio .row { margin-bottom: 6px; gap: 6px; }
+    #tab-audio .row > button { min-width: 0; padding: 7px 8px; font-size: 11.5px; }
+
+    #tab-audio .file-label { padding: 7px 9px; font-size: 11.5px; }
+    #tab-audio .control { margin-bottom: 0; gap: 6px 8px; }
+    #engine-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 14px;
+    }
+    #engine-controls > .group-title,
+    #engine-controls > .preset-row { grid-column: 1 / -1; }
+    #engine-controls .control { margin-bottom: 0; gap: 6px 8px; }
+    #engine-controls .control label {
+      font-size: 10.5px;
+      color: #c7d0e2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #engine-controls .control output { font-size: 9.5px; }
+    #engine-controls .control:hover { background: rgba(55, 224, 176, .045); border-radius: 6px; }
+    #engine-controls .control.check { grid-template-columns: 1fr auto; }
+    #engine-controls .control input[type="range"] { height: 8px; }
+    #engine-controls .control input[type="number"],
+    #engine-controls .control select { padding: 4px 6px; font-size: 10px; }
+    @media (max-height: 940px) {
+      #tab-audio.active { gap: 7px; padding: 9px; }
+      #tab-audio .group-title { margin-bottom: 4px; font-size: 10px; }
+      #tab-audio .row { margin-bottom: 4px; }
+      #tab-audio .row > button, #tab-audio .file-label { padding: 6px 8px; font-size: 11px; }
+      #spectrum-canvas, #wave-canvas { min-height: 58px; }
+      .preset-btn { padding: 5px 4px; font-size: 9.5px; }
+    }
+    @media (max-height: 840px) {
+      #tab-audio.active { gap: 6px; padding: 8px; }
+      #engine-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 12px; }
+      #engine-controls .control { gap: 6px 7px; }
+      #engine-controls .control label { font-size: 9px; }
+      #engine-controls .control output { font-size: 8.5px; }
+      #engine-controls .control input[type="range"] { height: 5px; }
+      #spectrum-canvas, #wave-canvas { min-height: 80px; }
+    }
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .preset-btn {
+      padding: 6px 5px;
+      font-size: 10px;
+      border-radius: 7px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .preset-btn:hover { color: var(--text); border-color: var(--accent); }
+    .preset-btn.active {
+      color: #04110d;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      font-weight: 700;
+    }
+    #perf-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+    }
+    #perf-controls > .group-title { grid-column: 1 / -1; }
+    #perf-controls .control { margin-bottom: 0; }
+    #tab-audio .canvases {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      min-height: 0;
+    }
+    #spectrum-canvas, #wave-canvas {
+      height: 100%;
+      min-height: 80px;
+      margin-bottom: 0;
+    }
+    .group {
+      margin-bottom: 18px;
+    }
+    .group-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+    .group-title::before {
+      content: "";
+      width: 14px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+      opacity: .8;
+      flex: none;
+    }
+    .control {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 9px 10px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .control label { font-size: 12px; color: var(--text); }
+    .control output {
+      font-size: 11.5px;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .control input[type="range"] {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 4px;
+      background: #1a1f2c;
+      border: 1px solid #2a3145;
+      outline: none;
+      cursor: pointer;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input[type="range"]:hover {
+      border-color: #3a4560;
+      box-shadow: 0 0 0 3px rgba(55, 224, 176, .08);
+    }
+    input[type="range"]:focus-visible {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(55, 224, 176, .18);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--accent);
+      border: 1px solid #0b0d13;
+      box-shadow: 0 0 0 1px rgba(55, 224, 176, .4), 0 1px 5px rgba(0, 0, 0, .35);
+      cursor: grab;
+      transition: transform .12s, box-shadow .12s;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--accent);
+      border: 1px solid #0b0d13;
+      box-shadow: 0 0 0 1px rgba(55, 224, 176, .4), 0 1px 5px rgba(0, 0, 0, .35);
+      cursor: grab;
+    }
+    input[type="range"]:hover::-webkit-slider-thumb {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 2px rgba(55, 224, 176, .45), 0 2px 8px rgba(0, 0, 0, .5);
+    }
+    input[type="range"]:hover::-moz-range-thumb {
+      box-shadow: 0 0 0 2px rgba(55, 224, 176, .45), 0 2px 8px rgba(0, 0, 0, .5);
+    }
+    input[type="range"]:active::-webkit-slider-thumb { cursor: grabbing; }
+    input[type="range"]:active::-moz-range-thumb { cursor: grabbing; }
+    .control input[type="number"],
+    .control input[type="text"],
+    .control select {
+      grid-column: 1 / -1;
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .control input:focus, .control select:focus { outline: 1px solid var(--accent); }
+    .control.check {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+    }
+    .control.check input { accent-color: var(--accent); width: 16px; height: 16px; }
+    #tab-visual .row > button { min-width: 0; padding: 7px 8px; font-size: 11.5px; }
+    #code-editor {
+      width: 100%;
+      min-height: 320px;
+      background: #070810;
+      color: #cfe6ff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      resize: vertical;
+      tab-size: 2;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .row > button { flex: 1; min-width: 110px; }
+    .code-status {
+      font-size: 11.5px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--muted);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .code-status.error { border-color: rgba(255,77,109,.5); color: #ffb3c1; }
+    .code-status.ok { border-color: rgba(55,224,176,.5); color: #9ff0d8; }
+
+    /* meters */
+    .meters { display: flex; flex-direction: column; gap: 9px; }
+    .meter-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 46px;
+      gap: 8px;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .meter-track {
+      height: 7px;
+      border-radius: 99px;
+      background: #1a1f2c;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      transition: width .06s linear;
+    }
+    .meter-val {
+      text-align: right;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    #spectrum-canvas, #wave-canvas {
+      width: 100%;
+      height: 120px;
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #05060b;
+      margin-bottom: 12px;
+    }
+    #chroma-canvas {
+      width: 100%;
+      height: 80px;
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #05060b;
+      margin-bottom: 14px;
+    }
+
+    /* ---------- transport ---------- */
+    #transport {
+      grid-area: transport;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      background: linear-gradient(0deg, #0b0c12, #0d0f16);
+      border-top: 1px solid var(--line);
+      z-index: 20;
+    }
+    #transport .transport-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    #play-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: 0;
+      color: #04110d;
+      font-weight: 800;
+      flex: none;
+    }
+    #time-label {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 104px;
+      text-align: center;
+    }
+    #seek {
+      flex: 1;
+      accent-color: var(--accent);
+      min-width: 80px;
+    }
+    #volume {
+      width: 90px;
+      accent-color: var(--accent);
+    }
+    .onset-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--panel-2);
+      cursor: pointer;
+      user-select: none;
+    }
+    .onset-toggle:hover { border-color: var(--accent); }
+    .onset-copy {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .onset-copy svg { flex: none; color: var(--accent); }
+    .onset-copy strong { display: block; font-size: 11.5px; font-weight: 600; }
+    .onset-copy small { display: block; margin-top: 1px; font-size: 10px; color: var(--muted); }
+    .onset-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+    .onset-switch {
+      position: relative;
+      width: 34px;
+      height: 20px;
+      flex: none;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: #0a0c12;
+      transition: background .15s, border-color .15s;
+    }
+    .onset-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #6b7488;
+      transition: left .15s, background .15s;
+    }
+    .onset-toggle input:checked + .onset-switch {
+      border-color: var(--accent);
+      background: rgba(55, 224, 176, .18);
+    }
+    .onset-toggle input:checked + .onset-switch::after {
+      left: 16px;
+      background: var(--accent);
+    }
+    .onset-toggle input:focus-visible + .onset-switch {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .onset-hint {
+      margin: 6px 2px 0;
+      font-size: 10.5px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    #transport .sep {
+      width: 1px;
+      height: 30px;
+      background: var(--line);
+      flex: none;
+    }
+    #audio-file { display: none; }
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .file-label:hover { border-color: var(--accent); }
+    #record-btn.recording {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 92px;
+      max-width: 420px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text);
+      box-shadow: 0 16px 40px rgba(0,0,0,.5);
+      opacity: 0;
+      transform: translate(-50%, 8px);
+      transition: opacity .2s, transform .2s;
+      pointer-events: none;
+      z-index: 100;
+      white-space: pre-wrap;
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    #toast.error { border-left-color: var(--danger); }
+
+    /* hide UI with R */
+    body.chrome-hidden #scenes,
+    body.chrome-hidden #inspector,
+    body.chrome-hidden #transport,
+    body.chrome-hidden #topbar,
+    body.chrome-hidden #stage-overlay,
+    body.chrome-hidden #stage-hint {
+      display: none !important;
+    }
+    body.chrome-hidden {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+      grid-template-areas: "stage";
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb { background: #232a3d; border-radius: 99px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+
+    @media (max-width: 1180px) {
+      :root { --sidebar: 230px; --inspector: 320px; }
+    }
+    @media (max-width: 900px) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-rows: 52px 46vh 1fr 76px;
+        grid-template-areas: "top" "stage" "scenes" "transport";
+      }
+      #inspector { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header id="topbar">
+    <div id="brand">
+      <span class="dot"></span>
+      NOESIS STUDIO
+      <small>hydra music recorder · v2.2</small>
+    </div>
+    <div id="top-status">
+      <a id="bmc-btn" class="pill" href="https://www.buymeacoffee.com/agarnung" target="_blank" rel="noopener noreferrer" title="Invítame a un café (Buy Me a Coffee)">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M17 9h2.5a2.5 2.5 0 0 1 0 5H17M4 21h13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        BMC
+      </a>
+      <span class="pill" id="pill-audio" title="Estado del motor de audio"><span class="led"></span><span id="audio-state">sin audio</span></span>
+      <span class="pill" id="pill-live" title="Entrada en vivo (micrófono o tarjeta)"><span class="led"></span><span>live</span></span>
+      <span class="pill" id="pill-rec" title="Grabación de audio + vídeo"><span class="led"></span><span>rec</span></span>
+      <span id="fps-label">-- fps</span>
+    </div>
+  </header>
+
+  <aside id="scenes">
+    <div class="panel-head">
+      <div class="panel-head-row">
+        <div class="panel-title">Escenas</div>
+        <button type="button" id="scene-fold-btn" title="Replegar / desplegar todas las carpetas" aria-label="Replegar o desplegar todas las carpetas" aria-pressed="false">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M4 6l4-4 4 4M4 10l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <input id="scene-search" type="search" placeholder="Buscar escena…" title="Filtra por título, carpeta, id o etiqueta" />
+    </div>
+    <ul id="scene-list"></ul>
+    <div class="sidebar-actions">
+      <button type="button" id="scene-import-btn" title="Importa una escena JSON exportada">Importar JSON</button>
+      <input id="scene-import" type="file" accept="application/json,.json" hidden title="Archivo JSON de escena" />
+    </div>
+  </aside>
+
+  <main id="stage">
+    <canvas id="hydra-canvas"></canvas>
+    <div id="stage-hint">
+      <kbd>R</kbd> ocultar UI · <kbd>Espacio</kbd> play/pausa · <kbd>Ctrl</kbd>+<kbd>S</kbd> guardar · <kbd>P</kbd> PNG
+    </div>
+    <div id="stage-overlay">
+      <span class="badge" id="badge-scene" title="Escena activa">sin escena</span>
+      <span class="badge" id="badge-audio" title="Estado del audio">sin audio</span>
+      <span class="badge" id="badge-fps" title="Fotogramas por segundo del render">-- fps</span>
+    </div>
+  </main>
+
+  <aside id="inspector">
+    <div id="tabs">
+      <button type="button" class="tab active" data-tab="tab-audio" title="Entrada, motor, suavizado y espectro">Audio</button>
+      <button type="button" class="tab" data-tab="tab-visual" title="Código Hydra y parámetros de la escena">Visual</button>
+      <button type="button" class="tab" data-tab="tab-scene" title="Título, audio y exportación de la escena">Escena</button>
+      <button type="button" class="tab" data-tab="tab-hud" title="Medidores de bandas, onset, pitch y croma">HUD</button>
+    </div>
+
+    <section class="tab-panel active" id="tab-audio">
+      <div class="group">
+        <div class="group-title">Entrada</div>
+        <div class="row">
+          <label class="file-label" for="audio-file" title="Carga un archivo de audio local para analizarlo">Cargar audio</label>
+          <input id="audio-file" type="file" accept="audio/*" title="Archivo de audio local" />
+          <button type="button" id="live-btn" title="Captura micrófono con supresión de ruido y compresor">Micrófono / live</button>
+        </div>
+        <div class="control">
+          <label for="audio-url">URL de audio</label>
+          <output></output>
+          <input id="audio-url" type="text" placeholder="https://… o ./cancion.wav" title="URL de audio remoto o ruta local; pulsa Enter para aplicar" />
+        </div>
+      </div>
+      <div class="group">
+        <div class="group-title">Onsets</div>
+        <label class="onset-toggle" for="onset-click">
+          <span class="onset-copy">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M5 3l14 8-6 1.5L10 19 5 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M12.5 12.5l2.8 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span>
+              <strong>Onsets por clic</strong>
+              <small id="onset-state">Audio</small>
+            </span>
+          </span>
+          <input id="onset-click" type="checkbox" aria-label="Usar el clic izquierdo como único origen de onsets">
+          <span class="onset-switch" aria-hidden="true"></span>
+        </label>
+        <p class="onset-hint" id="onset-hint">Desactivado: onsets del audio. Activado: el clic izquierdo es el único origen; las bandas siguen viniendo del audio.</p>
+      </div>
+      <div class="group" id="engine-controls">
+        <div class="group-title">Motor</div>
+        <div class="preset-row" id="preset-row"></div>
+      </div>
+      <div class="group" id="perf-controls">
+        <div class="group-title">Rendimiento</div>
+      </div>
+      <div class="group">
+        <div class="group-title" title="Espectro CQT y forma de onda en tiempo real">Espectro CQT + onda</div>
+        <div class="canvases">
+          <canvas id="spectrum-canvas" width="640" height="240" title="Espectro CQT (frecuencia logarítmica)"></canvas>
+          <canvas id="wave-canvas" width="640" height="240" title="Forma de onda en el dominio del tiempo"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-visual">
+      <div class="group">
+        <div class="group-title">Código del patch</div>
+        <div class="row">
+          <button type="button" class="primary" id="apply-code" title="Evalúa el código Hydra actual (Ctrl+Enter)">Aplicar (Ctrl+Enter)</button>
+          <button type="button" id="reload-scene" title="Vuelve a cargar el código guardado de la escena">Recargar</button>
+          <button type="button" id="export-code" title="Descarga el código Hydra actual como archivo .js">Exportar patch</button>
+          <button type="button" id="import-patch" title="Carga un archivo .js en el editor y lo aplica">Importar patch</button>
+          <input id="patch-import" type="file" accept=".js,text/javascript" hidden title="Archivo de patch Hydra (.js)" />
+        </div>
+        <div class="code-status" id="code-status">Listo.</div>
+        <textarea id="code-editor" spellcheck="false" placeholder="// Selecciona una escena o escribe un patch de Hydra…"></textarea>
+      </div>
+      <div class="group" id="scene-params">
+        <div class="group-title">Parámetros de escena</div>
+        <div id="params-container" class="params"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-scene">
+      <div class="group">
+        <div class="group-title">Escena</div>
+        <div class="row">
+          <button type="button" id="save-scene" title="Descarga la escena actual como JSON (Ctrl+S)">Descargar escena</button>
+        </div>
+        <div class="control">
+          <label for="scene-title">Título</label>
+          <output></output>
+          <input id="scene-title" type="text" title="Título visible en la lista de escenas" />
+        </div>
+        <div class="control">
+          <label for="scene-audio">Audio de la escena</label>
+          <output></output>
+          <input id="scene-audio" type="text" placeholder="cancion.wav" title="Audio asociado a esta escena" />
+        </div>
+        <div class="control">
+          <label for="scene-tags">Tags</label>
+          <output></output>
+          <input id="scene-tags" type="text" placeholder="bass, feedback, ambient" />
+        </div>
+        <div class="code-status" id="scene-status">Selecciona una escena.</div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-hud">
+      <div class="group">
+        <div class="group-title">Señales</div>
+        <div class="meters" id="meters"></div>
+      </div>
+      <div class="group">
+        <div class="group-title">Croma / tonalidad</div>
+        <canvas id="chroma-canvas" width="640" height="160"></canvas>
+        <div class="group-title">Diagnóstico</div>
+        <div class="meters" id="diagnostics"></div>
+      </div>
+    </section>
+  </aside>
+
+  <footer id="transport">
+    <div class="transport-main">
+      <button type="button" id="play-btn" title="Play / Pause (Espacio)">▶</button>
+      <span id="time-label" title="Tiempo actual / duración">0:00 / 0:00</span>
+      <input id="seek" type="range" min="0" max="1000" value="0" />
+      <input id="volume" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volumen de reproducción" title="Volumen de reproducción" />
+    </div>
+    <span class="sep"></span>
+    <button type="button" id="snapshot-btn" title="Descargar fotograma (P)">PNG</button>
+    <button type="button" id="record-btn" class="danger">Grabar</button>
+    <span id="record-state" class="badge" style="background:transparent;border:0;color:var(--muted)">listo</span>
+  </footer>
+
+  <div id="toast"></div>
+
+  <audio id="main-audio" preload="auto"></audio>
+
+  <script src="https://unpkg.com/hydra-synth@1.4.0"></script>
+  <script src="./src/dsp/fft.js?v=2.2"></script>
+  <script src="./src/dsp/cqt.js?v=2.2"></script>
+  <script src="./src/dsp/wavelet.js?v=2.2"></script>
+  <script src="./src/dsp/pitch.js?v=2.2"></script>
+  <script src="./src/dsp/onset.js?v=2.2"></script>
+  <script src="./src/dsp/tempo.js?v=2.2"></script>
+  <script src="./src/dsp/chroma.js?v=2.2"></script>
+  <script src="./src/audio/features.js?v=2.2"></script>
+  <script src="./src/audio/engine.js?v=2.2"></script>
+  <script src="./src/compat/legacy.js?v=2.2"></script>
+  <script src="./src/scene/runtime.js?v=2.2"></script>
+  <script src="./src/ui/studio.js?v=2.2"></script>
+</body>
+</html>
