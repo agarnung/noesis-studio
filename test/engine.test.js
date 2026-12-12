@@ -45,6 +45,20 @@ test("manual onset mode ignores the audio onset even without a click", () => {
   engine.dispose();
 });
 
+test("manual onset mode neutralizes the rest of the audio features", () => {
+  const engine = new AudioEngine();
+  engine.setOnsetSource("manual");
+  engine.triggerOnset(0);
+  const features = engine._manualFeatures(1 / 60);
+  assert.equal(features.bands.bass, 0);
+  assert.equal(features.rawBands.high, 0);
+  assert.equal(features.rmsNorm, 0);
+  assert.equal(features.tone, 0.5);
+  assert.ok(features.onset.value > 0.9, `onset ${features.onset.value}`);
+  assert.equal(features.wavelet.transient, features.onset.value);
+  engine.dispose();
+});
+
 test("audio onset mode ignores manual clicks and keeps the audio onset", () => {
   const engine = new AudioEngine();
   const audio = { value: 0.35, kick: 0.35, snare: 0, hat: 0, voice: 0, activity: 0.35 };
