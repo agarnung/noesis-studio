@@ -332,27 +332,30 @@ Agudos mejor en agudos.
 24
 00:15:08,230 --> 00:16:13,678
 Los números antes y después no son una impresión. En
-la prueba controlada, Equilibrado pasa de noventa y
-siete coma tres por ciento de escenas con respuesta
-clara al bajo, y en la prueba real baja a noventa y
-tres por ciento, que es normal porque el visual tiene
-su propia animación. El motor sigue la envolvente del
-bajo con una correlación de cero coma ocho cuatro. El
-jitter estático baja a cero coma cero cero seis y no
-hay ningún fade permanente. La latencia mediana es de
-ochenta y tres milisegundos. Graves mejora la
-respuesta controlada al bajo de cero coma cero seis
-siete a cero coma cero siete cero, y Agudos mejora la
-correlación de agudos de cero coma veintiuno a cero
-coma treinta y tres. En escenas concretas, Gradiente
-sube de cero coma veinticuatro a cero coma cuarenta y
-ocho con Equilibrado y de menos cero coma cero uno a
-cero coma veintiuno con Graves; Pulso sube de cero
-coma veintiocho a cero coma cuarenta y siete; Esfera
-de cero coma trece a cero coma diecinueve; Saudade de
-cero coma treinta y ocho a cero coma cincuenta y
-siete; y Soft bloom de cero coma cero dos a cero coma
-treinta.
+la prueba controlada, Equilibrado llega al cien por
+ciento de escenas con respuesta clara al bajo, y en la
+prueba real baja a noventa y tres coma tres por
+ciento, que es normal porque el visual tiene su propia
+animación. El motor sigue la envolvente del bajo con
+una correlación de cero coma ocho cero siete. El
+jitter estático baja a cero coma cero cero seis siete
+y no hay ningún fade permanente. La latencia mediana
+es de ochenta y tres milisegundos. Graves mejora la
+respuesta controlada al bajo de cero coma cero siete
+dos nueve a cero coma cero ocho uno nueve, y Agudos
+mejora la correlación de agudos de cero coma veinte a
+cero coma treinta y dos. También estabilizamos las
+escenas de feedback: Vórtice, Hilos de seda, Aurora,
+Anástrofe, Quiasmo, Motivo demoníaco y t10 ghost ya no
+se van a negro con audio genérico. En escenas
+concretas, Gradiente sube de cero coma veinticuatro a
+cero coma cuarenta y ocho con Equilibrado y de menos
+cero coma cero uno a cero coma veintiuno con Graves;
+Pulso sube de cero coma veintiocho a cero coma
+cuarenta y siete; Esfera de cero coma trece a cero
+coma diecinueve; Saudade de cero coma treinta y ocho a
+cero coma cincuenta y siete; y Soft bloom de cero coma
+cero dos a cero coma treinta.
 
 25
 00:16:14,328 --> 00:17:02,592
@@ -409,20 +412,22 @@ mirar.
 
 28
 00:18:36,966 --> 00:19:24,318
-No solo probamos visualmente. Hay cuarenta y tres
+No solo probamos visualmente. Hay cuarenta y cinco
 tests de DSP, motor, escenas y compatibilidad. Hay un
 comprobador que carga las setenta y cinco escenas y
 compara silencio contra una nota grave y una aguda;
-ahora pasan setenta y cinco de setenta y cinco. Además
-hay un benchmark de escenas en sincronía con stems de
-Demucs que mide correlación, cobertura, jitter, fades
-y latencia. El benchmark del DSP ronda los tres
-milisegundos por frame en este equipo, aunque el FPS
-real depende de la GPU, del canvas y de la resolución.
-También probamos que los nombres antiguos sigan
-funcionando: f infra, f bajo, impulse, ENGINE y BASS
-STATE. No todo es perfecto, pero lo que decimos que
-funciona tiene una prueba detrás.
+ahora pasan setenta y cinco de setenta y cinco; y el
+benchmark incluye una comprobación de que ninguna
+escena quede mayoritariamente negra con audio real.
+Además hay un benchmark de escenas en sincronía con
+stems de Demucs que mide correlación, cobertura,
+jitter, fades y latencia. El benchmark del DSP ronda
+los tres milisegundos por frame en este equipo, aunque
+el FPS real depende de la GPU, del canvas y de la
+resolución. También probamos que los nombres antiguos
+sigan funcionando: f infra, f bajo, impulse, ENGINE y
+BASS STATE. No todo es perfecto, pero lo que decimos
+que funciona tiene una prueba detrás.
 
 29
 00:19:24,968 --> 00:20:03,560
@@ -433,7 +438,8 @@ mejor: más pistas, más métricas y una línea base en
 JSON para detectar regresiones. También queremos AGC
 en CQT, medir latencia y CPU del worker, y seguir
 abriendo escenas y formatos. Noesis Studio es abierto:
-puedes usar las escenas, cambiar el código y adaptar
-el motor. La idea no es que el visual mande sobre la
+licencia GPL-3.0, modal de autoría y enlaces, y puedes
+usar las escenas, cambiar el código y adaptar el
+motor. La idea no es que el visual mande sobre la
 música, sino que la escucha. El bajo sigue sonando; el
 visual solo lo acompaña.
