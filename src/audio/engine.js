@@ -309,39 +309,46 @@
 
     _manualFeatures(dt) {
       const m = this.manualOnset;
-      const zero = {
-        sub: 0, bass: 0, lowMid: 0, mid: 0, highMid: 0, high: 0, air: 0
+      const hit = Math.max(0, Math.min(1, m.value));
+      const bands = {
+        sub: hit,
+        bass: hit,
+        lowMid: hit * 0.85,
+        mid: hit * 0.75,
+        highMid: hit * 0.6,
+        high: hit * 0.5,
+        air: hit * 0.35
       };
       const base = emptyFeatures();
       const sampleRate = this.audioCtx ? this.audioCtx.sampleRate : 44100;
       return Object.assign(base, {
         time: nowMs() / 1000,
-        rms: 0,
-        peak: 0,
-        rmsNorm: 0,
-        zcr: 0,
-        centroidHz: 0,
-        flatness: 0,
+        rms: hit * 0.8,
+        peak: hit,
+        rmsNorm: hit * 0.8,
+        zcr: hit * 0.2,
+        centroidHz: 220 + hit * 3800,
+        flatness: 0.2 + hit * 0.5,
         tone: 0.5,
-        pitchHz: 0,
-        bands: zero,
-        rawBands: zero,
+        pitchHz: 55 * Math.pow(2, hit * 2.5),
+        bands,
+        rawBands: bands,
         cqt: null,
         cqtBands: null,
-        cqtPeakHz: 0,
-        wavelet: { dwt: null, cwt: null, transient: m.value },
+        cqtPeakHz: 55 * Math.pow(2, hit * 2.5),
+        wavelet: { dwt: null, cwt: null, transient: hit },
         onset: {
-          value: m.value,
-          flux: m.value,
-          bass: m.kick,
-          kick: m.kick,
-          snare: m.snare,
-          hat: m.hat,
-          voice: m.value * 0.5,
-          activity: m.value,
-          transient: m.value
+          value: hit,
+          flux: hit,
+          bass: hit,
+          kick: hit,
+          snare: 0,
+          hat: 0,
+          voice: hit * 0.5,
+          activity: hit,
+          transient: hit
         },
-        tempo: { bpm: 0, confidence: 0, beat: 0, interval: 0, phase: 0 },
+        tempo: { bpm: 0, confidence: 0, beat: hit, interval: 0, phase: 0 },
         chroma: null,
         key: null,
         spectrum: new Float32Array(0),
@@ -369,6 +376,7 @@
           const message = event.data || {};
           if (message.type === "features") {
             this._workerPending = Math.max(0, this._workerPending - 1);
+            if (this.onsetSource === "manual") return;
             const features = message.features;
             if (!features) return;
             try {
