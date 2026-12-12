@@ -7,6 +7,7 @@ AUDIO="sosiego.wav"
 # Uso:
 #   ./scripts/serve.sh                    → record, audio por defecto
 #   ./scripts/serve.sh live               → modo tiempo real (live.html)
+#   ./scripts/serve.sh studio             → editor unificado (studio.html)
 #   ./scripts/serve.sh mi.wav             → record con archivo (compatibilidad)
 #   ./scripts/serve.sh record mi.wav      → explícito
 #   OPEN_LIVE_BROWSER=1 ./scripts/serve.sh live → intenta abrir el navegador
@@ -17,10 +18,17 @@ if [ "${1:-}" = "live" ]; then
 elif [ "${1:-}" = "record" ]; then
   MODE=record
   shift
+elif [ "${1:-}" = "studio" ]; then
+  MODE=studio
+  shift
 fi
 
 if [ -n "${1:-}" ]; then
   AUDIO="$1"
+fi
+
+if [ "$MODE" = "studio" ]; then
+  PORT=8124
 fi
 
 cleanup() {
@@ -41,10 +49,10 @@ if [ -n "$OCUPADO" ]; then
   sleep 1
 fi
 
-if [ "$MODE" = "live" ]; then
-  echo "// Configuración generada por serve.sh (modo live)" > audio-config.js
+if [ "$MODE" = "live" ] || [ "$MODE" = "studio" ]; then
+  echo "// Configuración generada por serve.sh (modo $MODE)" > audio-config.js
   echo 'window.AUDIO_FILE = "";' >> audio-config.js
-  echo "✅ Modo live (sin archivo de audio fijo)"
+  echo "✅ Modo $MODE (sin archivo de audio fijo)"
 else
   echo "// Configuración de audio generada por serve.sh" > audio-config.js
   echo "window.AUDIO_FILE = \"$AUDIO\";" >> audio-config.js
@@ -52,12 +60,27 @@ else
 fi
 
 echo "🚀 Iniciando servidor en http://localhost:$PORT/ ..."
-python3 -m http.server "$PORT" &
+python3 scripts/static_server.py "$PORT" &
 PYTHON_PID=$!
 echo "[i] PID del servidor: $PYTHON_PID"
 echo ""
 
-if [ "$MODE" = "live" ]; then
+if [ "$MODE" = "studio" ]; then
+  echo "🎛️  Modo STUDIO: abre en el navegador:"
+  echo "   http://localhost:$PORT/studio.html"
+  echo ""
+  if [ "${OPEN_STUDIO_BROWSER:-0}" = "1" ] || [ "${OPEN_LIVE_BROWSER:-0}" = "1" ]; then
+    URL="http://localhost:$PORT/studio.html"
+    ( sleep 1
+      if command -v xdg-open >/dev/null 2>&1; then
+        xdg-open "$URL" >/dev/null 2>&1 || true
+      elif command -v wslview >/dev/null 2>&1; then
+        wslview "$URL" >/dev/null 2>&1 || true
+      fi
+    ) &
+    echo "   (OPEN_STUDIO_BROWSER=1 → intentando abrir URL)"
+  fi
+elif [ "$MODE" = "live" ]; then
   echo "🎙️  Modo LIVE: abre en el navegador:"
   echo "   http://localhost:$PORT/live.html"
   echo ""
