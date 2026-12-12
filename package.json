@@ -4,7 +4,7 @@
   "description": "Unified audio-reactive Hydra framework: CQT + wavelets + onset detection, scene editor and synced recording.",
   "scripts": {
     "test": "node --test",
-    "test:ui": "node test/ui.e2e.js",
+    "test:ui": "node tools/ui-e2e.js",
     "scenes": "node tools/generate-scenes.js",
     "bench": "node tools/bench.js",
     "serve": "./start.sh",
