@@ -78,6 +78,9 @@ legibles y que el flujo de escenas/patches sea claro.
   sigue sonando y se graba. Se recuerda entre sesiones y se alterna con **O**.
 - **Modal Acerca de**: licencia GPL-3.0, autoría, descargo de responsabilidad y enlaces
   a repositorio, Buy Me a Coffee, Hydra, web del proyecto, YouTube y GitHub.
+- **Pantalla completa**: botón **Pantalla** o tecla **F**; oculta topbar, escenas,
+  inspector, transporte y overlays, y la escena ocupa todo el navegador con cursor oculto.
+  Salir con **F** o **Esc**.
 - **Persistencia**: el preset del motor y el estado de onsets por clic se guardan en
   `localStorage`.
 - Sliders cuadrados, panel sin scroll y presets visibles.

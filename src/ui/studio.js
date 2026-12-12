@@ -1237,6 +1237,56 @@
     });
   }
 
+  function syncFullscreen() {
+    const active = !!document.fullscreenElement;
+    document.body.classList.toggle("fullscreen", active);
+    const button = $("fullscreen-btn");
+    if (button) {
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    }
+    if (active) setTimeout(resize, 80);
+  }
+
+  async function toggleFullscreen() {
+    if (document.fullscreenElement) {
+      try { await document.exitFullscreen(); } catch (err) { /* ignore */ }
+      return;
+    }
+    const root = document.documentElement;
+    if (root.requestFullscreen) {
+      try {
+        await root.requestFullscreen();
+        return;
+      } catch (err) { /* fallback below */ }
+    }
+    document.body.classList.add("fullscreen");
+    const button = $("fullscreen-btn");
+    if (button) {
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+    }
+    setTimeout(resize, 80);
+  }
+
+  function setupFullscreen() {
+    const button = $("fullscreen-btn");
+    if (button) button.addEventListener("click", toggleFullscreen);
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    document.addEventListener("webkitfullscreenchange", syncFullscreen);
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (document.fullscreenElement) return;
+      if (!document.body.classList.contains("fullscreen")) return;
+      document.body.classList.remove("fullscreen");
+      const btn = $("fullscreen-btn");
+      if (btn) {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+      }
+    });
+  }
+
   function openAbout() {
     const modal = $("about-modal");
     if (!modal) return;
@@ -1292,6 +1342,11 @@
         if (!event.ctrlKey && !event.metaKey && !event.altKey) {
           event.preventDefault();
           setOnsetClick(!state.onsetClick);
+        }
+      } else if (event.key === "f" || event.key === "F") {
+        if (!event.ctrlKey && !event.metaKey && !event.altKey) {
+          event.preventDefault();
+          toggleFullscreen();
         }
       }
     });
@@ -1466,6 +1521,7 @@
     const initialPreset = PRESETS.find((preset) => preset.id === savedPreset) || PRESETS[0];
     applyPreset(initialPreset, { silent: true });
     setupAbout();
+    setupFullscreen();
     setupShortcuts();
 
     bindEngineEvents(state.engine);

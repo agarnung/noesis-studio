@@ -37,6 +37,8 @@ canciones antiguas:
   se puede alternar con la tecla **O**.
 - **Modal Acerca de**: autoría, licencia GPL-3.0, descargo de responsabilidad y
   enlaces al repositorio, Buy Me a Coffee, Hydra, web del proyecto, YouTube y GitHub.
+- **Pantalla completa**: botón **Pantalla** o tecla **F**. Oculta toda la UI y la
+  escena ocupa todo el navegador, con el cursor oculto. Sal con **F** o **Esc**.
 - **Biblioteca de 75 escenas agrupadas por carpetas** (básicas, ritmo, esferas,
   canciones, completas, shaders GLSL, geometría y texturas) con **previews animadas WebP** en la vista de escenas,
   botón para **replegar/desplegar todas las carpetas**, captura PNG del fotograma
@@ -108,6 +110,8 @@ en pantallas bajas), con sliders cuadrados más grandes y placeholders cuando no
 ![Panel de audio compacto](./docs/screenshots/studio-audio-compact.png)
 
 ![Modal Acerca de con licencia, autoría y enlaces](./docs/screenshots/studio-about.png)
+
+![Modo pantalla completa para conciertos](./docs/screenshots/studio-fullscreen.png)
 
 ### Capturas
 

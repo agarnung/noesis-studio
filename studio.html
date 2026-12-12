@@ -112,14 +112,32 @@
       background: var(--panel-2);
       border: 1px solid var(--line);
     }
-    #bmc-btn, #about-btn {
+    #bmc-btn, #about-btn, #fullscreen-btn {
       text-decoration: none;
       color: var(--text);
       gap: 6px;
       font-weight: 600;
     }
-    #bmc-btn:hover, #about-btn:hover { border-color: var(--accent); color: var(--accent); }
-    #bmc-btn svg, #about-btn svg { flex: none; }
+    #bmc-btn:hover, #about-btn:hover, #fullscreen-btn:hover { border-color: var(--accent); color: var(--accent); }
+    #bmc-btn svg, #about-btn svg, #fullscreen-btn svg { flex: none; }
+    #fullscreen-btn.active { border-color: var(--accent); color: var(--accent); }
+    body.fullscreen { overflow: hidden; }
+    body.fullscreen #topbar,
+    body.fullscreen #scenes,
+    body.fullscreen #inspector,
+    body.fullscreen #transport,
+    body.fullscreen #stage-hint,
+    body.fullscreen #stage-overlay,
+    body.fullscreen #toast { display: none !important; }
+    body.fullscreen #stage {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      width: 100vw;
+      height: 100vh;
+      background: #000;
+    }
+    body.fullscreen #hydra-canvas { width: 100vw; height: 100vh; cursor: none; }
     .modal {
       position: fixed;
       inset: 0;
@@ -922,6 +940,12 @@
       <small>hydra music recorder · v2.2</small>
     </div>
     <div id="top-status">
+      <button type="button" id="fullscreen-btn" class="pill" title="Pantalla completa (F)" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        Pantalla
+      </button>
       <button type="button" id="about-btn" class="pill" title="Licencia, autoría y enlaces del proyecto">
         <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
           <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
@@ -965,7 +989,7 @@
   <main id="stage">
     <canvas id="hydra-canvas"></canvas>
     <div id="stage-hint">
-      <kbd>R</kbd> ocultar UI · <kbd>Espacio</kbd> play/pausa · <kbd>O</kbd> onsets · <kbd>Ctrl</kbd>+<kbd>S</kbd> guardar · <kbd>P</kbd> PNG
+      <kbd>R</kbd> ocultar UI · <kbd>F</kbd> pantalla completa · <kbd>Espacio</kbd> play/pausa · <kbd>O</kbd> onsets · <kbd>Ctrl</kbd>+<kbd>S</kbd> guardar · <kbd>P</kbd> PNG
     </div>
     <div id="stage-overlay">
       <span class="badge" id="badge-scene" title="Escena activa">sin escena</span>
