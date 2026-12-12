@@ -73,9 +73,9 @@ legibles y que el flujo de escenas/patches sea claro.
 
 - 75 escenas en 8 carpetas con previews WebP y plegado global.
 - **Onsets por clic**: interruptor en el panel Audio. Activado, el clic izquierdo sobre
-  el lienzo es el único origen de onsets y los onsets del audio se ignoran; las bandas y
-  el tono siguen viniendo del audio. Desactivado, vuelven los onsets del audio. El audio
-  sigue sonando y se graba.
+  el lienzo es el único origen de movimiento: el resto de la reactividad del audio se
+  neutraliza y la escena queda quieta salvo los golpes. Desactivado, vuelve la reactividad
+  del audio. El audio sigue sonando y se graba.
 - Sliders cuadrados, panel sin scroll y presets visibles.
 - Exportar/Importar patch y exportar escena JSON.
 - Suavizado de impulsos, highpass/compressor live y presets de frecuencia.
