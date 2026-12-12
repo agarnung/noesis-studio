@@ -1,0 +1,440 @@
+1
+00:00:00,000 --> 00:00:36,552
+Noesis Studio es un motor audiorreactivo para Hydra.
+La idea es sencilla: analizar el audio una sola vez y
+repartir esas medidas entre todas las escenas. Antes
+cada patch tenía su propia forma de escuchar; ahora
+hay un solo motor, una sola interpretación del sonido
+y una biblioteca común. En este vídeo te enseño cómo
+funciona por dentro, qué mide, cómo se usa, qué
+escenas incluye y cómo se grabó y se probó. También te
+enseño lo que todavía falla y lo que viene después. La
+intención no es vender humo: es que entiendas el
+sistema y puedas usarlo o modificarlo.
+
+2
+00:00:37,202 --> 00:01:10,658
+El problema no era Hydra: era la capa de audio. Cada
+canción antigua esperaba nombres distintos, señales
+distintas y a veces un impulso que se quedaba pegado.
+Había parches que usaban FFT, otros usaban una
+envolvente, otros el bajo y otros un valor global.
+Cuando cambiabas de escena, el motor cambiaba de
+comportamiento. Además, los impulsos cortaban el
+movimiento anterior y el micrófono captaba ruido de
+sala. Noesis Studio nace para unificar esa capa sin
+romper los parches que ya funcionaban.
+
+3
+00:01:11,308 --> 00:01:45,340
+Noesis Studio tiene tres piezas. La primera es el
+motor: analiza el audio y publica una interpretación
+común. La segunda es la biblioteca: setenta y cinco
+escenas agrupadas en ocho carpetas, con previews
+animadas y búsqueda. La tercera es el estudio: código
+Hydra editable, parámetros en vivo, HUD, grabación y
+exportación. Todo vive en la misma página y comparte
+el mismo estado. Eso significa que puedes cambiar de
+escena sin reiniciar el motor y que el HUD siempre
+enseña lo que el motor está midiendo.
+
+4
+00:01:45,990 --> 00:02:20,166
+Por dentro hay tres capas. La capa de DSP contiene
+FFT, CQT, wavelets, YIN, onset, tempo y croma. La capa
+de audio contiene el motor, el extractor de
+características, el worker y la compatibilidad. La
+capa de escena contiene el runtime y la interfaz. El
+motor no sabe de Hydra, y Hydra no sabe de FFT: se
+comunican por un contrato pequeño de valores. Esa
+separación es lo que permite cambiar el motor sin
+reescribir las escenas y cambiar las escenas sin tocar
+el análisis.
+
+5
+00:02:20,816 --> 00:02:56,408
+El recorrido es siempre el mismo. El navegador captura
+muestras, el analizador entrega un bloque de tiempo y
+el extractor calcula FFT, CQT, wavelets, pitch, onset,
+tempo y croma. Si el worker está disponible, ese
+cálculo ocurre en un hilo aparte; si falla, vuelve al
+hilo principal. El resultado se publica en un objeto
+de características y en las globales de
+compatibilidad. Después, cada escena decide qué parte
+usa: unas usan las bandas, otras el impulso, otras el
+pitch o el croma. Hydra solo dibuja.
+
+6
+00:02:57,058 --> 00:03:30,634
+La FFT es la base. Analizamos una ventana de ocho mil
+ciento noventa y dos muestras y obtenemos el espectro.
+De ahí salen el nivel, el pico, el centroide, la
+planitud espectral, la tasa de cruces por cero y siete
+bandas. Cada banda se normaliza en decibelios y luego
+se suaviza. Además hay un AGC lento por banda para que
+los agudos no queden casi a cero y un foco de bandas
+para que el preset decida qué pesa más. Sin esa
+normalización, el bajo se lo comía todo y los agudos
+casi no movían nada.
+
+7
+00:03:31,284 --> 00:04:03,420
+La CQT no es una FFT con otro nombre. Reparte la
+frecuencia en bins logarítmicos, así que cada octava
+tiene el mismo número de bins. Con doce bins por
+octava, cada bin se parece a un semitono. Eso nos
+permite sacar un pico de nota, una energía por banda y
+un color más musical. En Noesis la CQT tiene ochenta y
+cinco bins entre treinta y dos coma siete y cuatro mil
+ciento ochenta y seis hercios. El pico se usa para el
+tono y la energía por banda para separar grave y
+agudo.
+
+8
+00:04:04,070 --> 00:04:38,726
+Las wavelets añaden una mirada distinta. La
+transformada discreta de Haar separa la señal en
+niveles de detalle y aproximación; el primer detalle
+sirve para medir transientes, esos ataques cortos que
+no siempre son un golpe de batería. La transformada
+continua de Morlet mira escalas y produce un
+escalograma. En Noesis no sustituyen al onset: lo
+complementan. Los transientes alimentan el impulso y
+las escenas de golpe, y el escalograma se puede usar
+para color o textura. La ventaja es que ves el ataque
+en el tiempo y también en frecuencia.
+
+9
+00:04:39,376 --> 00:05:14,944
+El nivel dice cuánto, pero no cuándo. Para eso está el
+onset. Usamos flujo espectral, que mide cuánto sube el
+espectro respecto al bloque anterior, con un umbral
+adaptativo y una histéresis para no disparar dos veces
+el mismo golpe. De ahí salen kick, snare, hat y voz.
+El kick mira la subida de energía en sub y bass; el
+snare, el flujo en medios; el hat, los agudos y los
+cruces por cero; la voz, la energía, la planitud y el
+ZCR. El tempo estima BPM y beat, y la histéresis evita
+dobles golpes.
+
+10
+00:05:15,594 --> 00:05:48,954
+El croma es otra forma de mirar el espectro. En vez de
+quedarnos con un pico, repartimos la energía entre
+doce clases de altura: do, do sostenido, re, y así
+hasta si. Después comparamos ese perfil con los
+perfiles de Krumhansl para estimar si la tonalidad se
+parece más a mayor o a menor. No es una transcripción:
+es una pista de color. Una canción puede modular o
+tener acordes, así que la tonalidad se mueve. En el
+HUD lo ves como doce barras y un nombre; en las
+escenas se usa para teñir o para modular.
+
+11
+00:05:49,604 --> 00:06:25,340
+El suavizado no es un filtro bonito: es una decisión
+musical. Usamos un ataque rápido y una liberación
+lenta para que el golpe se sienta, pero no corte el
+movimiento anterior. El parámetro smoothing controla
+ese equilibrio. Además, bandFocus elige qué bandas
+pesan más: graves, medios, agudos o voz. Y bandAgc
+normaliza lentamente cada banda para que los agudos no
+queden a cero. Los presets de motor combinan ganancia,
+filtro live, suavizado, foco y sensibilidades para que
+no tengas que ajustar catorce controles a mano.
+
+12
+00:06:25,990 --> 00:07:39,694
+La biblioteca tiene setenta y cinco escenas en ocho
+carpetas. Las básicas son dieciocho: ruido,
+osciladores, gradientes, formas, Voronoi y clásicos.
+Ritmo tiene siete: pulso, barras de bajo, anillos de
+onset, espectro, pulso suave, paleta por frecuencia y
+anillos suaves. Esferas tiene tres. Canciones tiene
+once. Completas tiene seis: Noesis, croma, tempo,
+sinestesia, órbita espectral y bloom suave. Shaders
+tiene diez escenas con GLSL propio: plasma, túnel,
+Julia, metaballs, FBM, semitono, Mandelbrot, raymarch,
+kaleido y Voronoi. Geometría tiene diez: rejilla
+hexagonal, muaré, estrellas, tesseracto, retícula,
+espiral, concéntricos, tablero, triángulos y malla de
+alambre. Texturas tiene diez: células, coral, venas,
+musgo, fluido, líneas de barrido, desplazamiento RGB,
+glitch de bloques, VHS y estela fantasma. Cada escena
+tiene una preview WebP animada real, no unas
+iniciales. Y puedes plegar o desplegar todas las
+carpetas con un botón.
+
+13
+00:07:40,344 --> 00:08:23,136
+No todas las escenas se pueden hacer solo con las
+funciones de Hydra. Por eso la biblioteca incluye diez
+escenas con GLSL propio usando set function. Hay
+plasma, túnel, Julia, metaballs, FBM, semitono,
+Mandelbrot, raymarch, kaleido y Voronoi. El shader
+recibe las bandas del motor como uniforms: el bajo
+mueve la escala o la distorsión, y los agudos mueven
+el detalle. Además hay diez escenas de geometría y
+diez de texturas, desde una rejilla hexagonal hasta
+una estela fantasma. Si un shader es muy caro, baja la
+resolución o usa el preset Suave. La idea es la misma:
+el shader no manda sobre la música, la escucha.
+
+14
+00:08:23,786 --> 00:08:58,154
+El editor es universal. Puedes escribir o pegar código
+Hydra, aplicar con control enter, recargar la escena
+guardada y cambiar los parámetros en vivo. Cada escena
+puede declarar sus propios parámetros, y el editor los
+convierte en controles sin escribir HTML. También
+puedes exportar el patch actual como archivo
+JavaScript e importar otro patch para probarlo. La
+escena se descarga como JSON, y el atajo control s
+hace lo mismo. Con la tecla P guardas una captura PNG,
+y con R ocultas la interfaz para ver solo el visual.
+
+15
+00:08:58,804 --> 00:09:33,268
+No todas las escenas usan la misma medida. Sinestesia
+usa el pico de CQT y el feedback para teñir y
+arrastrar. Zozobra usa el bajo y el onset para mover
+una esfera tridimensional. Esfera ameba usa una
+máscara y textura para que la forma respire. Eye in
+the Sky es un clásico que ahora recibe el mismo motor
+y reacciona sin cambiar su código. Aurora usa ruido y
+sub, y las escenas nuevas usan bandas suaves, croma y
+tempo. La idea es que el motor no imponga una
+estética: que cada patch decida qué mira y cómo lo
+pinta.
+
+16
+00:09:33,918 --> 00:10:08,022
+La entrada de micrófono era la parte más ruidosa.
+Ahora pedimos supresión de ruido, control automático
+de ganancia y cancelación de eco, y además pasamos la
+señal por un highpass y un compresor antes del
+analizador. En el panel tienes ganancia live y filtro
+grave live para ajustar sin tocar código. Si el
+ambiente sigue siendo bestial, baja la ganancia, sube
+el filtro y usa el preset Suave. La grabación se hace
+después del compresor, así que también se beneficia.
+No es magia: es quitar lo que no es música antes de
+medir.
+
+17
+00:10:08,672 --> 00:10:56,144
+A veces quieres marcar los golpes a mano, pero seguir
+usando las bandas del audio. Para eso está el
+interruptor Onsets por clic, en el panel Audio. Cuando
+lo activas, el clic izquierdo sobre el lienzo se
+convierte en el único origen de onsets. Los onsets del
+audio se ignoran por completo: si no haces clic, el
+onset manual es cero. Las bandas, el nivel y el tono
+siguen viniendo del audio. Cuando lo desactivas,
+vuelven los onsets del audio. Así puedes marcar golpes
+a mano sobre una pista externa sin perder la
+reactividad de las bandas. El audio se sigue grabando.
+
+18
+00:10:56,794 --> 00:11:28,162
+La grabación no es una captura de pantalla. El canvas
+de Hydra entrega una pista de vídeo y el motor entrega
+una pista de audio; las dos se juntan en un solo
+archivo WebM con vídeo VP9 y audio Opus. El audio sale
+del mismo grafo que está analizando, así que lo que
+ves y lo que suena van juntos. Mientras grabas, el
+botón cambia a rojo y el estado de grabación se marca
+en la barra. Al parar, se cierran las pistas y se
+descarga el archivo. No hay que alinear nada a mano.
+
+19
+00:11:28,812 --> 00:12:06,060
+Para probar el motor no basta con mirar un visual.
+Usamos ocho pistas reales de Last Window,
+decodificamos veinticinco segundos con ffmpeg y
+pasamos las mismas muestras por cuatro presets.
+Medimos bandas FFT, bandas CQT, pico de CQT, pitch,
+BPM y golpes por segundo. No reportamos solo la media:
+reportamos mediana y percentil noventa y cinco, porque
+una pista rara no debe decidir el resultado. El
+backtest se ejecuta con un comando y guarda un JSON de
+línea base. Si un cambio rompe la respuesta de Graves
+o de Agudos, el test de regresión falla.
+
+20
+00:12:06,710 --> 00:12:49,718
+El backtest del motor demostraba que Graves separaba
+el bajo, pero no demostraba que cada escena
+respondiera al bajo. En uso real seguía habiendo tres
+síntomas. El primero era temblor: los impulsos y el
+AGC cambiaban demasiado rápido y la imagen vibraba. El
+segundo era falta de respuesta: muchas escenas no se
+movían al sonar el bajo. El tercero era negro: Noesis
+y otras escenas se iban a negro por el feedback y el
+contraste. La causa era doble: el backtest medía las
+características del motor, no la respuesta de la
+escena, y la captura del canvas y la animación propia
+de Hydra ensuciaban la medida. Por eso hacía falta un
+backtest de escenas, no otro parche a ciegas.
+
+21
+00:12:50,368 --> 00:13:32,776
+El método separa, alinea y captura. Primero Demucs
+separa el bajo y la batería. Si el manifest de Last
+Window ya tiene stems, se reutilizan; si no, se
+ejecuta htdemucs. Después ffmpeg decodifica
+exactamente la misma ventana temporal del mix, del
+bajo y de la batería a mono, cuarenta y cuatro punto
+uno kilohercios. La verdad de referencia se calcula a
+sesenta hercios: envolvente del bajo, onsets de bajo,
+onsets de bombo y caja, y envolvente de agudos.
+Después Chrome headless reproduce el mix real con mute
+audio y en cada frame captura el canvas y el estado
+del motor en el mismo instante. No se versiona ni el
+audio ni los stems.
+
+22
+00:13:33,426 --> 00:14:13,266
+La correlación en tiempo real es ruidosa. El visual
+tiene su propia animación: el tiempo, los osciladores
+y el feedback cambian aunque el bajo no cambie. Por
+eso además de la prueba real hay una prueba
+controlada. En ella se congela el tiempo de Hydra y se
+inyectan los valores reales del stem en el mismo
+objeto ENGINE que ve la interfaz. Así se mide la
+respuesta de la escena sin el ruido del reloj ni de la
+animación propia. La prueba controlada no reproduce el
+audio en el navegador: usa la verdad del stem y el
+mismo motor. La prueba real sí reproduce el mix y mide
+latencia y cobertura. Las dos se reportan y no se
+sustituyen.
+
+23
+00:14:13,916 --> 00:15:07,580
+Las métricas tienen definición. La correlación de bajo
+compara el movimiento visual con la actividad del
+bajo, que es la envolvente más los onsets, y busca el
+mejor lag entre cero y quinientos milisegundos. La
+cobertura es el porcentaje de onsets de bajo o bombo
+que tienen respuesta visual dentro de una ventana de
+trescientos cincuenta milisegundos. El jitter estático
+es la energía de alta frecuencia con entrada
+constante: si la escena tiembla sin que el audio
+cambie, sube. El fade se detecta cuando la luminancia
+final es menor que cuatro y la inicial era mayor que
+dieciocho. La latencia es el mejor lag de la
+correlación real. Los umbrales son: al menos ochenta
+por ciento de escenas con respuesta clara, cero fades
+permanentes, jitter menor que cero coma cero dos,
+latencia mediana menor que ciento cincuenta
+milisegundos, Graves mejor que Equilibrado en bajo y
+Agudos mejor en agudos.
+
+24
+00:15:08,230 --> 00:16:13,678
+Los números antes y después no son una impresión. En
+la prueba controlada, Equilibrado pasa de noventa y
+siete coma tres por ciento de escenas con respuesta
+clara al bajo, y en la prueba real baja a noventa y
+tres por ciento, que es normal porque el visual tiene
+su propia animación. El motor sigue la envolvente del
+bajo con una correlación de cero coma ocho cuatro. El
+jitter estático baja a cero coma cero cero seis y no
+hay ningún fade permanente. La latencia mediana es de
+ochenta y tres milisegundos. Graves mejora la
+respuesta controlada al bajo de cero coma cero seis
+siete a cero coma cero siete cero, y Agudos mejora la
+correlación de agudos de cero coma veintiuno a cero
+coma treinta y tres. En escenas concretas, Gradiente
+sube de cero coma veinticuatro a cero coma cuarenta y
+ocho con Equilibrado y de menos cero coma cero uno a
+cero coma veintiuno con Graves; Pulso sube de cero
+coma veintiocho a cero coma cuarenta y siete; Esfera
+de cero coma trece a cero coma diecinueve; Saudade de
+cero coma treinta y ocho a cero coma cincuenta y
+siete; y Soft bloom de cero coma cero dos a cero coma
+treinta.
+
+25
+00:16:14,328 --> 00:17:02,592
+No solo documentamos: corregimos. En el motor bajamos
+la FFT de ocho mil ciento noventa y dos a cuatro mil
+noventa y seis para reducir latencia, bajamos el
+suavizado a cero coma quince, cambiamos el AGC por
+picos por una elevación suave que no derive,
+suavizamos los impulsos legacy y evitamos que los
+presets se contaminen entre sí. En las escenas
+quitamos el feedback que llevaba Noesis a negro,
+hicimos que Tempo use bajo, sub y kick, y dimos
+respuesta real al bajo a esferas, eye in the sky,
+nebulosa, motivo, hilos, aurora, anillos y ritmos.
+También corregimos la lectura del canvas: se lee
+después de dos frames para no capturar frames
+parciales. Y mantuvimos la compatibilidad: f bajo,
+impulse, ENGINE.val y BASS STATE siguen funcionando.
+
+26
+00:17:03,242 --> 00:17:53,018
+Lo que todavía falla, dicho claro. En la prueba
+controlada, Sosiego queda en cero coma cuatro por
+ciento, Anillos suaves en uno coma siete, Nebulosa
+tres en cero coma cinco, Zozobra en uno coma tres,
+Aurora en uno coma uno y Reducto en uno coma uno. No
+hay fades permanentes, pero hay escenas oscuras por
+diseño y escenas con respuesta sutil. La correlación
+real es ruidosa porque el visual tiene animación
+propia; la prueba controlada usa la verdad del stem,
+no el audio del navegador. SwiftShader y Demucs
+introducen bleed y un frame de retraso. Los valores
+absolutos dependen de la pista y de la máquina, por
+eso guardamos un baseline para detectar regresiones.
+El siguiente paso es probar con una segunda pista,
+regenerar los previews afectados y medir latencia con
+GPU real.
+
+27
+00:17:53,668 --> 00:18:36,316
+Los resultados no son una promesa: son una medición.
+En mediana, Equilibrado tiene bajo cero coma siete uno
+dos y high cero coma uno dos dos. Graves sube el bajo
+a uno coma dos nueve dos, un ochenta y uno por ciento
+más, y mantiene los golpes en dos por segundo. Agudos
+sube high a cero coma tres seis cuatro, casi tres
+veces, y baja el bajo a cero coma tres uno siete. Voz
+se queda en medio. La CQT confirma lo mismo: en
+Graves, la CQT de bajo está a uno coma cuatro seis
+cinco y la de agudo a cero; en Agudos, al contrario.
+Eso no significa que el visual sea mejor, sino que el
+motor está midiendo lo que el preset dice que debe
+mirar.
+
+28
+00:18:36,966 --> 00:19:24,318
+No solo probamos visualmente. Hay cuarenta y tres
+tests de DSP, motor, escenas y compatibilidad. Hay un
+comprobador que carga las setenta y cinco escenas y
+compara silencio contra una nota grave y una aguda;
+ahora pasan setenta y cinco de setenta y cinco. Además
+hay un benchmark de escenas en sincronía con stems de
+Demucs que mide correlación, cobertura, jitter, fades
+y latencia. El benchmark del DSP ronda los tres
+milisegundos por frame en este equipo, aunque el FPS
+real depende de la GPU, del canvas y de la resolución.
+También probamos que los nombres antiguos sigan
+funcionando: f infra, f bajo, impulse, ENGINE y BASS
+STATE. No todo es perfecto, pero lo que decimos que
+funciona tiene una prueba detrás.
+
+29
+00:19:24,968 --> 00:20:03,560
+Lo que ya está: el motor unificado, la biblioteca de
+escenas, el editor, los presets, la grabación, la
+compatibilidad y el backtest. Lo siguiente es calibrar
+mejor: más pistas, más métricas y una línea base en
+JSON para detectar regresiones. También queremos AGC
+en CQT, medir latencia y CPU del worker, y seguir
+abriendo escenas y formatos. Noesis Studio es abierto:
+puedes usar las escenas, cambiar el código y adaptar
+el motor. La idea no es que el visual mande sobre la
+música, sino que la escucha. El bajo sigue sonando; el
+visual solo lo acompaña.
