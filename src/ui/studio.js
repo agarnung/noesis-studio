@@ -1206,14 +1206,14 @@
     const hint = $("onset-hint");
     if (hint) {
       hint.textContent = state.onsetClick
-        ? "Activado: el clic izquierdo es el único origen; la escena queda quieta salvo los golpes. El audio sigue sonando y grabando."
-        : "Desactivado: onsets del audio. Actívalo para que la escena solo responda al clic izquierdo.";
+        ? "Activado: el clic izquierdo genera un impulso que sustituye a las bandas y onsets del audio. La escena responde al clic, no a la canción."
+        : "Desactivado: la escena responde al audio. Actívalo para sustituir la reactividad por el clic izquierdo.";
     }
     const stage = $("stage");
     if (stage) stage.classList.toggle("onset-click", state.onsetClick);
     if (!opts || !opts.silent) {
       toast(state.onsetClick
-        ? "Onsets por clic activados: la escena solo responde al clic izquierdo; el audio sigue sonando."
+        ? "Onsets por clic activados: el clic sustituye a las bandas y onsets del audio; el audio sigue sonando."
         : "Onsets por clic desactivados: vuelve la reactividad del audio.");
     }
   }
