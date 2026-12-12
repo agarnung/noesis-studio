@@ -18,7 +18,7 @@ noise(3, 0.02)
   .colorama(0.1)
   .luma(0.59, 0.1)
   .modulatePixelate(noise(3), 500)
-  .blend(src(o0).scale(1.002), 0.6)
+  .blend(src(o0).scale(1.001), 0.55)
   .add(solid(0.15,0.16,0.22), 0.45)
   .out(o0)
 
