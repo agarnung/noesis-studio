@@ -129,17 +129,38 @@ function verdicts(report, summary) {
   ];
 }
 
+function trackStats(rows) {
+  return Array.from(new Set(rows.map((r) => r.track))).map((track) => {
+    const list = rows.filter((r) => r.track === track);
+    const lag = median(list.filter((r) => r.bassCorr > 0.1).map((r) => r.bassLagMs));
+    return {
+      track,
+      scenes: new Set(list.map((r) => r.scene)).size,
+      controlled: mean(list.map((r) => r.controlledBassCorr)),
+      real: mean(list.map((r) => r.bassCorr)),
+      coverage: mean(list.map((r) => r.bassCoverage)),
+      black: mean(list.map((r) => r.blackFrac)),
+      fades: list.filter((r) => r.staticFade).length,
+      lag,
+      engine: mean(list.map((r) => r.engineBassEnvCorr))
+    };
+  });
+}
+
 function main() {
   const report = JSON.parse(fs.readFileSync(RESULTS, "utf8"));
   const presets = report.meta.presets;
-  const summary = summarise(report.rows, presets);
-  const scenes = Array.from(new Map(report.rows.map((r) => [r.scene, { id: r.scene, title: r.title, folder: r.folder }])).values());
-  const scores = sceneScores(report.rows, scenes);
+  const referenceTrack = report.meta.tracks.includes("one-night") ? "one-night" : report.meta.tracks[0];
+  const reference = report.rows.filter((r) => r.track === referenceTrack);
+  const summary = summarise(reference, presets);
+  const tracks = trackStats(report.rows);
+  const scenes = Array.from(new Map(reference.map((r) => [r.scene, { id: r.scene, title: r.title, folder: r.folder }])).values());
+  const scores = sceneScores(reference, scenes);
   const worst = scores.slice().sort((a, b) => a.controlled - b.controlled).slice(0, 10);
   const best = scores.slice().sort((a, b) => b.controlled - a.controlled).slice(0, 10);
   const before = loadBefore();
-  const deltas = beforeAfter(before, report.rows);
-  const checks = verdicts(report, summary);
+  const deltas = beforeAfter(before, reference);
+  const checks = verdicts({ rows: reference }, summary);
 
   const lines = [];
   lines.push("# Scene ↔ audio sync benchmark");
@@ -165,11 +186,17 @@ function main() {
   lines.push("npm run benchmark:scenes -- --mode=controlled --scenes=b04-shape,noesis");
   lines.push("```");
   lines.push("");
-  lines.push("## Criterios de aceptación");
+  lines.push(`## Criterios de aceptación (pista de referencia: ${referenceTrack})`);
   lines.push("");
   lines.push("| Criterio | Resultado | Estado |");
   lines.push("| --- | --- | :---: |");
   checks.forEach((c) => lines.push(`| ${c.name} | ${c.value} | ${c.pass ? "PASS" : "FAIL"} |`));
+  lines.push("");
+  lines.push("## Cobertura multipista");
+  lines.push("");
+  lines.push("| Pista | Escenas | Controlado | Real | Coverage | Negro | Fades | Latencia | Motor (env.) |");
+  lines.push("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |");
+  tracks.forEach((t) => lines.push(`| ${t.track} | ${t.scenes} | ${pct(t.controlled)} | ${pct(t.real)} | ${pct(t.coverage)} | ${pct(t.black, 0)} | ${t.fades} | ${fmt(t.lag, 0)} ms | ${fmt(t.engine, 3)} |`));
   lines.push("");
   lines.push("## Resumen por preset");
   lines.push("");

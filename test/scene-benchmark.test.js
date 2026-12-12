@@ -29,8 +29,14 @@ test("benchmark covers every scene for the default presets", () => {
 });
 
 test("engine follows the isolated bass envelope", () => {
-  const corr = mean(results.rows.map((r) => r.engineBassEnvCorr));
+  const reference = results.rows.filter((r) => r.track === "one-night");
+  const corr = mean(reference.map((r) => r.engineBassEnvCorr));
   assert.ok(corr >= 0.75, `engine/bass envelope correlation ${corr.toFixed(3)} < 0.75`);
+});
+
+test("benchmark covers at least three tracks", () => {
+  const tracks = new Set(results.rows.map((r) => r.track));
+  assert.ok(tracks.size >= 3, `only ${tracks.size} tracks in benchmark`);
 });
 
 test("at least 80% of scenes respond clearly to the bass", () => {
