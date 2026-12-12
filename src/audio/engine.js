@@ -252,6 +252,7 @@
     setOnsetSource(source) {
       this.onsetSource = source === "manual" ? "manual" : "audio";
       this._resetManualOnset();
+      this._smoothState = {};
       return this.onsetSource;
     }
 
@@ -304,6 +305,51 @@
         activity: Math.max(manual.value, manual.kick),
         transient: manual.value
       };
+    }
+
+    _manualFeatures(dt) {
+      const m = this.manualOnset;
+      const zero = {
+        sub: 0, bass: 0, lowMid: 0, mid: 0, highMid: 0, high: 0, air: 0
+      };
+      const base = emptyFeatures();
+      const sampleRate = this.audioCtx ? this.audioCtx.sampleRate : 44100;
+      return Object.assign(base, {
+        time: nowMs() / 1000,
+        rms: 0,
+        peak: 0,
+        rmsNorm: 0,
+        zcr: 0,
+        centroidHz: 0,
+        flatness: 0,
+        tone: 0.5,
+        pitchHz: 0,
+        bands: zero,
+        rawBands: zero,
+        cqt: null,
+        cqtBands: null,
+        cqtPeakHz: 0,
+        wavelet: { dwt: null, cwt: null, transient: m.value },
+        onset: {
+          value: m.value,
+          flux: m.value,
+          bass: m.kick,
+          kick: m.kick,
+          snare: m.snare,
+          hat: m.hat,
+          voice: m.value * 0.5,
+          activity: m.value,
+          transient: m.value
+        },
+        tempo: { bpm: 0, confidence: 0, beat: 0, interval: 0, phase: 0 },
+        chroma: null,
+        key: null,
+        spectrum: new Float32Array(0),
+        binHz: 0,
+        fftSize: 0,
+        sampleRate,
+        dt: Math.max(0, Number(dt) || 1 / 60)
+      });
     }
 
     _workerConfig() {
@@ -420,6 +466,17 @@
       this._frame += 1;
       this._decayManualOnset(dt);
 
+      if (this.onsetSource === "manual") {
+        const features = this._manualFeatures(dt);
+        features.dt = dt;
+        features.frame = this._frame;
+        this.features = features;
+        this._syncGlobals(features);
+        this.emit("features", features);
+        if (features.onset && features.onset.value > 0.35) this.emit("onset", features.onset);
+        return;
+      }
+
       if (this.initialized && this._gate()) {
         try {
           this.analyser.getFloatTimeDomainData(this.timeDomain);
@@ -456,16 +513,6 @@
           // A DSP failure must not kill the render loop.
           if (global.console) global.console.error("Noesis engine frame error:", err);
         }
-      } else if (this.onsetSource === "manual") {
-        const features = Object.assign({}, this.features || emptyFeatures(), {
-          dt,
-          frame: this._frame,
-          time: (this.audioEl && !this.audioEl.paused) ? this.audioEl.currentTime : now / 1000
-        });
-        this.features = features;
-        this._syncGlobals(features);
-        this.emit("features", features);
-        if (features.onset && features.onset.value > 0.35) this.emit("onset", features.onset);
       }
 
     }
