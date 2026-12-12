@@ -1,0 +1,17 @@
+{
+  "id": "motivo-demoniaco",
+  "title": "Motivo demoníaco",
+  "version": 1,
+  "folder": "basics",
+  "folderTitle": "básicas",
+  "folderOrder": 0,
+  "tags": [
+    "osc",
+    "speed"
+  ],
+  "visual": {
+    "file": "patches/patch15.js"
+  },
+  "preview": "docs/previews/motivo-demoniaco.webp",
+  "engine": {}
+}

@@ -1,0 +1,27 @@
+{
+  "id": "c03-tempo",
+  "title": "Tempo",
+  "version": 1,
+  "folder": "complete",
+  "folderTitle": "completas",
+  "folderOrder": 4,
+  "tags": [
+    "bpm",
+    "beat"
+  ],
+  "visual": {
+    "file": "patches/complete/c03-tempo.js"
+  },
+  "preview": "docs/previews/c03-tempo.webp",
+  "engine": {},
+  "params": {
+    "speed": {
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "value": 0.4,
+      "label": "Velocidad"
+    }
+  }
+}

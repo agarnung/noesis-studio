@@ -1,0 +1,17 @@
+{
+  "id": "g10-wireframe",
+  "title": "Malla de alambre",
+  "version": 1,
+  "folder": "geometry",
+  "folderTitle": "geometría",
+  "folderOrder": 6,
+  "tags": [
+    "geometría",
+    "wireframe"
+  ],
+  "visual": {
+    "file": "patches/geometry/g10-wireframe.js"
+  },
+  "preview": "docs/previews/g10-wireframe.webp",
+  "engine": {}
+}

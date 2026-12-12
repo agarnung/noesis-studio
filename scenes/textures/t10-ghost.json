@@ -1,0 +1,18 @@
+{
+  "id": "t10-ghost",
+  "title": "Estela fantasma",
+  "version": 1,
+  "folder": "textures",
+  "folderTitle": "texturas",
+  "folderOrder": 7,
+  "tags": [
+    "textura",
+    "feedback",
+    "ghost"
+  ],
+  "visual": {
+    "file": "patches/textures/t10-ghost.js"
+  },
+  "preview": "docs/previews/t10-ghost.webp",
+  "engine": {}
+}

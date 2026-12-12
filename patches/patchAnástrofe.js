@@ -1,6 +1,9 @@
 // licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
 // Inspirado en el patch de Asdrúbal Gomez
 
+const bass = () => ENGINE.bands.bass || 0;
+const hit = () => ENGINE.smoothOnset || 0;
+
 noise(3,0.1,7)
 .rotate(1,-0.1,-5).mask(shape(20))
 .colorama(0.5)
@@ -10,5 +13,7 @@ noise(3,0.1,7)
 .blend(o0)
 .blend(o0)
 .blend(o0)
-.rotate(()=>time*0.00001)
+.rotate(()=>time*0.00001 + hit() * 0.4)
+.modulateScale(o0, () => 0.9 + bass() * 0.4)
+.scale(() => 1 + bass() * 0.5)
 .out(o0)

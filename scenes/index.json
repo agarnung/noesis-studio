@@ -1,0 +1,114 @@
+{
+  "version": 2,
+  "folders": {
+    "basics": {
+      "title": "básicas",
+      "order": 0
+    },
+    "rhythm": {
+      "title": "ritmo",
+      "order": 1
+    },
+    "spheres": {
+      "title": "esferas",
+      "order": 2
+    },
+    "songs": {
+      "title": "canciones",
+      "order": 3
+    },
+    "complete": {
+      "title": "completas",
+      "order": 4
+    },
+    "shaders": {
+      "title": "shaders",
+      "order": 5
+    },
+    "geometry": {
+      "title": "geometría",
+      "order": 6
+    },
+    "textures": {
+      "title": "texturas",
+      "order": 7
+    }
+  },
+  "scenes": [
+    "basics/b01-noise.json",
+    "basics/b02-osc.json",
+    "basics/b03-gradient.json",
+    "basics/b04-shape.json",
+    "basics/b05-voronoi.json",
+    "rhythm/r01-pulse.json",
+    "rhythm/r02-bars.json",
+    "rhythm/r03-rings.json",
+    "rhythm/r04-spectrum.json",
+    "rhythm/r05-soft-pulse.json",
+    "rhythm/r06-frequency-palette.json",
+    "rhythm/r07-soft-rings.json",
+    "spheres/esfera.json",
+    "spheres/esfera-ameba.json",
+    "spheres/zozobra.json",
+    "songs/sinestesia.json",
+    "songs/albedo.json",
+    "songs/sosiego.json",
+    "songs/anhedonia.json",
+    "songs/anhelo.json",
+    "songs/saudade.json",
+    "songs/quiasmo.json",
+    "songs/epitafio.json",
+    "songs/reducto.json",
+    "songs/anastrofe.json",
+    "songs/patxi.json",
+    "basics/nebulosa-i.json",
+    "basics/nebulosa-ii.json",
+    "basics/nebulosa-iii.json",
+    "basics/hilos-de-seda.json",
+    "basics/vortice.json",
+    "basics/aurora.json",
+    "basics/vortice-de-sueno.json",
+    "basics/celulas-de-agua.json",
+    "basics/luz-polarizada.json",
+    "basics/eye-in-the-sky.json",
+    "basics/ee-1.json",
+    "basics/onda-expansiva.json",
+    "basics/motivo-demoniaco.json",
+    "complete/noesis.json",
+    "complete/c02-chroma.json",
+    "complete/c03-tempo.json",
+    "complete/c04-synesthesia.json",
+    "complete/c05-spectrum-orbit.json",
+    "complete/c06-soft-bloom.json",
+    "shaders/sh01-plasma.json",
+    "shaders/sh02-tunnel.json",
+    "shaders/sh03-julia.json",
+    "shaders/sh04-metaballs.json",
+    "shaders/sh05-fbm.json",
+    "shaders/sh06-halftone.json",
+    "shaders/sh07-mandelbrot.json",
+    "shaders/sh08-raymarch.json",
+    "shaders/sh09-kaleido.json",
+    "shaders/sh10-voronoi.json",
+    "geometry/g01-hex-grid.json",
+    "geometry/g02-moire.json",
+    "geometry/g03-starfield.json",
+    "geometry/g04-tesseract.json",
+    "geometry/g05-lattice.json",
+    "geometry/g06-spiral.json",
+    "geometry/g07-concentric.json",
+    "geometry/g08-checker.json",
+    "geometry/g09-triangles.json",
+    "geometry/g10-wireframe.json",
+    "textures/t01-cells.json",
+    "textures/t02-coral.json",
+    "textures/t03-veins.json",
+    "textures/t04-moss.json",
+    "textures/t05-fluid.json",
+    "textures/t06-scanlines.json",
+    "textures/t07-rgb-shift.json",
+    "textures/t08-block-glitch.json",
+    "textures/t09-vhs.json",
+    "textures/t10-ghost.json"
+  ]
+}

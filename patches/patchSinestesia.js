@@ -24,3 +24,5 @@ const base = noise(2, () => {
   .mask(shape(4, 0.8, 0.5))
   .contrast(1.1)
   .modulateRotate(src(o0), () => 0.1);
+
+base.out(o0);

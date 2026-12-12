@@ -1,0 +1,19 @@
+{
+  "id": "sh06-halftone",
+  "title": "Semitono GLSL",
+  "version": 1,
+  "folder": "shaders",
+  "folderTitle": "shaders",
+  "folderOrder": 5,
+  "tags": [
+    "shader",
+    "glsl",
+    "halftone",
+    "print"
+  ],
+  "visual": {
+    "file": "patches/shaders/sh06-halftone.js"
+  },
+  "preview": "docs/previews/sh06-halftone.webp",
+  "engine": {}
+}

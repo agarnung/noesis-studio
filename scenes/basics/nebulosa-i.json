@@ -1,0 +1,17 @@
+{
+  "id": "nebulosa-i",
+  "title": "Nebulosa I",
+  "version": 1,
+  "folder": "basics",
+  "folderTitle": "básicas",
+  "folderOrder": 0,
+  "tags": [
+    "noise",
+    "bass"
+  ],
+  "visual": {
+    "file": "patches/patch01.js"
+  },
+  "preview": "docs/previews/nebulosa-i.webp",
+  "engine": {}
+}

@@ -1,0 +1,18 @@
+{
+  "id": "anastrofe",
+  "title": "Anástrofe",
+  "version": 1,
+  "folder": "songs",
+  "folderTitle": "canciones",
+  "folderOrder": 3,
+  "tags": [
+    "noise",
+    "feedback"
+  ],
+  "visual": {
+    "file": "patches/patchAnástrofe.js"
+  },
+  "preview": "docs/previews/anastrofe.webp",
+  "engine": {},
+  "audio": "anastrofe.wav"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ee-1",
+  "title": "EE-1",
+  "version": 1,
+  "folder": "basics",
+  "folderTitle": "básicas",
+  "folderOrder": 0,
+  "tags": [
+    "hydra",
+    "classic"
+  ],
+  "visual": {
+    "file": "patches/patch11.js"
+  },
+  "preview": "docs/previews/ee-1.webp",
+  "engine": {}
+}

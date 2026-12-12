@@ -1,0 +1,17 @@
+{
+  "id": "g06-spiral",
+  "title": "Espiral",
+  "version": 1,
+  "folder": "geometry",
+  "folderTitle": "geometría",
+  "folderOrder": 6,
+  "tags": [
+    "geometría",
+    "spiral"
+  ],
+  "visual": {
+    "file": "patches/geometry/g06-spiral.js"
+  },
+  "preview": "docs/previews/g06-spiral.webp",
+  "engine": {}
+}

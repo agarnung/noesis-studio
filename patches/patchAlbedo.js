@@ -6,3 +6,5 @@ const base = voronoi(5, 0.1,
   .modulate(noise(2, 0.01).add(gradient(), 0.15), 0.35)
   .pixelate(2000, 2000)
   .add(src(o0).scrollX(0.001), 0.05)
+
+base.out(o0);

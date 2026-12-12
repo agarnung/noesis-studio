@@ -1,0 +1,17 @@
+{
+  "id": "r03-rings",
+  "title": "Anillos de onset",
+  "version": 1,
+  "folder": "rhythm",
+  "folderTitle": "ritmo",
+  "folderOrder": 1,
+  "tags": [
+    "ritmo",
+    "onset"
+  ],
+  "visual": {
+    "file": "patches/rhythm/r03-rings.js"
+  },
+  "preview": "docs/previews/r03-rings.webp",
+  "engine": {}
+}

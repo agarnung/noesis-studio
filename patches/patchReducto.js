@@ -8,10 +8,7 @@ base
   .modulateScale(
     osc(4,-0.5,0).kaleid(50).scale(0.5),
 
-    // Efcto controlado por tiempo más audio
-    () => (audio.currentTime >= 1.25) // Solo funciona a partir de los 1,25 segundos
-          ? impulse.value
-          : 0, 
+    () => ENGINE.smoothOnset, 
     -1
   )
 

@@ -1,0 +1,18 @@
+{
+  "id": "epitafio",
+  "title": "Epitafio",
+  "version": 1,
+  "folder": "songs",
+  "folderTitle": "canciones",
+  "folderOrder": 3,
+  "tags": [
+    "voronoi",
+    "bass"
+  ],
+  "visual": {
+    "file": "patches/patchEpitafio.js"
+  },
+  "preview": "docs/previews/epitafio.webp",
+  "engine": {},
+  "audio": "epitafio.wav"
+}

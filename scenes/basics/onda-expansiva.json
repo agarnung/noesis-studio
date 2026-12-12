@@ -1,0 +1,16 @@
+{
+  "id": "onda-expansiva",
+  "title": "Onda expansiva",
+  "version": 1,
+  "folder": "basics",
+  "folderTitle": "básicas",
+  "folderOrder": 0,
+  "tags": [
+    "voronoi"
+  ],
+  "visual": {
+    "file": "patches/patch12.js"
+  },
+  "preview": "docs/previews/onda-expansiva.webp",
+  "engine": {}
+}

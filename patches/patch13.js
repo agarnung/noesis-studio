@@ -1,4 +1,6 @@
-// Esfera deformándose con fondo 
+// Esfera deformándose con fondo
+const bass = () => ENGINE.bands.bass || 0;
+const hit = () => ENGINE.smoothOnset || 0; 
 
 // 1. Definimos la función primero
 setFunction({
@@ -43,8 +45,8 @@ src(o1)
       // Aquí el truco: mezclamos ruido con el feedback del fondo (src(o0))
       // para que la esfera se deforme con lo que pasa atrás.
       noise(2, 0.5).blend(src(o0).color(1,0,0), 0.1), 
-      4.0, 
-      time * 0.4
+      4.0 + bass() * 1.2, 
+      time * 0.4 + hit() * 0.4
     )
   )
   .out(o1)
@@ -52,7 +54,7 @@ src(o1)
 // 3. Renderizamos el FONDO y componemos en o0
 src(o0)
   // --- TU FONDO PSICODÉLICO ---
-  .modulate(noise(3), 0.25)
+  .modulate(noise(3), () => 0.25 + bass() * 0.25)
   .thresh(0.85, 0.9)
   .blend(noise(4), 0.1)
   .colorama(0.2)

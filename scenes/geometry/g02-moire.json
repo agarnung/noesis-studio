@@ -1,0 +1,18 @@
+{
+  "id": "g02-moire",
+  "title": "Muaré",
+  "version": 1,
+  "folder": "geometry",
+  "folderTitle": "geometría",
+  "folderOrder": 6,
+  "tags": [
+    "geometría",
+    "moire",
+    "rings"
+  ],
+  "visual": {
+    "file": "patches/geometry/g02-moire.js"
+  },
+  "preview": "docs/previews/g02-moire.webp",
+  "engine": {}
+}

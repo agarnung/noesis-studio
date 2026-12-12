@@ -1,0 +1,18 @@
+{
+  "id": "albedo",
+  "title": "Albedo",
+  "version": 1,
+  "folder": "songs",
+  "folderTitle": "canciones",
+  "folderOrder": 3,
+  "tags": [
+    "voronoi",
+    "bass"
+  ],
+  "visual": {
+    "file": "patches/patchAlbedo.js"
+  },
+  "preview": "docs/previews/albedo.webp",
+  "engine": {},
+  "audio": "albedo.wav"
+}

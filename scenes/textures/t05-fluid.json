@@ -1,0 +1,18 @@
+{
+  "id": "t05-fluid",
+  "title": "Fluido",
+  "version": 1,
+  "folder": "textures",
+  "folderTitle": "texturas",
+  "folderOrder": 7,
+  "tags": [
+    "textura",
+    "fluid",
+    "feedback"
+  ],
+  "visual": {
+    "file": "patches/textures/t05-fluid.js"
+  },
+  "preview": "docs/previews/t05-fluid.webp",
+  "engine": {}
+}

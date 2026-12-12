@@ -1,0 +1,17 @@
+{
+  "id": "eye-in-the-sky",
+  "title": "Eye in the Sky",
+  "version": 1,
+  "folder": "basics",
+  "folderTitle": "básicas",
+  "folderOrder": 0,
+  "tags": [
+    "hydra",
+    "classic"
+  ],
+  "visual": {
+    "file": "patches/patch10.js"
+  },
+  "preview": "docs/previews/eye-in-the-sky.webp",
+  "engine": {}
+}

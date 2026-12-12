@@ -1,0 +1,17 @@
+{
+  "id": "b01-noise",
+  "title": "Ruido base",
+  "version": 1,
+  "folder": "basics",
+  "folderTitle": "básicas",
+  "folderOrder": 0,
+  "tags": [
+    "simple",
+    "noise"
+  ],
+  "visual": {
+    "file": "patches/basics/b01-noise.js"
+  },
+  "preview": "docs/previews/b01-noise.webp",
+  "engine": {}
+}

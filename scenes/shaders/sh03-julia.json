@@ -1,0 +1,19 @@
+{
+  "id": "sh03-julia",
+  "title": "Julia GLSL",
+  "version": 1,
+  "folder": "shaders",
+  "folderTitle": "shaders",
+  "folderOrder": 5,
+  "tags": [
+    "shader",
+    "glsl",
+    "julia",
+    "fractal"
+  ],
+  "visual": {
+    "file": "patches/shaders/sh03-julia.js"
+  },
+  "preview": "docs/previews/sh03-julia.webp",
+  "engine": {}
+}

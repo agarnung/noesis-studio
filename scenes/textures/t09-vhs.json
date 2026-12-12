@@ -1,0 +1,18 @@
+{
+  "id": "t09-vhs",
+  "title": "VHS",
+  "version": 1,
+  "folder": "textures",
+  "folderTitle": "texturas",
+  "folderOrder": 7,
+  "tags": [
+    "textura",
+    "vhs",
+    "feedback"
+  ],
+  "visual": {
+    "file": "patches/textures/t09-vhs.js"
+  },
+  "preview": "docs/previews/t09-vhs.webp",
+  "engine": {}
+}

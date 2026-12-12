@@ -1,0 +1,19 @@
+{
+  "id": "sh01-plasma",
+  "title": "Plasma GLSL",
+  "version": 1,
+  "folder": "shaders",
+  "folderTitle": "shaders",
+  "folderOrder": 5,
+  "tags": [
+    "shader",
+    "glsl",
+    "plasma",
+    "bass"
+  ],
+  "visual": {
+    "file": "patches/shaders/sh01-plasma.js"
+  },
+  "preview": "docs/previews/sh01-plasma.webp",
+  "engine": {}
+}

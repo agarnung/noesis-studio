@@ -1,0 +1,17 @@
+{
+  "id": "esfera-ameba",
+  "title": "Esfera ameba",
+  "version": 1,
+  "folder": "spheres",
+  "folderTitle": "esferas",
+  "folderOrder": 2,
+  "tags": [
+    "sphere",
+    "bass"
+  ],
+  "visual": {
+    "file": "patches/patch14.js"
+  },
+  "preview": "docs/previews/esfera-ameba.webp",
+  "engine": {}
+}

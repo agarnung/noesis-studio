@@ -1,0 +1,18 @@
+{
+  "id": "g03-starfield",
+  "title": "Campo de estrellas",
+  "version": 1,
+  "folder": "geometry",
+  "folderTitle": "geometría",
+  "folderOrder": 6,
+  "tags": [
+    "geometría",
+    "stars",
+    "voronoi"
+  ],
+  "visual": {
+    "file": "patches/geometry/g03-starfield.js"
+  },
+  "preview": "docs/previews/g03-starfield.webp",
+  "engine": {}
+}

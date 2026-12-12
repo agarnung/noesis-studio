@@ -1,0 +1,18 @@
+{
+  "id": "t08-block-glitch",
+  "title": "Glitch de bloques",
+  "version": 1,
+  "folder": "textures",
+  "folderTitle": "texturas",
+  "folderOrder": 7,
+  "tags": [
+    "textura",
+    "glitch",
+    "pixelate"
+  ],
+  "visual": {
+    "file": "patches/textures/t08-block-glitch.js"
+  },
+  "preview": "docs/previews/t08-block-glitch.webp",
+  "engine": {}
+}

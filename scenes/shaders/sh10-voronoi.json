@@ -1,0 +1,18 @@
+{
+  "id": "sh10-voronoi",
+  "title": "Voronoi GLSL",
+  "version": 1,
+  "folder": "shaders",
+  "folderTitle": "shaders",
+  "folderOrder": 5,
+  "tags": [
+    "shader",
+    "glsl",
+    "voronoi"
+  ],
+  "visual": {
+    "file": "patches/shaders/sh10-voronoi.js"
+  },
+  "preview": "docs/previews/sh10-voronoi.webp",
+  "engine": {}
+}

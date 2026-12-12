@@ -1,0 +1,17 @@
+{
+  "id": "aurora",
+  "title": "Aurora",
+  "version": 1,
+  "folder": "basics",
+  "folderTitle": "básicas",
+  "folderOrder": 0,
+  "tags": [
+    "noise",
+    "sub"
+  ],
+  "visual": {
+    "file": "patches/patch06.js"
+  },
+  "preview": "docs/previews/aurora.webp",
+  "engine": {}
+}

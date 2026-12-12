@@ -3,7 +3,7 @@ function bassBlend() {
   // ENGINE.val ∈ [0,1]
   // Bajo fuerte → blend pequeño
   // Silencio → blend grande
-  return clamp(1 - ENGINE.val * 1.2, 0.5, 0.9)
+  return clamp(1 - ENGINE.val * 1.2, 0.1, 0.9)
 }
 
 speed = 0.5
@@ -18,7 +18,8 @@ noise(3, 0.02)
   .colorama(0.1)
   .luma(0.59, 0.1)
   .modulatePixelate(noise(3), 500)
-  .blend(src(o0).scale(1.002), 0.9)
+  .blend(src(o0).scale(1.002), 0.6)
+  .add(solid(0.15,0.16,0.22), 0.45)
   .out(o0)
 
 processingLoop();

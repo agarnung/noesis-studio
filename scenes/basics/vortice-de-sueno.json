@@ -1,0 +1,17 @@
+{
+  "id": "vortice-de-sueno",
+  "title": "Vórtice de sueño",
+  "version": 1,
+  "folder": "basics",
+  "folderTitle": "básicas",
+  "folderOrder": 0,
+  "tags": [
+    "shape",
+    "mid"
+  ],
+  "visual": {
+    "file": "patches/patch07.js"
+  },
+  "preview": "docs/previews/vortice-de-sueno.webp",
+  "engine": {}
+}

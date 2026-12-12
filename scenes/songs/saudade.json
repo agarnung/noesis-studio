@@ -1,0 +1,18 @@
+{
+  "id": "saudade",
+  "title": "Saudade",
+  "version": 1,
+  "folder": "songs",
+  "folderTitle": "canciones",
+  "folderOrder": 3,
+  "tags": [
+    "voronoi",
+    "feedback"
+  ],
+  "visual": {
+    "file": "patches/patchSaudade.js"
+  },
+  "preview": "docs/previews/saudade.webp",
+  "engine": {},
+  "audio": "saudade.wav"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "g01-hex-grid",
+  "title": "Rejilla hexagonal",
+  "version": 1,
+  "folder": "geometry",
+  "folderTitle": "geometría",
+  "folderOrder": 6,
+  "tags": [
+    "geometría",
+    "hex",
+    "grid",
+    "bass"
+  ],
+  "visual": {
+    "file": "patches/geometry/g01-hex-grid.js"
+  },
+  "preview": "docs/previews/g01-hex-grid.webp",
+  "engine": {}
+}

@@ -1,0 +1,17 @@
+{
+  "id": "b03-gradient",
+  "title": "Gradiente",
+  "version": 1,
+  "folder": "basics",
+  "folderTitle": "básicas",
+  "folderOrder": 0,
+  "tags": [
+    "simple",
+    "gradient"
+  ],
+  "visual": {
+    "file": "patches/basics/b03-gradient.js"
+  },
+  "preview": "docs/previews/b03-gradient.webp",
+  "engine": {}
+}

@@ -1,0 +1,27 @@
+{
+  "id": "c05-spectrum-orbit",
+  "title": "Órbita espectral",
+  "version": 1,
+  "folder": "complete",
+  "folderTitle": "completas",
+  "folderOrder": 4,
+  "tags": [
+    "spectrum",
+    "orbit"
+  ],
+  "visual": {
+    "file": "patches/complete/c05-spectrum-orbit.js"
+  },
+  "preview": "docs/previews/c05-spectrum-orbit.webp",
+  "engine": {},
+  "params": {
+    "speed": {
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "value": 0.4,
+      "label": "Velocidad"
+    }
+  }
+}

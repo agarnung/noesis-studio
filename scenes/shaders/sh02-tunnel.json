@@ -1,0 +1,19 @@
+{
+  "id": "sh02-tunnel",
+  "title": "Túnel GLSL",
+  "version": 1,
+  "folder": "shaders",
+  "folderTitle": "shaders",
+  "folderOrder": 5,
+  "tags": [
+    "shader",
+    "glsl",
+    "tunnel",
+    "bass"
+  ],
+  "visual": {
+    "file": "patches/shaders/sh02-tunnel.js"
+  },
+  "preview": "docs/previews/sh02-tunnel.webp",
+  "engine": {}
+}

@@ -1,0 +1,18 @@
+{
+  "id": "zozobra",
+  "title": "Zozobra",
+  "version": 1,
+  "folder": "spheres",
+  "folderTitle": "esferas",
+  "folderOrder": 2,
+  "tags": [
+    "sphere",
+    "bass"
+  ],
+  "visual": {
+    "file": "patches/patchZozobra.js"
+  },
+  "preview": "docs/previews/zozobra.webp",
+  "engine": {},
+  "audio": "zozobra.wav"
+}

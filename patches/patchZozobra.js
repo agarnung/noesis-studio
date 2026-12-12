@@ -47,12 +47,12 @@ src(o1)
       // para que la esfera se deforme con lo que pasa atrás.
       noise(
         () => {
-          const bassEffect = audio.currentTime >= 18.25 ? 25 * impulse.infra.value : 2;
+          const bassEffect = 2 + 25 * ENGINE.smoothKick;
           return bassEffect;
         }
         , 0.5), 
       4.0, 
-      time * 0.4
+      time * 0.4 + ENGINE.bands.bass * 0.8
     )
   )
   .out(o1)
