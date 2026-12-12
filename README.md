@@ -66,6 +66,7 @@ canciones antiguas:
 - **Benchmark de escenas en sincronía:** `npm run benchmark:scenes` (Demucs + Chrome
   headless con audio real, correlación/latencia/jitter/fades; ver
   `docs/SCENE-BENCHMARK.md`).
+- **Benchmark multipista:** `npm run benchmark:scenes:multi` (3 pistas, 3 presets).
 
 ### Escenas
 
