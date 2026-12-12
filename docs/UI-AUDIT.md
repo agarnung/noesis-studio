@@ -75,8 +75,12 @@ legibles y que el flujo de escenas/patches sea claro.
 - **Onsets por clic**: interruptor en el panel Audio. Activado, el clic izquierdo sobre
   el lienzo genera un impulso que sustituye a las bandas y onsets del audio: la escena
   responde al clic, no a la canción. Desactivado, vuelve la reactividad del audio. El audio
-  sigue sonando y se graba.
+  sigue sonando y se graba. Se recuerda entre sesiones y se alterna con **O**.
+- **Modal Acerca de**: licencia GPL-3.0, autoría, descargo de responsabilidad y enlaces
+  a repositorio, Buy Me a Coffee, Hydra, web del proyecto, YouTube y GitHub.
+- **Persistencia**: el preset del motor y el estado de onsets por clic se guardan en
+  `localStorage`.
 - Sliders cuadrados, panel sin scroll y presets visibles.
 - Exportar/Importar patch y exportar escena JSON.
 - Suavizado de impulsos, highpass/compressor live y presets de frecuencia.
-- Tests 43/43 y comprobación de reactividad 75/75.
+- Tests 45/45 y comprobación de reactividad 75/75.

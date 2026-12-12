@@ -33,7 +33,10 @@ canciones antiguas:
 - **Onsets por clic**: interruptor en el panel Audio. Si está activado, el clic
   izquierdo sobre el lienzo genera un impulso que **sustituye a las bandas y onsets del
   audio**: la escena responde al clic, no a la canción. Si está desactivado, vuelve la
-  reactividad del audio. El audio se puede seguir grabando.
+  reactividad del audio. El audio se puede seguir grabando. Se recuerda entre sesiones y
+  se puede alternar con la tecla **O**.
+- **Modal Acerca de**: autoría, licencia GPL-3.0, descargo de responsabilidad y
+  enlaces al repositorio, Buy Me a Coffee, Hydra, web del proyecto, YouTube y GitHub.
 - **Biblioteca de 75 escenas agrupadas por carpetas** (básicas, ritmo, esferas,
   canciones, completas, shaders GLSL, geometría y texturas) con **previews animadas WebP** en la vista de escenas,
   botón para **replegar/desplegar todas las carpetas**, captura PNG del fotograma
@@ -102,6 +105,8 @@ espectro CQT + onda **sin scroll** (2 columnas a partir de 900 px de alto, 3 col
 en pantallas bajas), con sliders cuadrados más grandes y placeholders cuando no hay señal:
 
 ![Panel de audio compacto](./docs/screenshots/studio-audio-compact.png)
+
+![Modal Acerca de con licencia, autoría y enlaces](./docs/screenshots/studio-about.png)
 
 ### Capturas
 

@@ -111,9 +111,13 @@ abajo está corregido y cubierto por tests o por validación en Chromium headles
 
 ## Verificación
 
-- `npm test`: **43/43**.
+- `npm test`: **45/45**.
 - `npm run bench`: ≈**2.6–2.9 ms/frame** (FFT 8192 + CQT 85 bins + DWT/CWT).
 - Vista de escenas: 75 escenas en 8 carpetas, previews WebP y botón para plegar todo.
+- Escenas de feedback estabilizadas (Vórtice, Hilos de seda, Aurora, Anástrofe,
+  Quiasmo, Motivo demoníaco, t10-ghost); sin negros permanentes en el benchmark.
+- Modal Acerca de con autoría, licencia GPL-3.0, descargo y enlaces; ajustes de
+  onsets y preset persistidos en `localStorage`.
 - Panel Audio compacto sin scroll, sliders cuadrados y 6 presets de motor.
 - Micrófono: `noiseSuppression`, `autoGainControl`, `echoCancellation`, highpass y compresor.
 - Suavizado de impulsos (`smoothing`) y `ENGINE.smooth*`; 75/75 escenas reactivas.

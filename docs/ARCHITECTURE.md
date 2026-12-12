@@ -196,6 +196,11 @@ capturada o a las iniciales.
   (80 Hz + 3 kHz): CQT de 85 bins con pico en ~77.8 Hz, pitch YIN en
   ~87.9 Hz, DWT/CWT activos, y un WAV de golpes dispara
   `onset.value = 0.81`, `kick = 0.774`, `snare = 1`.
+- **Modal Acerca de**: capa de UI sin dependencias que muestra autoría, licencia
+GPL-3.0, descargo de responsabilidad y enlaces del proyecto; se abre desde el header,
+con `Escape` o clic en el fondo.
+- **Persistencia de UI**: preset del motor y onsets por clic se guardan en
+`localStorage` (`noesis.preset`, `noesis.onsetClick`).
 - **Onsets por clic**: `AudioEngine.setOnsetSource("manual")` activa un modo de
 performance manual. Mientras está activo, `_manualFeatures()` convierte el impulso del clic
 izquierdo en bandas, RMS, tono, pitch, tempo, transiente y onset; el análisis del audio y
