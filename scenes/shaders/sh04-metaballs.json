@@ -1,0 +1,19 @@
+{
+  "id": "sh04-metaballs",
+  "title": "Metaballs GLSL",
+  "version": 1,
+  "folder": "shaders",
+  "folderTitle": "shaders",
+  "folderOrder": 5,
+  "tags": [
+    "shader",
+    "glsl",
+    "metaballs",
+    "organic"
+  ],
+  "visual": {
+    "file": "patches/shaders/sh04-metaballs.js"
+  },
+  "preview": "docs/previews/sh04-metaballs.webp",
+  "engine": {}
+}

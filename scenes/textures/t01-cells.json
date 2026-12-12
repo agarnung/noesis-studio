@@ -1,0 +1,18 @@
+{
+  "id": "t01-cells",
+  "title": "Células",
+  "version": 1,
+  "folder": "textures",
+  "folderTitle": "texturas",
+  "folderOrder": 7,
+  "tags": [
+    "textura",
+    "cells",
+    "feedback"
+  ],
+  "visual": {
+    "file": "patches/textures/t01-cells.js"
+  },
+  "preview": "docs/previews/t01-cells.webp",
+  "engine": {}
+}

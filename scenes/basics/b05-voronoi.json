@@ -1,0 +1,17 @@
+{
+  "id": "b05-voronoi",
+  "title": "Voronoi",
+  "version": 1,
+  "folder": "basics",
+  "folderTitle": "básicas",
+  "folderOrder": 0,
+  "tags": [
+    "simple",
+    "voronoi"
+  ],
+  "visual": {
+    "file": "patches/basics/b05-voronoi.js"
+  },
+  "preview": "docs/previews/b05-voronoi.webp",
+  "engine": {}
+}

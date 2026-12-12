@@ -1,0 +1,19 @@
+{
+  "id": "sh05-fbm",
+  "title": "FBM GLSL",
+  "version": 1,
+  "folder": "shaders",
+  "folderTitle": "shaders",
+  "folderOrder": 5,
+  "tags": [
+    "shader",
+    "glsl",
+    "fbm",
+    "noise"
+  ],
+  "visual": {
+    "file": "patches/shaders/sh05-fbm.js"
+  },
+  "preview": "docs/previews/sh05-fbm.webp",
+  "engine": {}
+}

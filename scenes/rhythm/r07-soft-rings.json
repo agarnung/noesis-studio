@@ -1,0 +1,28 @@
+{
+  "id": "r07-soft-rings",
+  "title": "Anillos suaves",
+  "version": 1,
+  "folder": "rhythm",
+  "folderTitle": "ritmo",
+  "folderOrder": 1,
+  "tags": [
+    "ritmo",
+    "smooth",
+    "onset"
+  ],
+  "visual": {
+    "file": "patches/rhythm/r07-soft-rings.js"
+  },
+  "preview": "docs/previews/r07-soft-rings.webp",
+  "engine": {},
+  "params": {
+    "speed": {
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "value": 0.4,
+      "label": "Velocidad"
+    }
+  }
+}

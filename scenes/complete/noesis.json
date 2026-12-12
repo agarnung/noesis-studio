@@ -1,0 +1,58 @@
+{
+  "id": "noesis",
+  "title": "Noesis (CQT + wavelet)",
+  "version": 1,
+  "folder": "complete",
+  "folderTitle": "completas",
+  "folderOrder": 4,
+  "tags": [
+    "cqt",
+    "wavelet",
+    "onset"
+  ],
+  "visual": {
+    "file": "patches/patchNoesis.js"
+  },
+  "preview": "docs/previews/noesis.webp",
+  "engine": {},
+  "audio": "noesis.wav",
+  "params": {
+    "speed": {
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "value": 0.4,
+      "label": "Velocidad"
+    },
+    "bassDrive": {
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "value": 1,
+      "label": "Empuje de bajo"
+    },
+    "hueArc": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "value": 0.65,
+      "label": "Arco de color"
+    },
+    "feedback": {
+      "type": "range",
+      "min": 0,
+      "max": 0.99,
+      "step": 0.01,
+      "value": 0.92,
+      "label": "Feedback"
+    },
+    "kickMask": {
+      "type": "checkbox",
+      "value": true,
+      "label": "Máscara por golpe"
+    }
+  }
+}

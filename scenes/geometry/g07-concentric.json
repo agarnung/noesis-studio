@@ -1,0 +1,18 @@
+{
+  "id": "g07-concentric",
+  "title": "Concéntricos",
+  "version": 1,
+  "folder": "geometry",
+  "folderTitle": "geometría",
+  "folderOrder": 6,
+  "tags": [
+    "geometría",
+    "rings",
+    "onset"
+  ],
+  "visual": {
+    "file": "patches/geometry/g07-concentric.js"
+  },
+  "preview": "docs/previews/g07-concentric.webp",
+  "engine": {}
+}

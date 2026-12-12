@@ -1,0 +1,27 @@
+{
+  "id": "c04-synesthesia",
+  "title": "Sinestesia viva",
+  "version": 1,
+  "folder": "complete",
+  "folderTitle": "completas",
+  "folderOrder": 4,
+  "tags": [
+    "pitch",
+    "color"
+  ],
+  "visual": {
+    "file": "patches/complete/c04-synesthesia.js"
+  },
+  "preview": "docs/previews/c04-synesthesia.webp",
+  "engine": {},
+  "params": {
+    "speed": {
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "value": 0.4,
+      "label": "Velocidad"
+    }
+  }
+}

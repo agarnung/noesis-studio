@@ -1,0 +1,28 @@
+{
+  "id": "r06-frequency-palette",
+  "title": "Paleta por frecuencia",
+  "version": 1,
+  "folder": "rhythm",
+  "folderTitle": "ritmo",
+  "folderOrder": 1,
+  "tags": [
+    "ritmo",
+    "color",
+    "frecuencia"
+  ],
+  "visual": {
+    "file": "patches/rhythm/r06-frequency-palette.js"
+  },
+  "preview": "docs/previews/r06-frequency-palette.webp",
+  "engine": {},
+  "params": {
+    "speed": {
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "value": 0.4,
+      "label": "Velocidad"
+    }
+  }
+}

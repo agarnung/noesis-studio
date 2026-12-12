@@ -1,4 +1,4 @@
-const bassPower = () => Math.min(Math.max(ENGINE.val * 3.0, 0.1), 0.7);
+const bassPower = () => Math.min(Math.max(ENGINE.val * 1.6, 0), 1);
 
 // 1. Aumentamos la escala del ruido (el primer parámetro) para ganar granularidad
 // 2. Usamos el tercer parámetro de noise para añadir "detalle" (octavas)
@@ -19,7 +19,7 @@ noise(25, 0.1, 4) // Escala 25 = grano fino / 4 = detalle extra
   .blend(noise(50, 0.05).color(0.4, 0.5, 0.6), () => (Math.sin(time)*0.5+0.5) * 0.1)
   
   // Feedback para profundidad sin emborronar
-  .blend(o0, 0.6)
+  .blend(o0, 0.5)
   .blend(o0, 0.3)
   
   // El "golpe" de luz ahora es un destello granulado
@@ -31,7 +31,8 @@ noise(25, 0.1, 4) // Escala 25 = grano fino / 4 = detalle extra
   )
   
   .contrast(1.4) // El contraste alto define mejor el grano
-  .brightness(() => bassPower() * 0.05)
+  .brightness(() => 0.15 + bassPower() * 0.55)
+  .scale(() => 1 + bassPower() * 1.5)
   .out(o0)
 
 HydraShared.startProcessingLoop();

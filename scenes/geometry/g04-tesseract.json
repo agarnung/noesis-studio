@@ -1,0 +1,18 @@
+{
+  "id": "g04-tesseract",
+  "title": "Tesseracto",
+  "version": 1,
+  "folder": "geometry",
+  "folderTitle": "geometría",
+  "folderOrder": 6,
+  "tags": [
+    "geometría",
+    "cube",
+    "recursive"
+  ],
+  "visual": {
+    "file": "patches/geometry/g04-tesseract.js"
+  },
+  "preview": "docs/previews/g04-tesseract.webp",
+  "engine": {}
+}

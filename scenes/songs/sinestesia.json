@@ -1,0 +1,19 @@
+{
+  "id": "sinestesia",
+  "title": "Sinestesia",
+  "version": 1,
+  "folder": "songs",
+  "folderTitle": "canciones",
+  "folderOrder": 3,
+  "tags": [
+    "bass",
+    "noise",
+    "feedback"
+  ],
+  "visual": {
+    "file": "patches/patchSinestesia.js"
+  },
+  "preview": "docs/previews/sinestesia.webp",
+  "engine": {},
+  "audio": "sinestesia.wav"
+}

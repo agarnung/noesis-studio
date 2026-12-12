@@ -1,0 +1,17 @@
+{
+  "id": "r01-pulse",
+  "title": "Pulso",
+  "version": 1,
+  "folder": "rhythm",
+  "folderTitle": "ritmo",
+  "folderOrder": 1,
+  "tags": [
+    "ritmo",
+    "kick"
+  ],
+  "visual": {
+    "file": "patches/rhythm/r01-pulse.js"
+  },
+  "preview": "docs/previews/r01-pulse.webp",
+  "engine": {}
+}

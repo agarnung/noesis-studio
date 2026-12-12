@@ -1,0 +1,17 @@
+{
+  "id": "hilos-de-seda",
+  "title": "Hilos de seda",
+  "version": 1,
+  "folder": "basics",
+  "folderTitle": "básicas",
+  "folderOrder": 0,
+  "tags": [
+    "osc",
+    "bass"
+  ],
+  "visual": {
+    "file": "patches/patch04.js"
+  },
+  "preview": "docs/previews/hilos-de-seda.webp",
+  "engine": {}
+}

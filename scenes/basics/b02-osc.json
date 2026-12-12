@@ -1,0 +1,17 @@
+{
+  "id": "b02-osc",
+  "title": "Oscilador",
+  "version": 1,
+  "folder": "basics",
+  "folderTitle": "básicas",
+  "folderOrder": 0,
+  "tags": [
+    "simple",
+    "osc"
+  ],
+  "visual": {
+    "file": "patches/basics/b02-osc.js"
+  },
+  "preview": "docs/previews/b02-osc.webp",
+  "engine": {}
+}

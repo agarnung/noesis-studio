@@ -1,0 +1,17 @@
+{
+  "id": "esfera",
+  "title": "Esfera",
+  "version": 1,
+  "folder": "spheres",
+  "folderTitle": "esferas",
+  "folderOrder": 2,
+  "tags": [
+    "sphere",
+    "bass"
+  ],
+  "visual": {
+    "file": "patches/patch13.js"
+  },
+  "preview": "docs/previews/esfera.webp",
+  "engine": {}
+}

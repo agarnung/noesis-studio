@@ -1,0 +1,17 @@
+{
+  "id": "b04-shape",
+  "title": "Forma",
+  "version": 1,
+  "folder": "basics",
+  "folderTitle": "básicas",
+  "folderOrder": 0,
+  "tags": [
+    "simple",
+    "shape"
+  ],
+  "visual": {
+    "file": "patches/basics/b04-shape.js"
+  },
+  "preview": "docs/previews/b04-shape.webp",
+  "engine": {}
+}

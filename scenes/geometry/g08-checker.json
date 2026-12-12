@@ -1,0 +1,17 @@
+{
+  "id": "g08-checker",
+  "title": "Tablero",
+  "version": 1,
+  "folder": "geometry",
+  "folderTitle": "geometría",
+  "folderOrder": 6,
+  "tags": [
+    "geometría",
+    "checker"
+  ],
+  "visual": {
+    "file": "patches/geometry/g08-checker.js"
+  },
+  "preview": "docs/previews/g08-checker.webp",
+  "engine": {}
+}

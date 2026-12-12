@@ -1,4 +1,6 @@
-// Esfera 3D ameba sobre fondo suave 
+// Esfera 3D ameba sobre fondo suave
+const bass = () => ENGINE.bands.bass || 0;
+const hit = () => ENGINE.smoothOnset || 0; 
 
 // LIMPIEZA INICIAL
 hush()
@@ -58,7 +60,7 @@ setFunction({
 
 // 3. BUFFER o1: TU FONDO (Intacto)
 src(o1)
-  .modulate(noise(3), 0.25).thresh(0.85, 0.9)
+  .modulate(noise(3), () => 0.25 + bass() * 0.25).thresh(0.85, 0.9)
   .blend(noise(4), 0.1).colorama(0.2)
   .blend(gradient(0.5).hue(0.1), 0.1)
   .out(o1)
@@ -71,8 +73,8 @@ src(o2)
     .sphereUV(
       // Pasamos la deformación. IMPORTANTE: Copiaremos esto abajo.
       noise(2, 0.5).blend(src(o1).color(1,0,0), 0.1), 
-      4.0, 
-      time * 0.4
+      4.0 + bass() * 1.2, 
+      time * 0.4 + hit() * 0.4
     )
   )
   .out(o2)
@@ -86,7 +88,7 @@ src(o3)
       // USAMOS EXACTAMENTE LA MISMA DEFORMACIÓN QUE ARRIBA
       // Esto asegura que la máscara tenga los mismos bultos que la esfera
       noise(2, 0.5).blend(src(o1).color(1,0,0), 0.1), 
-      4.0 
+      4.0 + bass() * 1.2
     )
   )
   .out(o3)

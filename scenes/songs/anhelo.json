@@ -1,0 +1,18 @@
+{
+  "id": "anhelo",
+  "title": "Anhelo",
+  "version": 1,
+  "folder": "songs",
+  "folderTitle": "canciones",
+  "folderOrder": 3,
+  "tags": [
+    "bass",
+    "blend"
+  ],
+  "visual": {
+    "file": "patches/patchAnhelo.js"
+  },
+  "preview": "docs/previews/anhelo.webp",
+  "engine": {},
+  "audio": "anhelo.wav"
+}

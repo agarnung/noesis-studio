@@ -1,0 +1,17 @@
+{
+  "id": "r04-spectrum",
+  "title": "Espectro",
+  "version": 1,
+  "folder": "rhythm",
+  "folderTitle": "ritmo",
+  "folderOrder": 1,
+  "tags": [
+    "ritmo",
+    "cqt"
+  ],
+  "visual": {
+    "file": "patches/rhythm/r04-spectrum.js"
+  },
+  "preview": "docs/previews/r04-spectrum.webp",
+  "engine": {}
+}

@@ -1,0 +1,18 @@
+{
+  "id": "t07-rgb-shift",
+  "title": "Desplazamiento RGB",
+  "version": 1,
+  "folder": "textures",
+  "folderTitle": "texturas",
+  "folderOrder": 7,
+  "tags": [
+    "textura",
+    "rgb",
+    "glitch"
+  ],
+  "visual": {
+    "file": "patches/textures/t07-rgb-shift.js"
+  },
+  "preview": "docs/previews/t07-rgb-shift.webp",
+  "engine": {}
+}

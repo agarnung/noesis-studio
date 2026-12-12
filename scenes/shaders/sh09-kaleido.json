@@ -1,0 +1,18 @@
+{
+  "id": "sh09-kaleido",
+  "title": "Kaleido GLSL",
+  "version": 1,
+  "folder": "shaders",
+  "folderTitle": "shaders",
+  "folderOrder": 5,
+  "tags": [
+    "shader",
+    "glsl",
+    "kaleidoscope"
+  ],
+  "visual": {
+    "file": "patches/shaders/sh09-kaleido.js"
+  },
+  "preview": "docs/previews/sh09-kaleido.webp",
+  "engine": {}
+}

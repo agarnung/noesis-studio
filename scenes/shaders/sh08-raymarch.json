@@ -1,0 +1,19 @@
+{
+  "id": "sh08-raymarch",
+  "title": "Raymarch GLSL",
+  "version": 1,
+  "folder": "shaders",
+  "folderTitle": "shaders",
+  "folderOrder": 5,
+  "tags": [
+    "shader",
+    "glsl",
+    "raymarch",
+    "3d"
+  ],
+  "visual": {
+    "file": "patches/shaders/sh08-raymarch.js"
+  },
+  "preview": "docs/previews/sh08-raymarch.webp",
+  "engine": {}
+}

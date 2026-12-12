@@ -1,0 +1,17 @@
+{
+  "id": "nebulosa-iii",
+  "title": "Nebulosa III",
+  "version": 1,
+  "folder": "basics",
+  "folderTitle": "básicas",
+  "folderOrder": 0,
+  "tags": [
+    "noise",
+    "sub"
+  ],
+  "visual": {
+    "file": "patches/patch03.js"
+  },
+  "preview": "docs/previews/nebulosa-iii.webp",
+  "engine": {}
+}

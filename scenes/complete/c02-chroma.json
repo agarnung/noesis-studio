@@ -1,0 +1,27 @@
+{
+  "id": "c02-chroma",
+  "title": "Croma",
+  "version": 1,
+  "folder": "complete",
+  "folderTitle": "completas",
+  "folderOrder": 4,
+  "tags": [
+    "chroma",
+    "key"
+  ],
+  "visual": {
+    "file": "patches/complete/c02-chroma.js"
+  },
+  "preview": "docs/previews/c02-chroma.webp",
+  "engine": {},
+  "params": {
+    "speed": {
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "value": 0.4,
+      "label": "Velocidad"
+    }
+  }
+}

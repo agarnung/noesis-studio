@@ -1,0 +1,18 @@
+{
+  "id": "patxi",
+  "title": "Patxi",
+  "version": 1,
+  "folder": "songs",
+  "folderTitle": "canciones",
+  "folderOrder": 3,
+  "tags": [
+    "grain",
+    "bass"
+  ],
+  "visual": {
+    "file": "patches/patxi.js"
+  },
+  "preview": "docs/previews/patxi.webp",
+  "engine": {},
+  "audio": "patxi.wav"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "reducto",
+  "title": "Reducto",
+  "version": 1,
+  "folder": "songs",
+  "folderTitle": "canciones",
+  "folderOrder": 3,
+  "tags": [
+    "voronoi",
+    "time"
+  ],
+  "visual": {
+    "file": "patches/patchReducto.js"
+  },
+  "preview": "docs/previews/reducto.webp",
+  "engine": {},
+  "audio": "reducto.wav"
+}

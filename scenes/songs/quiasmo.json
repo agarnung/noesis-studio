@@ -1,0 +1,18 @@
+{
+  "id": "quiasmo",
+  "title": "Quiasmo",
+  "version": 1,
+  "folder": "songs",
+  "folderTitle": "canciones",
+  "folderOrder": 3,
+  "tags": [
+    "voronoi",
+    "feedback"
+  ],
+  "visual": {
+    "file": "patches/patchQuiasmo.js"
+  },
+  "preview": "docs/previews/quiasmo.webp",
+  "engine": {},
+  "audio": "quiasmo.wav"
+}

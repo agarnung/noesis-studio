@@ -1,0 +1,18 @@
+{
+  "id": "t04-moss",
+  "title": "Musgo",
+  "version": 1,
+  "folder": "textures",
+  "folderTitle": "texturas",
+  "folderOrder": 7,
+  "tags": [
+    "textura",
+    "moss",
+    "noise"
+  ],
+  "visual": {
+    "file": "patches/textures/t04-moss.js"
+  },
+  "preview": "docs/previews/t04-moss.webp",
+  "engine": {}
+}

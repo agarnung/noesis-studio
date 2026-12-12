@@ -1,0 +1,18 @@
+{
+  "id": "sosiego",
+  "title": "Sosiego",
+  "version": 1,
+  "folder": "songs",
+  "folderTitle": "canciones",
+  "folderOrder": 3,
+  "tags": [
+    "ambient",
+    "bass"
+  ],
+  "visual": {
+    "file": "patches/patchSosiego.js"
+  },
+  "preview": "docs/previews/sosiego.webp",
+  "engine": {},
+  "audio": "sosiego.wav"
+}

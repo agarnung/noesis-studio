@@ -1,0 +1,18 @@
+{
+  "id": "t02-coral",
+  "title": "Coral",
+  "version": 1,
+  "folder": "textures",
+  "folderTitle": "texturas",
+  "folderOrder": 7,
+  "tags": [
+    "textura",
+    "coral",
+    "organic"
+  ],
+  "visual": {
+    "file": "patches/textures/t02-coral.js"
+  },
+  "preview": "docs/previews/t02-coral.webp",
+  "engine": {}
+}

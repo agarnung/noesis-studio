@@ -1,0 +1,17 @@
+{
+  "id": "luz-polarizada",
+  "title": "Luz polarizada",
+  "version": 1,
+  "folder": "basics",
+  "folderTitle": "básicas",
+  "folderOrder": 0,
+  "tags": [
+    "osc",
+    "bass"
+  ],
+  "visual": {
+    "file": "patches/patch09.js"
+  },
+  "preview": "docs/previews/luz-polarizada.webp",
+  "engine": {}
+}

@@ -1,0 +1,18 @@
+{
+  "id": "t06-scanlines",
+  "title": "Líneas de barrido",
+  "version": 1,
+  "folder": "textures",
+  "folderTitle": "texturas",
+  "folderOrder": 7,
+  "tags": [
+    "textura",
+    "scanlines",
+    "vhs"
+  ],
+  "visual": {
+    "file": "patches/textures/t06-scanlines.js"
+  },
+  "preview": "docs/previews/t06-scanlines.webp",
+  "engine": {}
+}

@@ -1,0 +1,18 @@
+{
+  "id": "t03-veins",
+  "title": "Venas",
+  "version": 1,
+  "folder": "textures",
+  "folderTitle": "texturas",
+  "folderOrder": 7,
+  "tags": [
+    "textura",
+    "veins",
+    "voronoi"
+  ],
+  "visual": {
+    "file": "patches/textures/t03-veins.js"
+  },
+  "preview": "docs/previews/t03-veins.webp",
+  "engine": {}
+}

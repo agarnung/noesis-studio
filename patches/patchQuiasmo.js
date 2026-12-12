@@ -1,5 +1,5 @@
 // 1. Optimizamos las funciones para que sean dinámicas
-const bassBlend = () => Math.min(Math.max(1 - (ENGINE.val * 2.2), 0.35), 0.95);
+const bassBlend = () => Math.min(Math.max(1 - (ENGINE.val * 1.2), 0.1), 0.9);
 const bassPower = () => Math.min(Math.max(ENGINE.val * 2.5, 0), 1);
 
 // 2. Colores reactivos: en lugar de un random estático, 
@@ -17,13 +17,15 @@ noise(3, 0.05)
     () => 16 + (20 * bassPower()) // La rejilla también reacciona
   )
   .contrast(() => 1.1 + (0.4 * bassPower()))
+  .scale(() => 1 + bassPower() * 0.6)
   
   // Feedback dinámico: el escalado y la mezcla ahora responden al ENGINE
   .blend(
     src(o0)
       .scale(() => 1.001 + (0.02 * bassPower())) // Pulso visual
-      .modulateRotate(noise(1, 0.01), () => bassPower() * 0.1), // Distorsión orgánica
-    () => 0.85 - (0.1 * bassPower()) // Menos persistencia cuando hay más potencia
+      .modulateRotate(noise(1, 0.01), () => bassPower() * 0.35), // Distorsión orgánica
+    () => 0.5 - (0.1 * bassPower()) // Menos persistencia cuando hay más potencia
   )
+  .add(solid(0.12,0.14,0.2), 0.45)
   .out(o0)
 

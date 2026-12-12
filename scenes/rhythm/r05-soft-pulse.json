@@ -1,0 +1,27 @@
+{
+  "id": "r05-soft-pulse",
+  "title": "Pulso suave",
+  "version": 1,
+  "folder": "rhythm",
+  "folderTitle": "ritmo",
+  "folderOrder": 1,
+  "tags": [
+    "ritmo",
+    "smooth"
+  ],
+  "visual": {
+    "file": "patches/rhythm/r05-soft-pulse.js"
+  },
+  "preview": "docs/previews/r05-soft-pulse.webp",
+  "engine": {},
+  "params": {
+    "speed": {
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "value": 0.4,
+      "label": "Velocidad"
+    }
+  }
+}

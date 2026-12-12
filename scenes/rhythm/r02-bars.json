@@ -1,0 +1,17 @@
+{
+  "id": "r02-bars",
+  "title": "Barras de bajo",
+  "version": 1,
+  "folder": "rhythm",
+  "folderTitle": "ritmo",
+  "folderOrder": 1,
+  "tags": [
+    "ritmo",
+    "bass"
+  ],
+  "visual": {
+    "file": "patches/rhythm/r02-bars.js"
+  },
+  "preview": "docs/previews/r02-bars.webp",
+  "engine": {}
+}

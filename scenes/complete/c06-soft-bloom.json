@@ -1,0 +1,28 @@
+{
+  "id": "c06-soft-bloom",
+  "title": "Bloom suave",
+  "version": 1,
+  "folder": "complete",
+  "folderTitle": "completas",
+  "folderOrder": 4,
+  "tags": [
+    "chroma",
+    "bands",
+    "smooth"
+  ],
+  "visual": {
+    "file": "patches/complete/c06-soft-bloom.js"
+  },
+  "preview": "docs/previews/c06-soft-bloom.webp",
+  "engine": {},
+  "params": {
+    "speed": {
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "value": 0.4,
+      "label": "Velocidad"
+    }
+  }
+}

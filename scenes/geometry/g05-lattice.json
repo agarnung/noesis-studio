@@ -1,0 +1,18 @@
+{
+  "id": "g05-lattice",
+  "title": "Retícula",
+  "version": 1,
+  "folder": "geometry",
+  "folderTitle": "geometría",
+  "folderOrder": 6,
+  "tags": [
+    "geometría",
+    "lattice",
+    "grid"
+  ],
+  "visual": {
+    "file": "patches/geometry/g05-lattice.js"
+  },
+  "preview": "docs/previews/g05-lattice.webp",
+  "engine": {}
+}

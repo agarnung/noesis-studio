@@ -1,0 +1,17 @@
+{
+  "id": "g09-triangles",
+  "title": "Triángulos",
+  "version": 1,
+  "folder": "geometry",
+  "folderTitle": "geometría",
+  "folderOrder": 6,
+  "tags": [
+    "geometría",
+    "triangles"
+  ],
+  "visual": {
+    "file": "patches/geometry/g09-triangles.js"
+  },
+  "preview": "docs/previews/g09-triangles.webp",
+  "engine": {}
+}

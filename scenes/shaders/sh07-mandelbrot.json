@@ -1,0 +1,19 @@
+{
+  "id": "sh07-mandelbrot",
+  "title": "Mandelbrot GLSL",
+  "version": 1,
+  "folder": "shaders",
+  "folderTitle": "shaders",
+  "folderOrder": 5,
+  "tags": [
+    "shader",
+    "glsl",
+    "mandelbrot",
+    "fractal"
+  ],
+  "visual": {
+    "file": "patches/shaders/sh07-mandelbrot.js"
+  },
+  "preview": "docs/previews/sh07-mandelbrot.webp",
+  "engine": {}
+}

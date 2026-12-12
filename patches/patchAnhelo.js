@@ -3,7 +3,7 @@ function bassBlend() {
   // ENGINE.val ∈ [0,1]
   // Bajo fuerte → blend pequeño
   // Silencio → blend grande
-  return clamp(1 - ENGINE.val * 1.2, 0.5, 0.9)
+  return clamp(1 - ENGINE.val * 1.2, 0.1, 0.9)
 }
 
 speed = 0.5
@@ -14,7 +14,9 @@ noise(2, 0.15)
   .modulate(noise(3), () =>  0.5)
   .mask(shape(50, 0.8, 0.5))
   .kaleid(2)
-  .modulateRotate(src(o0), () => 0.1)
+  .modulateRotate(src(o0), () => 0.1 + ENGINE.val * 0.5)
+  .scale(() => 1 + ENGINE.val * 0.5)
+  .brightness(() => 0.05 + ENGINE.val * 0.3)
   .contrast(1.5)
   .blend(
     noise(5)
@@ -26,7 +28,7 @@ noise(2, 0.15)
       .pixelate(2000, 2000)
       .scrollX(0.001)
       .scale(1.1),
-    () => (audio.currentTime <= 14) ? 0.85 : bassBlend()
+    () => bassBlend()
   )
 
   .out(o0)
