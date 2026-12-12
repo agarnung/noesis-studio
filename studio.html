@@ -112,14 +112,106 @@
       background: var(--panel-2);
       border: 1px solid var(--line);
     }
-    #bmc-btn {
+    #bmc-btn, #about-btn {
       text-decoration: none;
       color: var(--text);
       gap: 6px;
       font-weight: 600;
     }
-    #bmc-btn:hover { border-color: var(--accent); color: var(--accent); }
-    #bmc-btn svg { flex: none; }
+    #bmc-btn:hover, #about-btn:hover { border-color: var(--accent); color: var(--accent); }
+    #bmc-btn svg, #about-btn svg { flex: none; }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(4, 5, 9, .74);
+      backdrop-filter: blur(7px);
+    }
+    .modal[hidden] { display: none; }
+    .modal-card {
+      width: min(560px, 100%);
+      max-height: min(82vh, 720px);
+      overflow-y: auto;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #12151f, #0c0e16);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .65);
+      transform: translateY(8px);
+      opacity: 0;
+      transition: transform .16s ease, opacity .16s ease;
+    }
+    .modal.show .modal-card { transform: translateY(0); opacity: 1; }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .modal-head .eyebrow { font-size: 10px; letter-spacing: .14em; color: var(--accent); font-weight: 700; }
+    .modal-head h2 { margin: 3px 0 0; font-size: 22px; letter-spacing: -.01em; }
+    .modal-sub { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 8px;
+      font-size: 18px;
+      line-height: 1;
+      flex: none;
+    }
+    .about-body { display: grid; gap: 14px; }
+    .about-body p { margin: 0; color: #c9d2e2; font-size: 12.5px; line-height: 1.55; }
+    #about-modal a { color: var(--accent); text-decoration: none; }
+    #about-modal a:hover { text-decoration: underline; }
+    .about-meta {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel-2);
+    }
+    .about-meta > div { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: baseline; }
+    .about-meta dt { color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .about-meta dd { margin: 0; font-size: 12px; color: var(--text); }
+    .about-meta dd span { color: var(--muted); }
+    .about-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .about-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--panel-2);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 11.5px;
+    }
+    .about-links a:hover { border-color: var(--accent); color: var(--accent); }
+    .about-links a::after { content: "↗"; color: var(--muted); font-size: 11px; }
+    .about-note {
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      background: rgba(55, 224, 176, .06);
+      color: #c9d2e2 !important;
+      font-size: 11.5px !important;
+    }
+    @media (max-width: 720px) {
+      .about-links { grid-template-columns: 1fr; }
+    }
     .pill .led {
       width: 8px; height: 8px; border-radius: 50%;
       background: var(--muted);
@@ -390,6 +482,11 @@
     #engine-controls .control input[type="range"] { height: 8px; }
     #engine-controls .control input[type="number"],
     #engine-controls .control select { padding: 4px 6px; font-size: 10px; }
+    @media (max-width: 1100px) {
+      #tab-audio.active { gap: 8px; padding: 9px; }
+      #engine-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #tab-audio .canvases { grid-template-columns: 1fr; }
+    }
     @media (max-height: 940px) {
       #tab-audio.active { gap: 7px; padding: 9px; }
       #tab-audio .group-title { margin-bottom: 4px; font-size: 10px; }
@@ -825,6 +922,13 @@
       <small>hydra music recorder · v2.2</small>
     </div>
     <div id="top-status">
+      <button type="button" id="about-btn" class="pill" title="Licencia, autoría y enlaces del proyecto">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M12 10.5v6M12 7.2v.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+        Acerca
+      </button>
       <a id="bmc-btn" class="pill" href="https://www.buymeacoffee.com/agarnung" target="_blank" rel="noopener noreferrer" title="Invítame a un café (Buy Me a Coffee)">
         <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
           <path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
@@ -861,7 +965,7 @@
   <main id="stage">
     <canvas id="hydra-canvas"></canvas>
     <div id="stage-hint">
-      <kbd>R</kbd> ocultar UI · <kbd>Espacio</kbd> play/pausa · <kbd>Ctrl</kbd>+<kbd>S</kbd> guardar · <kbd>P</kbd> PNG
+      <kbd>R</kbd> ocultar UI · <kbd>Espacio</kbd> play/pausa · <kbd>O</kbd> onsets · <kbd>Ctrl</kbd>+<kbd>S</kbd> guardar · <kbd>P</kbd> PNG
     </div>
     <div id="stage-overlay">
       <span class="badge" id="badge-scene" title="Escena activa">sin escena</span>
@@ -996,6 +1100,37 @@
     <button type="button" id="record-btn" class="danger">Grabar</button>
     <span id="record-state" class="badge" style="background:transparent;border:0;color:var(--muted)">listo</span>
   </footer>
+
+  <div id="about-modal" class="modal" hidden aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="about-title">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">ACERCA DE</div>
+          <h2 id="about-title">Noesis Studio</h2>
+          <p class="modal-sub">Hydra Music Recorder · v2.2</p>
+        </div>
+        <button type="button" id="about-close" class="modal-close" aria-label="Cerrar">×</button>
+      </div>
+      <div class="about-body">
+        <p>Motor audiorreactivo unificado con FFT, CQT, wavelets, detección de onsets, tempo, croma y tonalidad. Incluye 75 escenas Hydra, editor en vivo, grabación sincronizada de audio y vídeo, y un benchmark con stems de Demucs.</p>
+        <dl class="about-meta">
+          <div><dt>Autor</dt><dd>Alejandro Garnung Menéndez <span>(agarnung)</span></dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GPL-3.0</a></dd></div>
+          <div><dt>Versión</dt><dd>2.2</dd></div>
+          <div><dt>Terceros</dt><dd>Patches con sus licencias originales, p. ej. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a></dd></div>
+        </dl>
+        <div class="about-links">
+          <a href="https://github.com/agarnung/hydra-music-recorder" target="_blank" rel="noopener noreferrer">Repositorio GitHub</a>
+          <a href="https://www.buymeacoffee.com/agarnung" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+          <a href="https://hydra.ojack.xyz/" target="_blank" rel="noopener noreferrer">Hydra</a>
+          <a href="https://agarnung.github.io/blog/hydra" target="_blank" rel="noopener noreferrer">Web del proyecto</a>
+          <a href="https://www.youtube.com/@agarnungm" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://github.com/agarnung" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="about-note"><b>Descargo de responsabilidad:</b> software experimental, sin garantía. El audio, las imágenes y las grabaciones son responsabilidad de quien los usa. No se distribuye audio de terceros; los stems de Demucs se generan localmente. Las licencias de los patches de terceros se conservan en sus cabeceras.</p>
+      </div>
+    </div>
+  </div>
 
   <div id="toast"></div>
 

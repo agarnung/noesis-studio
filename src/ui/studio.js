@@ -493,14 +493,15 @@
     container.appendChild(autoRow);
   }
 
-  function applyPreset(preset) {
+  function applyPreset(preset, opts) {
     if (!preset || !state.engine) return;
     state.engine.setConfig(preset.config);
     syncEngineControls();
     document.querySelectorAll(".preset-btn").forEach((button) => {
       button.classList.toggle("active", button.dataset.preset === preset.id);
     });
-    toast(`Preset: ${preset.label}`);
+    try { localStorage.setItem("noesis.preset", preset.id); } catch (err) { /* ignore */ }
+    if (!opts || !opts.silent) toast(`Preset: ${preset.label}`);
   }
 
   function buildPresets() {
@@ -1211,6 +1212,7 @@
     }
     const stage = $("stage");
     if (stage) stage.classList.toggle("onset-click", state.onsetClick);
+    try { localStorage.setItem("noesis.onsetClick", state.onsetClick ? "1" : "0"); } catch (err) { /* ignore */ }
     if (!opts || !opts.silent) {
       toast(state.onsetClick
         ? "Onsets por clic activados: el clic sustituye a las bandas y onsets del audio; el audio sigue sonando."
@@ -1235,6 +1237,36 @@
     });
   }
 
+  function openAbout() {
+    const modal = $("about-modal");
+    if (!modal) return;
+    modal.hidden = false;
+    modal.classList.add("show");
+    const close = $("about-close");
+    if (close) close.focus();
+  }
+
+  function closeAbout() {
+    const modal = $("about-modal");
+    if (!modal) return;
+    modal.classList.remove("show");
+    modal.hidden = true;
+  }
+
+  function setupAbout() {
+    const button = $("about-btn");
+    if (button) button.addEventListener("click", openAbout);
+    const close = $("about-close");
+    if (close) close.addEventListener("click", closeAbout);
+    const modal = $("about-modal");
+    if (modal) modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeAbout();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal && !modal.hidden) closeAbout();
+    });
+  }
+
   function setupShortcuts() {
     document.addEventListener("keydown", (event) => {
       const target = event.target;
@@ -1256,6 +1288,11 @@
         saveScene();
       } else if (event.key === "p" || event.key === "P") {
         if (!event.ctrlKey && !event.metaKey) downloadSnapshot();
+      } else if (event.key === "o" || event.key === "O") {
+        if (!event.ctrlKey && !event.metaKey && !event.altKey) {
+          event.preventDefault();
+          setOnsetClick(!state.onsetClick);
+        }
       }
     });
   }
@@ -1419,7 +1456,16 @@
     setupTabs();
     bindUi();
     setupOnsetClick();
-    setOnsetClick(false, { silent: true });
+    const savedOnset = (() => {
+      try { return localStorage.getItem("noesis.onsetClick") === "1"; } catch (err) { return false; }
+    })();
+    setOnsetClick(savedOnset, { silent: true });
+    const savedPreset = (() => {
+      try { return localStorage.getItem("noesis.preset"); } catch (err) { return null; }
+    })();
+    const initialPreset = PRESETS.find((preset) => preset.id === savedPreset) || PRESETS[0];
+    applyPreset(initialPreset, { silent: true });
+    setupAbout();
     setupShortcuts();
 
     bindEngineEvents(state.engine);
