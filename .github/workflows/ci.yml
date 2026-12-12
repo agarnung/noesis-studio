@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: browser-actions/setup-chrome@v1
+        id: setup-chrome
+      - name: Unit tests
+        run: npm test
+      - name: UI e2e
+        run: npm run test:ui
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+      - name: Reactivity check
+        run: npm run reactivity
+        env:
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
