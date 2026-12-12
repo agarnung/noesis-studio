@@ -201,6 +201,9 @@ GPL-3.0, descargo de responsabilidad y enlaces del proyecto; se abre desde el he
 con `Escape` o clic en el fondo.
 - **Persistencia de UI**: preset del motor y onsets por clic se guardan en
 `localStorage` (`noesis.preset`, `noesis.onsetClick`).
+- **Pantalla completa**: `toggleFullscreen()` usa la Fullscreen API sobre
+`document.documentElement`; `syncFullscreen()` añade `body.fullscreen`, oculta la UI
+y fija `#stage` a `100vw × 100vh`. Si la API falla, cae a un modo CSS equivalente.
 - **Onsets por clic**: `AudioEngine.setOnsetSource("manual")` activa un modo de
 performance manual. Mientras está activo, `_manualFeatures()` convierte el impulso del clic
 izquierdo en bandas, RMS, tono, pitch, tempo, transiente y onset; el análisis del audio y
