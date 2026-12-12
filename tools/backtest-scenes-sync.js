@@ -48,7 +48,9 @@ const PRESET_LABELS = {
   punch: "Punch",
   bass: "Graves",
   treble: "Agudos",
-  voice: "Voz"
+  voice: "Voz",
+  sub: "Subgraves",
+  brillo: "Brillo"
 };
 
 const args = process.argv.slice(2);

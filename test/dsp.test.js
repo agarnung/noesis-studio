@@ -187,6 +187,14 @@ test("band focus weights bass and treble bands", () => {
   assert.ok(voice.mid > bands.mid, `voice mid ${voice.mid}`);
 });
 
+test("band focus includes sub and brillo", () => {
+  const bands = { sub: 0.8, bass: 0.8, lowMid: 0.5, mid: 0.5, highMid: 0.5, high: 0.5, air: 0.5 };
+  const sub = FEATURES.focusBands(bands, "sub");
+  const brillo = FEATURES.focusBands(bands, "brillo");
+  assert.ok(sub.sub > sub.high, "sub focus should boost sub over high");
+  assert.ok(brillo.air > brillo.sub, "brillo focus should boost air over sub");
+});
+
 test("FeatureExtractor combines FFT, CQT, wavelet and onset", () => {
   const extractor = new FEATURES.FeatureExtractor({
     sampleRate: SAMPLE_RATE,

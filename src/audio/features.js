@@ -69,7 +69,9 @@
     bass: { sub: 1.15, bass: 1.85, lowMid: 1.25, mid: 0.8, highMid: 0.5, high: 0.45, air: 0.4 },
     mid: { sub: 0.5, bass: 0.8, lowMid: 1.25, mid: 1.7, highMid: 1.25, high: 0.8, air: 0.6 },
     treble: { sub: 0.3, bass: 0.45, lowMid: 0.7, mid: 1.0, highMid: 1.45, high: 1.85, air: 1.9 },
-    voice: { sub: 0.4, bass: 0.6, lowMid: 1.35, mid: 1.7, highMid: 1.25, high: 0.8, air: 0.5 }
+    voice: { sub: 0.4, bass: 0.6, lowMid: 1.35, mid: 1.7, highMid: 1.25, high: 0.8, air: 0.5 },
+    sub: { sub: 1.9, bass: 1.5, lowMid: 1.0, mid: 0.5, highMid: 0.3, high: 0.2, air: 0.1 },
+    brillo: { sub: 0.15, bass: 0.25, lowMid: 0.5, mid: 0.8, highMid: 1.4, high: 1.9, air: 2.0 }
   };
 
   function focusBands(bands, focus) {
