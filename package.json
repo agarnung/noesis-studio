@@ -4,6 +4,7 @@
   "description": "Unified audio-reactive Hydra framework: CQT + wavelets + onset detection, scene editor and synced recording.",
   "scripts": {
     "test": "node --test",
+    "test:ui": "node test/ui.e2e.js",
     "scenes": "node tools/generate-scenes.js",
     "bench": "node tools/bench.js",
     "serve": "./start.sh",
@@ -13,7 +14,8 @@
     "backtest": "node tools/backtest-last-window.js",
     "benchmark:scenes": "node tools/backtest-scenes-sync.js",
     "benchmark:scenes:multi": "node tools/backtest-scenes-sync.js --tracks=one-night,silent-tears,distant-memory --seconds=2",
-    "benchmark:scenes:report": "node tools/report-scene-benchmark.js"
+    "benchmark:scenes:report": "node tools/report-scene-benchmark.js",
+    "fps": "node tools/measure-fps.js"
   },
   "dependencies": {
     "puppeteer": "^24.35.0"
