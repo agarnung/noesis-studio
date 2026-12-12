@@ -2,9 +2,11 @@
 const p = (name, fallback) => param(name, fallback);
 const smooth = () => ENGINE.smooth || {};
 const bands = () => smooth().bands || ENGINE.bands || {};
-const level = () => (smooth().level != null ? smooth().level : (ENGINE.rmsNorm || 0));
-const onset = () => (smooth().onset != null ? smooth().onset : (ENGINE.onset.value || 0));
-const high = () => bands().high || 0;
+const clamp01 = (v) => Math.min(1, Math.max(0, Number(v) || 0));
+const bass = () => clamp01(bands().bass);
+const level = () => clamp01(smooth().level != null ? smooth().level : (ENGINE.rmsNorm || 0));
+const onset = () => clamp01(smooth().onset != null ? smooth().onset : (ENGINE.onset.value || 0));
+const high = () => clamp01(bands().high);
 
 speed = p("speed", 0.2);
 
@@ -15,7 +17,8 @@ shape(64, 0.12, 0.05)
     () => 0.35 + level() * 0.35,
     () => 0.25 + onset() * 0.4
   )
-  .scale(() => 0.7 + bass() * 1.5)
-  .rotate(() => time * 0.04 + onset() * 0.35)
-  .modulateScale(noise(2, 0.02), () => 0.1 + level() * 0.25)
+  .scale(() => 0.8 + bass() * 1.1)
+  .rotate(() => time * 0.04 + onset() * 0.3)
+  .modulateScale(noise(2, 0.02), () => 0.1 + level() * 0.2)
+  .blend(solid(0.04, 0.05, 0.07), 0.35)
   .out(o0);
