@@ -7,12 +7,163 @@ A simple framework to customize Hydra visuals and record it along with music.
 
 Using  [Hydra](https://hydra.ojack.xyz/) to create audio-reactive visuals and generate music videos automatically.
 
-The project is **two-fold**:
+## Noesis Studio (nuevo motor unificado)
+
+La rama `feat/unified-audio-engine` añade un motor audiorreactivo único y una GUI
+unificada con editor de escenas universal, manteniendo compatibilidad con todas las
+canciones antiguas:
+
+- **CQT (Constant-Q Transform)** con bins por octava para resolver graves y notas
+  musicales mucho mejor que una FFT lineal.
+- **Wavelets** (DWT Haar multinivel + CWT Morlet) para precisión temporal y
+  detección de transitorios.
+- **Onset / VAD** con flujo espectral, umbral adaptativo, energía grave
+  (`kick` / “golpe gordo”), snare, hat y actividad de voz.
+- **Tempo / beat** (BPM, confianza y pulso) y **croma / tonalidad**
+  (12 clases de altura + estimación mayor/menor).
+- **Retrocompatibilidad**: `f_infra()`, `f_sub()`, `f_bajo()`, `boomBajo()`,
+  `impulse.value`, `impulse.infra.value`, `ENGINE.val`, `BASS_STATE`,
+  `processingLoop()`, `HydraShared.startProcessingLoop()`, `speed`, `rot` y
+  `audio.paused/currentTime` siguen funcionando.
+- **Editor de escenas**: `scenes/<carpeta>/*.json` + `studio.html`, parámetros
+  en vivo, aplicar/recargar código, importar/exportar el patch Hydra como `.js`
+  y descargar escenas JSON.
+- **Grabación sincronizada**: audio + vídeo en un único WebM (VP9/Opus) desde el
+  navegador.
+- **Onsets por clic**: interruptor en el panel Audio. Si está activado, el clic
+  izquierdo sobre el lienzo es el **único** origen de onsets y los onsets del audio
+  quedan desactivados; las bandas, el nivel y el tono siguen viniendo del audio. Si
+  está desactivado, vuelven los onsets del audio. El audio se puede seguir grabando.
+- **Biblioteca de 75 escenas agrupadas por carpetas** (básicas, ritmo, esferas,
+  canciones, completas, shaders GLSL, geometría y texturas) con **previews animadas WebP** en la vista de escenas,
+  botón para **replegar/desplegar todas las carpetas**, captura PNG del fotograma
+  y HUD con beat, BPM, croma y tonalidad.
+- **Presets rápidos de motor** (Equilibrado, Suave, Punch, Graves, Agudos, Voz)
+  que ajustan ganancia, filtro live, suavizado, foco de bandas y sensibilidad;
+  **Equilibrado aparece activo al cargar** y se desactiva al mover un slider a mano.
+- **Suavizado de impulsos**, **AGC lento por banda**, **histeresis de onset** y
+  **filtro/compresor de micrófono** para que los movimientos no se corten, las
+  bandas no se apaguen, no haya dobles golpes y el ruido ambiente no dispare.
+- **DSP en Web Worker** (con fallback automático al hilo principal) para no
+  competir con el render de Hydra.
+- **Escala de render + auto calidad (opcional)**: baja la resolución interna de
+  Hydra si el FPS cae, manteniendo el tamaño de la ventana.
+
+### Run
+
+- **Studio unificado (recomendado):** `./start.sh studio` → abre
+  `http://localhost:8124/studio.html`.
+- **Abrir una escena concreta:** `http://localhost:8124/studio.html?scene=sinestesia&audio=sinestesia.wav`.
+- **Tests del motor:** `npm test`.
+- **Regenerar escenas:** `npm run scenes`.
+- **Regenerar previews animadas:** `npm run previews` (requiere `ffmpeg`).
+- **Comprobar reactividad:** `node tools/check-reactivity.js` (reporta escenas que no responden; ahora 75/75).
+- **Backtest con Last Window:** `npm run backtest` (8 pistas, FFT + CQT, mediana/p95,
+  línea base JSON y test de regresión; ver `docs/ENGINE-BACKTEST.md`).
+- **Benchmark de escenas en sincronía:** `npm run benchmark:scenes` (Demucs + Chrome
+  headless con audio real, correlación/latencia/jitter/fades; ver
+  `docs/SCENE-BENCHMARK.md`).
+
+### Escenas
+
+![Vista de escenas con carpetas y previews animadas](./docs/screenshots/studio-scenes.png)
+
+La biblioteca vive en `scenes/` y se agrupa por carpetas:
+
+| Carpeta | Contenido | Escenas |
+| --- | --- | --- |
+| `basics/` | ruido, osciladores, gradientes, formas, Voronoi y clásicos | 18 |
+| `rhythm/` | kick, bajo, onset, espectro y pulsos suaves | 7 |
+| `spheres/` | esferas 3D y Zozobra | 3 |
+| `songs/` | patches de las canciones originales | 11 |
+| `complete/` | CQT, wavelets, croma, tempo, sinestesia y bloom | 6 |
+| `shaders/` | GLSL propio: plasma, túnel, Julia, metaballs, FBM, semitono, Mandelbrot, raymarch, kaleido y Voronoi | 10 |
+| `geometry/` | rejilla hexagonal, muaré, estrellas, tesseracto, retícula, espiral, concéntricos, tablero, triángulos y malla | 10 |
+| `textures/` | células, coral, venas, musgo, fluido, scanlines, RGB shift, glitch, VHS y estela | 10 |
+
+La vista de escenas muestra una **preview animada WebP** de cada patch, generada
+capturando el canvas real con audio sintético (sin sonido) y `ffmpeg`:
+
+<table style="width: 100%; border-collapse: collapse;">
+  <tr>
+    <td style="text-align: center; padding: 6px;"><img src="./docs/previews/b02-osc.webp" alt="Oscilador" style="width: 100%; border-radius: 8px;"><p><strong>Oscilador</strong> · básica</p></td>
+    <td style="text-align: center; padding: 6px;"><img src="./docs/previews/r01-pulse.webp" alt="Pulso" style="width: 100%; border-radius: 8px;"><p><strong>Pulso</strong> · ritmo</p></td>
+    <td style="text-align: center; padding: 6px;"><img src="./docs/previews/c02-chroma.webp" alt="Croma" style="width: 100%; border-radius: 8px;"><p><strong>Croma</strong> · completa</p></td>
+  </tr>
+  <tr>
+    <td style="text-align: center; padding: 6px;"><img src="./docs/previews/esfera.webp" alt="Esfera" style="width: 100%; border-radius: 8px;"><p><strong>Esfera</strong> · esferas</p></td>
+    <td style="text-align: center; padding: 6px;"><img src="./docs/previews/sinestesia.webp" alt="Sinestesia" style="width: 100%; border-radius: 8px;"><p><strong>Sinestesia</strong> · canciones</p></td>
+    <td style="text-align: center; padding: 6px;"><img src="./docs/previews/noesis.webp" alt="Noesis" style="width: 100%; border-radius: 8px;"><p><strong>Noesis</strong> · completa</p></td>
+  </tr>
+</table>
+
+La pestaña **Audio** está compactada para ver entrada, presets, motor, rendimiento y
+espectro CQT + onda **sin scroll** (2 columnas a partir de 900 px de alto, 3 columnas
+en pantallas bajas), con sliders cuadrados más grandes y placeholders cuando no hay señal:
+
+![Panel de audio compacto](./docs/screenshots/studio-audio-compact.png)
+
+### Capturas
+
+![Noesis Studio](./docs/screenshots/studio.png)
+
+<table style="width: 100%; border-collapse: collapse;">
+  <tr>
+    <td style="text-align: center; padding: 8px;">
+      <img src="./docs/screenshots/studio-sinestesia.png" alt="Sinestesia" style="width: 100%; border-radius: 8px;">
+      <p><strong>Sinestesia</strong> · CQT + feedback</p>
+    </td>
+    <td style="text-align: center; padding: 8px;">
+      <img src="./docs/screenshots/studio-zozobra.png" alt="Zozobra" style="width: 100%; border-radius: 8px;">
+      <p><strong>Zozobra</strong> · esfera 3D</p>
+    </td>
+  </tr>
+  <tr>
+    <td style="text-align: center; padding: 8px;">
+      <img src="./docs/screenshots/studio-esfera-ameba.png" alt="Esfera ameba" style="width: 100%; border-radius: 8px;">
+      <p><strong>Esfera ameba</strong> · máscara + textura</p>
+    </td>
+    <td style="text-align: center; padding: 8px;">
+      <img src="./docs/screenshots/studio-eye-in-the-sky.png" alt="Eye in the Sky" style="width: 100%; border-radius: 8px;">
+      <p><strong>Eye in the Sky</strong> · patch clásico</p>
+    </td>
+  </tr>
+  <tr>
+    <td style="text-align: center; padding: 8px;">
+      <img src="./docs/screenshots/studio-aurora.png" alt="Aurora" style="width: 100%; border-radius: 8px;">
+      <p><strong>Aurora</strong> · noise + sub</p>
+    </td>
+    <td style="text-align: center; padding: 8px;">
+      <img src="./docs/screenshots/studio-editor.png" alt="Editor de escenas" style="width: 100%; border-radius: 8px;">
+      <p><strong>Editor universal</strong> · código + parámetros</p>
+    </td>
+  </tr>
+  <tr>
+    <td style="text-align: center; padding: 8px;">
+      <img src="./docs/screenshots/studio-hud.png" alt="HUD" style="width: 100%; border-radius: 8px;">
+      <p><strong>HUD</strong> · bandas, onset, pitch y CQT</p>
+    </td>
+    <td style="text-align: center; padding: 8px;">
+      <img src="./docs/screenshots/studio.png" alt="Noesis" style="width: 100%; border-radius: 8px;">
+      <p><strong>Noesis</strong> · CQT + wavelets + onset</p>
+    </td>
+  </tr>
+</table>
+
+El vídeo explicativo extenso (29 slides, narración TTS, capturas y ffmpeg) está en
+[`video-edit/`](./video-edit/README.md). Render final:
+[`video-edit/noesis-demo.mp4`](./video-edit/noesis-demo.mp4) · 20:04.
+
+La documentación técnica está en [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md),
+la auditoría de bugs/correcciones en [`docs/AUDIT.md`](./docs/AUDIT.md), la
+auditoría de interfaz en [`docs/UI-AUDIT.md`](./docs/UI-AUDIT.md), el backtest
+del motor con Last Window en [`docs/ENGINE-BACKTEST.md`](./docs/ENGINE-BACKTEST.md)
+y el benchmark de escenas en [`docs/SCENE-BENCHMARK.md`](./docs/SCENE-BENCHMARK.md).
+
+The project is **two-fold** (modo clásico, sigue disponible):
 
 1. **Live Playing**: Customizable JavaScript patches for Hydra visuals that react to audio (see `hydra.js` and `hydra-shared.js`).
 2. **Offline Recording**: Bash scripts to launch a local server and facilitate recording or live sessions (`start.sh`, `scripts/serve.sh`).
-
-### Run
 
 - **Record / file playback (default):** `./start.sh` or `./start.sh song.wav` (also `./start.sh record song.wav`).
 - **Live input (mic / system capture via browser):** `./start.sh live` — then open `http://localhost:8123/live.html`, click to allow audio, pick your input (ASIO4ALL-backed devices appear if the OS exposes them to the browser). Recording is disabled in this page; visuals use `hydra_live.js` and shared logic in `hydra-shared.js`.

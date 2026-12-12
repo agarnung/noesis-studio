@@ -72,6 +72,10 @@ fi
 # Comparar duraciones solo si las tenemos
 VIDEO_TO_USE="$VIDEO"
 CLEANUP_VIDEO=false
+SHORTEST_FLAG=""
+if [ "$USE_SHORTEST" = true ]; then
+  SHORTEST_FLAG="-shortest"
+fi
 
 if [ "$USE_SHORTEST" = false ]; then
   CUT_AUDIO=$(awk -v v="$VIDEO_DURATION_RAW" -v a="$AUDIO_DURATION_RAW" 'BEGIN {if (v < a) print "yes"; else print "no"}')
@@ -135,7 +139,7 @@ if [ "$FORMAT" = "mkv" ]; then
       -c:v copy \
       -c:a flac \
       -compression_level 12 \
-      ${USE_SHORTEST:+-shortest} \
+      ${SHORTEST_FLAG:-} \
       "$OUTPUT"
   else
     # Si no es PCM, copiar directamente (ya es compatible)
@@ -148,7 +152,7 @@ if [ "$FORMAT" = "mkv" ]; then
       -map 1:a:0 \
       -c:v copy \
       -c:a copy \
-      ${USE_SHORTEST:+-shortest} \
+      ${SHORTEST_FLAG:-} \
       "$OUTPUT"
   fi
 elif [ "$FORMAT" = "webm" ]; then
@@ -165,7 +169,7 @@ elif [ "$FORMAT" = "webm" ]; then
       -c:a libopus \
       -b:a 320k \
       -application audio \
-      ${USE_SHORTEST:+-shortest} \
+      ${SHORTEST_FLAG:-} \
       "$OUTPUT"
   else
     # Si el audio ya es Opus o Vorbis, copiar directamente
@@ -178,7 +182,7 @@ elif [ "$FORMAT" = "webm" ]; then
       -map 1:a:0 \
       -c:v copy \
       -c:a copy \
-      ${USE_SHORTEST:+-shortest} \
+      ${SHORTEST_FLAG:-} \
       "$OUTPUT"
   fi
 else
@@ -197,7 +201,7 @@ else
     -qp 0 \
     -pix_fmt yuv420p \
     -c:a copy \
-    ${USE_SHORTEST:+-shortest} \
+    ${SHORTEST_FLAG:-} \
     "$OUTPUT"
 fi
 
