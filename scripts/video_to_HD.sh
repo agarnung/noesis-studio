@@ -1,4 +1,10 @@
 #!/bin/bash
+set -euo pipefail
+
+if [ -z "${1:-}" ]; then
+  echo "Uso: $0 entrada.webm [salida.mkv]"
+  exit 1
+fi
 
 INPUT="$1"
 OUTPUT="${2:-output_youtube_1080p.mkv}"
