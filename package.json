@@ -1,4 +1,19 @@
 {
+  "name": "hydra-music-recorder",
+  "version": "2.0.0",
+  "description": "Unified audio-reactive Hydra framework: CQT + wavelets + onset detection, scene editor and synced recording.",
+  "scripts": {
+    "test": "node --test",
+    "scenes": "node tools/generate-scenes.js",
+    "bench": "node tools/bench.js",
+    "serve": "./start.sh",
+    "serve:studio": "./start.sh studio",
+    "previews": "node tools/generate-previews.js",
+    "reactivity": "node tools/check-reactivity.js",
+    "backtest": "node tools/backtest-last-window.js",
+    "benchmark:scenes": "node tools/backtest-scenes-sync.js",
+    "benchmark:scenes:report": "node tools/report-scene-benchmark.js"
+  },
   "dependencies": {
     "puppeteer": "^24.35.0"
   }

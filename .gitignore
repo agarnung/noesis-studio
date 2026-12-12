@@ -2,3 +2,14 @@ node_modules/
 *.wav
 *.mp3
 *.mkv
+test-assets/
+video-edit/.venv/
+video-edit/__pycache__/
+video-edit/audio/
+video-edit/clips/
+video-edit/concat.mp4
+video-edit/noesis-demo.mp4
+video-edit/build*.log
+video-edit/shots/
+video-edit/slides.html
+video-edit/concat.txt
