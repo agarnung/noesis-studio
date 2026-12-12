@@ -86,4 +86,4 @@ legibles y que el flujo de escenas/patches sea claro.
 - Sliders cuadrados, panel sin scroll y presets visibles.
 - Exportar/Importar patch y exportar escena JSON.
 - Suavizado de impulsos, highpass/compressor live y presets de frecuencia.
-- Tests 45/45 y comprobación de reactividad 75/75.
+- Tests 46/46, UI e2e (modal, fullscreen, persistencia y atajos) y comprobación de reactividad 75/75.

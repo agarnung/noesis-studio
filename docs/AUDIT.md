@@ -111,8 +111,10 @@ abajo está corregido y cubierto por tests o por validación en Chromium headles
 
 ## Verificación
 
-- `npm test`: **45/45**.
+- `npm test`: **46/46**.
 - `npm run bench`: ≈**2.6–2.9 ms/frame** (FFT 8192 + CQT 85 bins + DWT/CWT).
+- `npm run fps`: **23–43 FPS** en headless a 1280×800 con las escenas más pesadas
+  (media ≈33 FPS); ver `docs/PERFORMANCE.md`.
 - Vista de escenas: 75 escenas en 8 carpetas, previews WebP y botón para plegar todo.
 - Escenas de feedback estabilizadas (Vórtice, Hilos de seda, Aurora, Anástrofe,
   Quiasmo, Motivo demoníaco, t10-ghost); sin negros permanentes en el benchmark.
