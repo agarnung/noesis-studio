@@ -197,10 +197,10 @@ capturada o a las iniciales.
   ~87.9 Hz, DWT/CWT activos, y un WAV de golpes dispara
   `onset.value = 0.81`, `kick = 0.774`, `snare = 1`.
 - **Onsets por clic**: `AudioEngine.setOnsetSource("manual")` activa un modo de
-performance manual. Mientras está activo, `_manualFeatures()` neutraliza bandas, RMS, tono,
-pitch, tempo y croma, y deja como único estímulo el `manualOnset` que alimenta el clic
-izquierdo. `setOnsetSource("audio")` restaura la reactividad del audio. El audio sigue
-conectado al `recordDest` y se puede grabar.
+performance manual. Mientras está activo, `_manualFeatures()` convierte el impulso del clic
+izquierdo en bandas, RMS, tono, pitch, tempo, transiente y onset; el análisis del audio y
+los mensajes pendientes del worker se ignoran. `setOnsetSource("audio")` restaura la
+reactividad del audio. El audio sigue conectado al `recordDest` y se puede grabar.
 - Las 75 escenas (45 antiguas + 30 nuevas) se cargaron en el navegador sin errores;
   `tools/check-reactivity.js` reporta **75/75 reactivas** (silencio vs. 110/1760 Hz);
   `npm test` incluye 43 tests, incluido el test de regresión del backtest.

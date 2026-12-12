@@ -294,25 +294,25 @@ highpass 80 Hz → compressor → analyser</pre>
         narr="La entrada de micrófono era la parte más ruidosa. Ahora pedimos supresión de ruido, control automático de ganancia y cancelación de eco, y además pasamos la señal por un highpass y un compresor antes del analizador. En el panel tienes ganancia live y filtro grave live para ajustar sin tocar código. Si el ambiente sigue siendo bestial, baja la ganancia, sube el filtro y usa el preset Suave. La grabación se hace después del compresor, así que también se beneficia. No es magia: es quitar lo que no es música antes de medir.",
     ),
     dict(
-        id="s15a", kicker="ONSET MANUAL · 15B", title="Clic izquierdo, solo onsets",
+        id="s15a", kicker="ONSET MANUAL · 15B", title="Clic izquierdo, toda la escena",
         body='''
         <div>
           <div class="eyebrow">ONSETS POR CLIC</div>
-          <h2>Un interruptor. Un único origen.</h2>
-          <p class="lead">En el panel Audio hay un interruptor: <b>Onsets por clic</b>. Activado, el clic izquierdo sobre el lienzo es el único origen de movimiento: los onsets y el resto de la reactividad del audio se neutralizan, y la escena queda quieta salvo los golpes. Desactivado, vuelve la reactividad del audio.</p>
+          <h2>El clic sustituye a la canción.</h2>
+          <p class="lead">En el panel Audio hay un interruptor: <b>Onsets por clic</b>. Activado, el clic izquierdo sobre el lienzo genera un impulso que sustituye a las bandas y onsets del audio: la escena responde al clic, no a la canción. Desactivado, vuelve la reactividad del audio.</p>
           <pre class="formula">onset-click = ON
-bandas / RMS / tono = neutral
-onset = manual.value
-audio sigue sonando y grabando</pre>
+bandas / RMS / pitch / tempo = click
+onset = click
+audio = solo reproducción y grabación</pre>
           <ul class="clean">
-            <li>La escena no sigue la canción: solo responde al clic.</li>
-            <li>El audio se reproduce y se graba igual.</li>
+            <li>También mueve shaders y escenas que usan bandas.</li>
+            <li>El audio sigue sonando y se graba igual.</li>
             <li>Útil para marcar golpes a mano sobre una pista externa.</li>
           </ul>
-          <p class="tiny">Clic izquierdo en el lienzo = golpe. Sin clic, el onset manual es cero.</p>
+          <p class="tiny">Clic izquierdo en el lienzo = golpe. Sin clic, todas las features manuales valen cero.</p>
         </div>
         ''',
-        narr="A veces quieres marcar los golpes a mano y que la escena no siga la canción. Para eso está el interruptor Onsets por clic, en el panel Audio. Cuando lo activas, el clic izquierdo sobre el lienzo se convierte en el único origen de movimiento. Los onsets del audio se ignoran y el resto de la reactividad también se neutraliza: las bandas, el nivel, el tono y el tempo dejan de mover la escena. Así la escena queda quieta salvo los golpes. El audio se sigue reproduciendo y grabando. Cuando desactivas el interruptor, vuelve la reactividad del audio.",
+        narr="Algunas escenas no usan solo los onsets: los shaders, por ejemplo, reaccionan a las bandas. Por eso el clic no debe limitarse a sustituir el onset: tiene que sustituir todo lo que mueve la escena. Al activar Onsets por clic, el clic izquierdo genera un impulso que se convierte en bandas, RMS, pitch, tempo y onset. La escena responde al clic, no a la canción. Los shaders también responden. El audio sigue sonando y grabándose. Al desactivar el interruptor, vuelve la reactividad del audio.",
     ),
     dict(
         id="s16", kicker="GRABACIÓN · 16", title="Audio y vídeo sincronizados",

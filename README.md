@@ -31,9 +31,9 @@ canciones antiguas:
 - **Grabación sincronizada**: audio + vídeo en un único WebM (VP9/Opus) desde el
   navegador.
 - **Onsets por clic**: interruptor en el panel Audio. Si está activado, el clic
-  izquierdo sobre el lienzo es el **único** origen de movimiento: los onsets y el resto
-  de la reactividad del audio se neutralizan, y la escena queda quieta salvo los golpes.
-  Si está desactivado, vuelve la reactividad del audio. El audio se puede seguir grabando.
+  izquierdo sobre el lienzo genera un impulso que **sustituye a las bandas y onsets del
+  audio**: la escena responde al clic, no a la canción. Si está desactivado, vuelve la
+  reactividad del audio. El audio se puede seguir grabando.
 - **Biblioteca de 75 escenas agrupadas por carpetas** (básicas, ritmo, esferas,
   canciones, completas, shaders GLSL, geometría y texturas) con **previews animadas WebP** en la vista de escenas,
   botón para **replegar/desplegar todas las carpetas**, captura PNG del fotograma
