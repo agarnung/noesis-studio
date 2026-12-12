@@ -342,9 +342,9 @@ jitter estático baja a cero coma cero cero seis siete
 y no hay ningún fade permanente. La latencia mediana
 es de ochenta y tres milisegundos. Graves mejora la
 respuesta controlada al bajo de cero coma cero siete
-dos nueve a cero coma cero ocho uno nueve, y Agudos
-mejora la correlación de agudos de cero coma veinte a
-cero coma treinta y dos. También estabilizamos las
+siete dos a cero coma cero ocho tres nueve, y Agudos
+mejora la correlación de agudos de cero coma veintidós
+a cero coma veintinueve. También estabilizamos las
 escenas de feedback: Vórtice, Hilos de seda, Aurora,
 Anástrofe, Quiasmo, Motivo demoníaco y t10 ghost ya no
 se van a negro con audio genérico. En escenas
@@ -412,7 +412,7 @@ mirar.
 
 28
 00:18:36,966 --> 00:19:24,318
-No solo probamos visualmente. Hay cuarenta y cinco
+No solo probamos visualmente. Hay cuarenta y seis
 tests de DSP, motor, escenas y compatibilidad. Hay un
 comprobador que carga las setenta y cinco escenas y
 compara silencio contra una nota grave y una aguda;
@@ -422,22 +422,26 @@ escena quede mayoritariamente negra con audio real.
 Además hay un benchmark de escenas en sincronía con
 stems de Demucs que mide correlación, cobertura,
 jitter, fades y latencia. El benchmark del DSP ronda
-los tres milisegundos por frame en este equipo, aunque
-el FPS real depende de la GPU, del canvas y de la
-resolución. También probamos que los nombres antiguos
-sigan funcionando: f infra, f bajo, impulse, ENGINE y
-BASS STATE. No todo es perfecto, pero lo que decimos
-que funciona tiene una prueba detrás.
+los tres milisegundos por frame; el FPS medido en las
+escenas más pesadas va de veintitrés a cuarenta y
+tres, con una media de treinta y tres, aunque depende
+de la GPU, del canvas y de la resolución. También hay
+modo pantalla completa para conciertos. También
+probamos que los nombres antiguos sigan funcionando: f
+infra, f bajo, impulse, ENGINE y BASS STATE. No todo
+es perfecto, pero lo que decimos que funciona tiene
+una prueba detrás.
 
 29
 00:19:24,968 --> 00:20:03,560
 Lo que ya está: el motor unificado, la biblioteca de
 escenas, el editor, los presets, la grabación, la
 compatibilidad y el backtest. Lo siguiente es calibrar
-mejor: más pistas, más métricas y una línea base en
+mejor: benchmark multipista, CI y una línea base en
 JSON para detectar regresiones. También queremos AGC
 en CQT, medir latencia y CPU del worker, y seguir
-abriendo escenas y formatos. Noesis Studio es abierto:
+abriendo escenas y formatos. El modo pantalla completa
+ya está para conciertos. Noesis Studio es abierto:
 licencia GPL-3.0, modal de autoría y enlaces, y puedes
 usar las escenas, cambiar el código y adaptar el
 motor. La idea no es que el visual mande sobre la

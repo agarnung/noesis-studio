@@ -442,10 +442,10 @@ tick(1/60) → canvas → diferencia</pre>
             <tr><td>Saudade</td><td>Equilibrado</td><td>0.38</td><td>0.57</td></tr>
             <tr><td>Soft bloom</td><td>Equilibrado</td><td>0.02</td><td>0.30</td></tr>
           </table>
-          <p class="tiny">100 % de las escenas responden al bajo en la prueba controlada; 93.3 % en la prueba real; 0 fades permanentes; jitter estático 0.0067; latencia mediana 83 ms.</p>
+          <p class="tiny">100 % de las escenas responden al bajo en la prueba controlada; 92.0 % en la prueba real; 0 fades permanentes; jitter estático 0.0067; latencia mediana 83 ms.</p>
         </div>
         ''',
-        narr="Los números antes y después no son una impresión. En la prueba controlada, Equilibrado llega al cien por ciento de escenas con respuesta clara al bajo, y en la prueba real baja a noventa y tres coma tres por ciento, que es normal porque el visual tiene su propia animación. El motor sigue la envolvente del bajo con una correlación de cero coma ocho cero siete. El jitter estático baja a cero coma cero cero seis siete y no hay ningún fade permanente. La latencia mediana es de ochenta y tres milisegundos. Graves mejora la respuesta controlada al bajo de cero coma cero siete dos nueve a cero coma cero ocho uno nueve, y Agudos mejora la correlación de agudos de cero coma veinte a cero coma treinta y dos. También estabilizamos las escenas de feedback: Vórtice, Hilos de seda, Aurora, Anástrofe, Quiasmo, Motivo demoníaco y t10 ghost ya no se van a negro con audio genérico. En escenas concretas, Gradiente sube de cero coma veinticuatro a cero coma cuarenta y ocho con Equilibrado y de menos cero coma cero uno a cero coma veintiuno con Graves; Pulso sube de cero coma veintiocho a cero coma cuarenta y siete; Esfera de cero coma trece a cero coma diecinueve; Saudade de cero coma treinta y ocho a cero coma cincuenta y siete; y Soft bloom de cero coma cero dos a cero coma treinta.",
+        narr="Los números antes y después no son una impresión. En la prueba controlada, Equilibrado llega al cien por ciento de escenas con respuesta clara al bajo, y en la prueba real baja a noventa y tres coma tres por ciento, que es normal porque el visual tiene su propia animación. El motor sigue la envolvente del bajo con una correlación de cero coma ocho cero siete. El jitter estático baja a cero coma cero cero seis siete y no hay ningún fade permanente. La latencia mediana es de ochenta y tres milisegundos. Graves mejora la respuesta controlada al bajo de cero coma cero siete siete dos a cero coma cero ocho tres nueve, y Agudos mejora la correlación de agudos de cero coma veintidós a cero coma veintinueve. También estabilizamos las escenas de feedback: Vórtice, Hilos de seda, Aurora, Anástrofe, Quiasmo, Motivo demoníaco y t10 ghost ya no se van a negro con audio genérico. En escenas concretas, Gradiente sube de cero coma veinticuatro a cero coma cuarenta y ocho con Equilibrado y de menos cero coma cero uno a cero coma veintiuno con Graves; Pulso sube de cero coma veintiocho a cero coma cuarenta y siete; Esfera de cero coma trece a cero coma diecinueve; Saudade de cero coma treinta y ocho a cero coma cincuenta y siete; y Soft bloom de cero coma cero dos a cero coma treinta.",
     ),
     dict(
         id="s17f", kicker="CORRECCIONES · 23", title="Qué se tocó y por qué",
@@ -515,20 +515,21 @@ tick(1/60) → canvas → diferencia</pre>
           <div class="eyebrow">LO QUE ESTÁ VERIFICADO</div>
           <h2>Medir también el software.</h2>
           <div class="metrics">
-            <div><strong>45</strong><span>tests</span></div>
+            <div><strong>46</strong><span>tests</span></div>
             <div><strong>100 %</strong><span>escenas responden al bajo</span></div>
-            <div><strong>≈3 ms</strong><span>por frame de DSP</span></div>
+            <div><strong>33 fps</strong><span>en escenas pesadas</span></div>
           </div>
           <ul class="clean">
             <li>FFT, CQT, wavelets, pitch, onset, tempo y croma.</li>
             <li>Compatibilidad con `f_infra`, `f_bajo`, `impulse`, `ENGINE` y `BASS_STATE`.</li>
             <li>Backtest y comprobación automática de reactividad.</li>
+            <li>Pantalla completa para conciertos y FPS medidos en escenas pesadas.</li>
           </ul>
           <p class="tiny">Los límites: el FPS real depende de la GPU y del canvas; el worker puede tardar si la CQT sube de resolución.</p>
         </div>
         <figure class="shot"><img src="../docs/screenshots/studio-scenes.png" alt=""><figcaption>La biblioteca también se prueba.</figcaption></figure>
         ''',
-        narr="No solo probamos visualmente. Hay cuarenta y cinco tests de DSP, motor, escenas y compatibilidad. Hay un comprobador que carga las setenta y cinco escenas y compara silencio contra una nota grave y una aguda; ahora pasan setenta y cinco de setenta y cinco; y el benchmark incluye una comprobación de que ninguna escena quede mayoritariamente negra con audio real. Además hay un benchmark de escenas en sincronía con stems de Demucs que mide correlación, cobertura, jitter, fades y latencia. El benchmark del DSP ronda los tres milisegundos por frame en este equipo, aunque el FPS real depende de la GPU, del canvas y de la resolución. También probamos que los nombres antiguos sigan funcionando: f infra, f bajo, impulse, ENGINE y BASS STATE. No todo es perfecto, pero lo que decimos que funciona tiene una prueba detrás.",
+        narr="No solo probamos visualmente. Hay cuarenta y seis tests de DSP, motor, escenas y compatibilidad. Hay un comprobador que carga las setenta y cinco escenas y compara silencio contra una nota grave y una aguda; ahora pasan setenta y cinco de setenta y cinco; y el benchmark incluye una comprobación de que ninguna escena quede mayoritariamente negra con audio real. Además hay un benchmark de escenas en sincronía con stems de Demucs que mide correlación, cobertura, jitter, fades y latencia. El benchmark del DSP ronda los tres milisegundos por frame; el FPS medido en las escenas más pesadas va de veintitrés a cuarenta y tres, con una media de treinta y tres, aunque depende de la GPU, del canvas y de la resolución. También hay modo pantalla completa para conciertos. También probamos que los nombres antiguos sigan funcionando: f infra, f bajo, impulse, ENGINE y BASS STATE. No todo es perfecto, pero lo que decimos que funciona tiene una prueba detrás.",
     ),
     dict(
         id="s20", kicker="ROADMAP · 27", title="Lo siguiente",
@@ -538,13 +539,13 @@ tick(1/60) → canvas → diferencia</pre>
           <h2>Seguir midiendo, seguir suavizando.</h2>
           <p class="lead">El motor ya tiene AGC por banda, foco de bandas, histéresis de onset y backtest con Last Window. Lo siguiente es más calibración y más control.</p>
           <div class="three">
-            <div class="card"><span class="tag">01</span><h3>Calibrar</h3><p>Más pistas, mediana/p95 y línea base JSON.</p></div>
-            <div class="card"><span class="tag">02</span><h3>Controlar</h3><p>AGC también en CQT, latencia y CPU del worker.</p></div>
-            <div class="card"><span class="tag">03</span><h3>Abrir</h3><p>Más escenas, más patches y más formatos.</p></div>
+            <div class="card"><span class="tag">01</span><h3>Calibrar</h3><p>Benchmark multipista, CI y línea base JSON.</p></div>
+            <div class="card"><span class="tag">02</span><h3>Controlar</h3><p>AGC en CQT, latencia y CPU del worker.</p></div>
+            <div class="card"><span class="tag">03</span><h3>Abrir</h3><p>Más escenas, fullscreen para conciertos y más formatos.</p></div>
           </div>
           <p class="tiny">Noesis Studio es abierto, con modal de licencia GPL-3.0, autoría y enlaces. El bajo sigue sonando; el visual solo lo escucha.</p>
         </div>
         ''',
-        narr="Lo que ya está: el motor unificado, la biblioteca de escenas, el editor, los presets, la grabación, la compatibilidad y el backtest. Lo siguiente es calibrar mejor: más pistas, más métricas y una línea base en JSON para detectar regresiones. También queremos AGC en CQT, medir latencia y CPU del worker, y seguir abriendo escenas y formatos. Noesis Studio es abierto: licencia GPL-3.0, modal de autoría y enlaces, y puedes usar las escenas, cambiar el código y adaptar el motor. La idea no es que el visual mande sobre la música, sino que la escucha. El bajo sigue sonando; el visual solo lo acompaña.",
+        narr="Lo que ya está: el motor unificado, la biblioteca de escenas, el editor, los presets, la grabación, la compatibilidad y el backtest. Lo siguiente es calibrar mejor: benchmark multipista, CI y una línea base en JSON para detectar regresiones. También queremos AGC en CQT, medir latencia y CPU del worker, y seguir abriendo escenas y formatos. El modo pantalla completa ya está para conciertos. Noesis Studio es abierto: licencia GPL-3.0, modal de autoría y enlaces, y puedes usar las escenas, cambiar el código y adaptar el motor. La idea no es que el visual mande sobre la música, sino que la escucha. El bajo sigue sonando; el visual solo lo acompaña.",
     ),
 ]

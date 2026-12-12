@@ -60,6 +60,7 @@ canciones antiguas:
   `http://localhost:8124/studio.html`.
 - **Abrir una escena concreta:** `http://localhost:8124/studio.html?scene=sinestesia&audio=sinestesia.wav`.
 - **Tests del motor:** `npm test`.
+- **Tests UI (modal, fullscreen, persistencia, atajos):** `npm run test:ui` (requiere Chrome).
 - **Regenerar escenas:** `npm run scenes`.
 - **Regenerar previews animadas:** `npm run previews` (requiere `ffmpeg`).
 - **Comprobar reactividad:** `node tools/check-reactivity.js` (reporta escenas que no responden; ahora 75/75).
@@ -69,6 +70,8 @@ canciones antiguas:
   headless con audio real, correlación/latencia/jitter/fades; ver
   `docs/SCENE-BENCHMARK.md`).
 - **Benchmark multipista:** `npm run benchmark:scenes:multi` (3 pistas, 3 presets).
+- **FPS de escenas pesadas:** `npm run fps` (headless, 1280×800; ver
+  `docs/PERFORMANCE.md`).
 
 ### Escenas
 
