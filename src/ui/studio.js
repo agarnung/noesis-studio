@@ -101,13 +101,18 @@
       inputGain: 2.5, liveGain: 1.2, liveHighpassHz: 80, smoothing: 0.15, bandFocus: "balanced", bandAgc: 0.2, fftSize: 4096,
       features: { bands: DEFAULT_BANDS, onset: { sensitivity: 1.6, bassSensitivity: 1.8, hysteresis: 0.55 }, pitch: { minHz: 55, maxHz: 2500 }, cqt: { fmin: 32.7, fmax: 4186 } }
     } },
-    { id: "soft", label: "Suave", tip: "Menos reactivo y muy suave: ideal para ambiente ruidoso o música continua.", config: {
-      inputGain: 1.6, liveGain: 0.9, liveHighpassHz: 110, smoothing: 0.5, bandFocus: "balanced", bandAgc: 0.1, fftSize: 4096,
-      features: { bands: DEFAULT_BANDS, onset: { sensitivity: 0.9, bassSensitivity: 1.0, hysteresis: 0.8 }, pitch: { minHz: 55, maxHz: 1800 }, cqt: { fmin: 45, fmax: 3000 } }
-    } },
     { id: "punch", label: "Punch", tip: "Ataque rápido para percusión: golpes marcados y movimiento inmediato.", config: {
       inputGain: 4.0, liveGain: 1.8, liveHighpassHz: 60, smoothing: 0.08, bandFocus: "bass", bandAgc: 0.1, fftSize: 2048,
       features: { bands: DEFAULT_BANDS, onset: { sensitivity: 2.8, bassSensitivity: 3.2, hysteresis: 0.45 }, pitch: { minHz: 40, maxHz: 1000 }, cqt: { fmin: 30, fmax: 2000 } }
+    } },
+    { id: "sub", label: "Subgraves", tip: "Solo 20–120 Hz: sub, bajo y bombo. Para techno, hip-hop y sistemas con subwoofer.", config: {
+      inputGain: 3.4, liveGain: 1.5, liveHighpassHz: 20, smoothing: 0.2, bandFocus: "sub", bandAgc: 0.35, fftSize: 8192,
+      features: {
+        bands: { sub: [20, 50], bass: [50, 110], lowMid: [110, 250], mid: [250, 600], highMid: [600, 1500], high: [1500, 4000], air: [4000, 10000] },
+        onset: { sensitivity: 1.0, bassSensitivity: 3.0, hysteresis: 0.35 },
+        cqt: { fmin: 20, fmax: 500 },
+        pitch: { minHz: 30, maxHz: 300 }
+      }
     } },
     { id: "bass", label: "Graves", tip: "Prioriza bombo y bajo; ignora agudos y reduce el ruido de sala.", config: {
       inputGain: 3.2, liveGain: 1.4, liveHighpassHz: 45, smoothing: 0.12, bandFocus: "bass", bandAgc: 0.25, fftSize: 4096,
@@ -127,15 +132,6 @@
         pitch: { minHz: 300, maxHz: 4000 }
       }
     } },
-    { id: "sub", label: "Subgraves", tip: "Solo 20–120 Hz: sub, bajo y bombo. Para techno, hip-hop y sistemas con subwoofer.", config: {
-      inputGain: 3.4, liveGain: 1.5, liveHighpassHz: 20, smoothing: 0.2, bandFocus: "sub", bandAgc: 0.35, fftSize: 8192,
-      features: {
-        bands: { sub: [20, 50], bass: [50, 110], lowMid: [110, 250], mid: [250, 600], highMid: [600, 1500], high: [1500, 4000], air: [4000, 10000] },
-        onset: { sensitivity: 1.0, bassSensitivity: 3.0, hysteresis: 0.35 },
-        cqt: { fmin: 20, fmax: 500 },
-        pitch: { minHz: 30, maxHz: 300 }
-      }
-    } },
     { id: "brillo", label: "Brillo", tip: "Solo 4–20 kHz: platillos, voces y aire. Sensible al siseo y al ruido de sala.", config: {
       inputGain: 3.2, liveGain: 1.5, liveHighpassHz: 600, smoothing: 0.12, bandFocus: "brillo", bandAgc: 0.15, fftSize: 4096,
       features: {
@@ -143,15 +139,6 @@
         onset: { sensitivity: 3.2, bassSensitivity: 0.5, hysteresis: 0.8 },
         cqt: { fmin: 500, fmax: 8000 },
         pitch: { minHz: 300, maxHz: 5000 }
-      }
-    } },
-    { id: "voice", label: "Voz", tip: "Rango de voz humana: sigue notas cantadas sin disparar con bombo.", config: {
-      inputGain: 2.2, liveGain: 1.2, liveHighpassHz: 110, smoothing: 0.2, bandFocus: "voice", bandAgc: 0.2, fftSize: 4096,
-      features: {
-        bands: { sub: [20, 80], bass: [80, 180], lowMid: [180, 500], mid: [500, 2000], highMid: [2000, 5000], high: [5000, 12000], air: [12000, 20000] },
-        onset: { sensitivity: 2.2, bassSensitivity: 0.8, hysteresis: 0.75 },
-        cqt: { fmin: 65, fmax: 3000 },
-        pitch: { minHz: 80, maxHz: 1200 }
       }
     } }
   ];

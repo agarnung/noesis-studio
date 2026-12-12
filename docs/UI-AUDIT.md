@@ -83,7 +83,7 @@ legibles y que el flujo de escenas/patches sea claro.
   Salir con **F** o **Esc**.
 - **Persistencia**: el preset del motor y el estado de onsets por clic se guardan en
   `localStorage`.
-- Sliders cuadrados, panel con scroll y **8 presets** visibles, incluidos **Subgraves** (20–120 Hz) y **Brillo** (4–20 kHz).
+- Sliders cuadrados, panel con scroll y **6 presets** visibles: Equilibrado, Punch, Subgraves, Graves, Agudos y Brillo.
 - Exportar/Importar patch y exportar escena JSON.
 - Suavizado de impulsos, highpass/compressor live y presets de frecuencia.
 - Tests 46/46, UI e2e (modal, fullscreen, persistencia y atajos) y comprobación de reactividad 75/75.
