@@ -46,13 +46,10 @@ src(o1)
       // Aquí el truco: mezclamos ruido con el feedback del fondo (src(o0))
       // para que la esfera se deforme con lo que pasa atrás.
       noise(
-        () => {
-          const bassEffect = 2 + 25 * ENGINE.smoothKick;
-          return bassEffect;
-        }
-        , 0.5), 
-      4.0, 
-      time * 0.4 + ENGINE.bands.bass * 0.8
+        () => 2 + 18 * Math.min(1, Math.max(0, ENGINE.smoothKick || 0)),
+        0.5),
+      4.0,
+      time * 0.4 + Math.min(1, Math.max(0, ENGINE.bands.bass || 0)) * 0.8
     )
   )
   .out(o1)
@@ -71,4 +68,5 @@ src(o1)
     src(o0)
     .mask(src(o1).thresh(0.75)) // Recorta lo que sea negro/oscuro
   )
+  .brightness(() => 0.08 + Math.min(1, Math.max(0, ENGINE.smoothOnset || 0)) * 0.15)
   .out(o0)

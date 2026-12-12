@@ -1,6 +1,8 @@
 // 1. Optimizamos las funciones para que sean dinámicas
-const bassBlend = () => Math.min(Math.max(1 - (ENGINE.val * 1.2), 0.1), 0.9);
-const bassPower = () => Math.min(Math.max(ENGINE.val * 2.5, 0), 1);
+const bassValue = () => Math.min(1, Math.max(ENGINE.val || 0, ENGINE.bands.bass || 0));
+const bassBlend = () => Math.min(Math.max(1 - (bassValue() * 1.2), 0.1), 0.9);
+const bassPower = () => Math.min(Math.max(bassValue() * 2.5, 0), 1);
+const onset = () => Math.min(1, Math.max(0, ENGINE.smoothOnset || 0));
 
 // 2. Colores reactivos: en lugar de un random estático, 
 // usamos una oscilación leve basada en el tiempo
@@ -27,5 +29,6 @@ noise(3, 0.05)
     () => 0.4 - (0.05 * bassPower()) // Menos persistencia cuando hay más potencia
   )
   .add(solid(0.12,0.14,0.2), 0.45)
+  .brightness(() => 0.08 + onset() * 0.12)
   .out(o0)
 
