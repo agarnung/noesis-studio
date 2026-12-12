@@ -43,7 +43,7 @@ canciones antiguas:
   canciones, completas, shaders GLSL, geometría y texturas) con **previews animadas WebP** en la vista de escenas,
   botón para **replegar/desplegar todas las carpetas**, captura PNG del fotograma
   y HUD con beat, BPM, croma y tonalidad.
-- **Presets rápidos de motor** (Equilibrado, Suave, Punch, Graves, Agudos, Voz)
+- **Presets rápidos de motor** (Equilibrado, Suave, Punch, Graves, Subgraves, Agudos, Brillo, Voz)
   que ajustan ganancia, filtro live, suavizado, foco de bandas y sensibilidad;
   **Equilibrado aparece activo al cargar** y se desactiva al mover un slider a mano.
 - **Suavizado de impulsos**, **AGC lento por banda**, **histeresis de onset** y

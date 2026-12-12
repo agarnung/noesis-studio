@@ -127,6 +127,24 @@
         pitch: { minHz: 300, maxHz: 4000 }
       }
     } },
+    { id: "sub", label: "Subgraves", tip: "Solo 20–120 Hz: sub, bajo y bombo. Para techno, hip-hop y sistemas con subwoofer.", config: {
+      inputGain: 3.4, liveGain: 1.5, liveHighpassHz: 20, smoothing: 0.2, bandFocus: "sub", bandAgc: 0.35, fftSize: 8192,
+      features: {
+        bands: { sub: [20, 50], bass: [50, 110], lowMid: [110, 250], mid: [250, 600], highMid: [600, 1500], high: [1500, 4000], air: [4000, 10000] },
+        onset: { sensitivity: 1.0, bassSensitivity: 3.0, hysteresis: 0.35 },
+        cqt: { fmin: 20, fmax: 500 },
+        pitch: { minHz: 30, maxHz: 300 }
+      }
+    } },
+    { id: "brillo", label: "Brillo", tip: "Solo 4–20 kHz: platillos, voces y aire. Sensible al siseo y al ruido de sala.", config: {
+      inputGain: 3.2, liveGain: 1.5, liveHighpassHz: 600, smoothing: 0.12, bandFocus: "brillo", bandAgc: 0.15, fftSize: 4096,
+      features: {
+        bands: { sub: [20, 60], bass: [60, 150], lowMid: [150, 500], mid: [500, 1500], highMid: [1500, 4000], high: [4000, 10000], air: [10000, 20000] },
+        onset: { sensitivity: 3.2, bassSensitivity: 0.5, hysteresis: 0.8 },
+        cqt: { fmin: 500, fmax: 8000 },
+        pitch: { minHz: 300, maxHz: 5000 }
+      }
+    } },
     { id: "voice", label: "Voz", tip: "Rango de voz humana: sigue notas cantadas sin disparar con bombo.", config: {
       inputGain: 2.2, liveGain: 1.2, liveHighpassHz: 110, smoothing: 0.2, bandFocus: "voice", bandAgc: 0.2, fftSize: 4096,
       features: {
