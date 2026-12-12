@@ -17,8 +17,8 @@ shape(64, 0.12, 0.05)
     () => 0.35 + level() * 0.35,
     () => 0.25 + onset() * 0.4
   )
-  .scale(() => 0.8 + bass() * 1.1)
-  .rotate(() => time * 0.04 + onset() * 0.3)
-  .modulateScale(noise(2, 0.02), () => 0.1 + level() * 0.2)
+  .scale(() => 0.8 + bass() * 1.8)
+  .rotate(() => time * 0.04 + onset() * 0.5)
+  .modulateScale(noise(2, 0.02), () => 0.15 + level() * 0.4)
   .blend(solid(0.04, 0.05, 0.07), 0.35)
   .out(o0);
