@@ -45,6 +45,11 @@ test("no permanent fade to black under constant input", () => {
   assert.equal(fades.length, 0, `fades: ${fades.map((r) => r.scene).join(", ")}`);
 });
 
+test("no scene is mostly black under real audio", () => {
+  const black = results.rows.filter((r) => r.blackFrac > 0.5);
+  assert.equal(black.length, 0, `black scenes: ${black.map((r) => `${r.scene} (${(r.blackFrac * 100).toFixed(0)}%)`).join(", ")}`);
+});
+
 test("static jitter stays low", () => {
   const jitter = mean(results.rows.map((r) => r.staticJitter));
   assert.ok(jitter < 0.02, `static jitter ${jitter.toFixed(4)} >= 0.02`);

@@ -12,6 +12,7 @@
     "reactivity": "node tools/check-reactivity.js",
     "backtest": "node tools/backtest-last-window.js",
     "benchmark:scenes": "node tools/backtest-scenes-sync.js",
+    "benchmark:scenes:multi": "node tools/backtest-scenes-sync.js --tracks=one-night,silent-tears,distant-memory --seconds=2",
     "benchmark:scenes:report": "node tools/report-scene-benchmark.js"
   },
   "dependencies": {
