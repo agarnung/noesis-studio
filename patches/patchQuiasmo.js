@@ -22,9 +22,9 @@ noise(3, 0.05)
   // Feedback dinámico: el escalado y la mezcla ahora responden al ENGINE
   .blend(
     src(o0)
-      .scale(() => 1.001 + (0.02 * bassPower())) // Pulso visual
+      .scale(() => 1.001 + (0.005 * bassPower())) // Pulso visual
       .modulateRotate(noise(1, 0.01), () => bassPower() * 0.35), // Distorsión orgánica
-    () => 0.5 - (0.1 * bassPower()) // Menos persistencia cuando hay más potencia
+    () => 0.4 - (0.05 * bassPower()) // Menos persistencia cuando hay más potencia
   )
   .add(solid(0.12,0.14,0.2), 0.45)
   .out(o0)
