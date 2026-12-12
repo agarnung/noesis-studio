@@ -23,7 +23,7 @@ narración TTS, capturas reales del estudio, clips con ffmpeg, tono de sala y su
 13. Editor, parámetros y patch.
 14. Galería de visuales.
 15. Micrófono y ruido.
-15B. Onsets por clic: interruptor, clic izquierdo como único origen.
+15B. Onsets por clic: interruptor, clic izquierdo como único origen y escena quieta.
 16. Grabación sincronizada.
 17. Backtest con Last Window.
 18. Diagnóstico: el motor medía, la escena no.

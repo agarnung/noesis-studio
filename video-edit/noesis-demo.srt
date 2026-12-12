@@ -223,17 +223,17 @@ medir.
 
 17
 00:10:08,672 --> 00:10:56,144
-A veces quieres marcar los golpes a mano, pero seguir
-usando las bandas del audio. Para eso está el
+A veces quieres marcar los golpes a mano y que la
+escena no siga la canción. Para eso está el
 interruptor Onsets por clic, en el panel Audio. Cuando
 lo activas, el clic izquierdo sobre el lienzo se
-convierte en el único origen de onsets. Los onsets del
-audio se ignoran por completo: si no haces clic, el
-onset manual es cero. Las bandas, el nivel y el tono
-siguen viniendo del audio. Cuando lo desactivas,
-vuelven los onsets del audio. Así puedes marcar golpes
-a mano sobre una pista externa sin perder la
-reactividad de las bandas. El audio se sigue grabando.
+convierte en el único origen de movimiento. Los onsets
+del audio se ignoran y el resto de la reactividad
+también se neutraliza: las bandas, el nivel, el tono y
+el tempo dejan de mover la escena. Así la escena queda
+quieta salvo los golpes. El audio se sigue
+reproduciendo y grabando. Cuando desactivas el
+interruptor, vuelve la reactividad del audio.
 
 18
 00:10:56,794 --> 00:11:28,162

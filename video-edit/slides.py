@@ -298,22 +298,21 @@ highpass 80 Hz → compressor → analyser</pre>
         body='''
         <div>
           <div class="eyebrow">ONSETS POR CLIC</div>
-          <h2>Un interruptor. Un único origen de onsets.</h2>
-          <p class="lead">En el panel Audio hay un interruptor: <b>Onsets por clic</b>. Activado, el clic izquierdo sobre el lienzo es el único origen de onsets y los onsets del audio se ignoran por completo. Desactivado, vuelven los onsets del audio.</p>
+          <h2>Un interruptor. Un único origen.</h2>
+          <p class="lead">En el panel Audio hay un interruptor: <b>Onsets por clic</b>. Activado, el clic izquierdo sobre el lienzo es el único origen de movimiento: los onsets y el resto de la reactividad del audio se neutralizan, y la escena queda quieta salvo los golpes. Desactivado, vuelve la reactividad del audio.</p>
           <pre class="formula">onset-click = ON
+bandas / RMS / tono = neutral
 onset = manual.value
-audio onset = ignorado
-bandas / RMS / tono = audio
-onset-click = OFF → vuelve el audio</pre>
+audio sigue sonando y grabando</pre>
           <ul class="clean">
-            <li>Solo se sustituyen los onsets, no las bandas.</li>
-            <li>El audio sigue sonando y se puede grabar.</li>
+            <li>La escena no sigue la canción: solo responde al clic.</li>
+            <li>El audio se reproduce y se graba igual.</li>
             <li>Útil para marcar golpes a mano sobre una pista externa.</li>
           </ul>
-          <p class="tiny">Clic izquierdo en el lienzo = golpe. El impulso decae solo; sin clic, el onset manual es cero.</p>
+          <p class="tiny">Clic izquierdo en el lienzo = golpe. Sin clic, el onset manual es cero.</p>
         </div>
         ''',
-        narr="A veces quieres marcar los golpes a mano, pero seguir usando las bandas del audio. Para eso está el interruptor Onsets por clic, en el panel Audio. Cuando lo activas, el clic izquierdo sobre el lienzo se convierte en el único origen de onsets. Los onsets del audio se ignoran por completo: si no haces clic, el onset manual es cero. Las bandas, el nivel y el tono siguen viniendo del audio. Cuando lo desactivas, vuelven los onsets del audio. Así puedes marcar golpes a mano sobre una pista externa sin perder la reactividad de las bandas. El audio se sigue grabando.",
+        narr="A veces quieres marcar los golpes a mano y que la escena no siga la canción. Para eso está el interruptor Onsets por clic, en el panel Audio. Cuando lo activas, el clic izquierdo sobre el lienzo se convierte en el único origen de movimiento. Los onsets del audio se ignoran y el resto de la reactividad también se neutraliza: las bandas, el nivel, el tono y el tempo dejan de mover la escena. Así la escena queda quieta salvo los golpes. El audio se sigue reproduciendo y grabando. Cuando desactivas el interruptor, vuelve la reactividad del audio.",
     ),
     dict(
         id="s16", kicker="GRABACIÓN · 16", title="Audio y vídeo sincronizados",
