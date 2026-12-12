@@ -1,0 +1,2110 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-12T12:46:11.418Z",
+    "tracks": [
+      "one-night"
+    ],
+    "seconds": 2,
+    "presets": [
+      "balanced",
+      "bass",
+      "treble"
+    ],
+    "scenes": 75
+  },
+  "byPreset": {
+    "balanced": {
+      "scenes": 75,
+      "controlledPositiveFrac": 0.9733333333333334,
+      "realPositiveFrac": 0.9333333333333333,
+      "bassStepMean": 0.06702558195912675,
+      "onsetStepMean": 0.05506401491552146,
+      "bassCorrMean": 0.4035445605694243,
+      "bassCorrMedian": 0.4267062707544227,
+      "bassCoverageMean": 0.8933333333333333,
+      "highCorrMean": 0.21346692348547228,
+      "highStepMean": 0.06263619982137109,
+      "highCoverageMean": 0.8766666666666667,
+      "midCorrMean": 0.33244022293427766,
+      "engineBassCorrMean": 0.7707437713400667,
+      "engineBassEnvCorrMean": 0.8118552859696927,
+      "staticJitterMean": 0.0063456492522075076,
+      "staticFadeCount": 0,
+      "fadeCount": 0,
+      "lagMean": 137.037037037037,
+      "lagMedian": 83.33333333333333,
+      "blackFracMean": 0.040306122448979596
+    },
+    "bass": {
+      "scenes": 75,
+      "controlledPositiveFrac": 0.9466666666666667,
+      "realPositiveFrac": 0.88,
+      "bassStepMean": 0.07028775167909715,
+      "onsetStepMean": 0.056541360310879925,
+      "bassCorrMean": 0.3761636308826667,
+      "bassCorrMedian": 0.41617936715466197,
+      "bassCoverageMean": 0.8833333333333333,
+      "highCorrMean": 0.30990194152858097,
+      "highStepMean": 0.06817853032169997,
+      "highCoverageMean": 0.91,
+      "midCorrMean": 0.27269593039288315,
+      "engineBassCorrMean": 0.7682287707444214,
+      "engineBassEnvCorrMean": 0.8637494868658079,
+      "staticJitterMean": 0.006274687644716004,
+      "staticFadeCount": 0,
+      "fadeCount": 0,
+      "lagMean": 115.72769953051645,
+      "lagMedian": 66.66666666666667,
+      "blackFracMean": 0.027464714935979302
+    },
+    "treble": {
+      "scenes": 75,
+      "controlledPositiveFrac": 0.96,
+      "realPositiveFrac": 0.96,
+      "bassStepMean": 0.0682394638915023,
+      "onsetStepMean": 0.04795838427980843,
+      "bassCorrMean": 0.4084632420849983,
+      "bassCorrMedian": 0.39435475084860167,
+      "bassCoverageMean": 0.8333333333333334,
+      "highCorrMean": 0.32669101604592454,
+      "highStepMean": 0.054304942995927676,
+      "highCoverageMean": 0.8766666666666667,
+      "midCorrMean": 0.3254864389252188,
+      "engineBassCorrMean": 0.7731287368727681,
+      "engineBassEnvCorrMean": 0.847332790909271,
+      "staticJitterMean": 0.006063243046490355,
+      "staticFadeCount": 0,
+      "fadeCount": 0,
+      "lagMean": 152.77777777777777,
+      "lagMedian": 66.66666666666667,
+      "blackFracMean": 0.037640653357531764
+    }
+  },
+  "rows": {
+    "one-night/b01-noise/balanced": {
+      "controlledBassCorr": 0.08244995946833845,
+      "bassCorr": 0.24413597647286173,
+      "bassStep": 0.07819265735840114,
+      "onsetStep": 0.08244995946833845,
+      "staticJitter": 0.0004092450628965146,
+      "staticFade": false,
+      "highCorr": 0.21638401685665207
+    },
+    "one-night/b01-noise/bass": {
+      "controlledBassCorr": 0.08236825984363974,
+      "bassCorr": 0.26362812250502765,
+      "bassStep": 0.08236825984363974,
+      "onsetStep": 0.07044781446388429,
+      "staticJitter": 0.00043134261826679814,
+      "staticFade": false,
+      "highCorr": 0.29514651032547756
+    },
+    "one-night/b01-noise/treble": {
+      "controlledBassCorr": 0.07291283689966589,
+      "bassCorr": 0.1638034175051392,
+      "bassStep": 0.07291283689966589,
+      "onsetStep": 0.06411100877928273,
+      "staticJitter": 0.0005144505744758726,
+      "staticFade": false,
+      "highCorr": 0.32970976878273167
+    },
+    "one-night/b02-osc/balanced": {
+      "controlledBassCorr": 0.05582107790544921,
+      "bassCorr": 0.36734346690787945,
+      "bassStep": 0.05582107790544921,
+      "onsetStep": 0.03228783648388059,
+      "staticJitter": 0.0008790601002073836,
+      "staticFade": false,
+      "highCorr": 0.3273075001041888
+    },
+    "one-night/b02-osc/bass": {
+      "controlledBassCorr": 0.0500868046984953,
+      "bassCorr": 0.13475716312418565,
+      "bassStep": 0.0500868046984953,
+      "onsetStep": 0.03897952300076391,
+      "staticJitter": 0.0009001452563943857,
+      "staticFade": false,
+      "highCorr": 0.18971187285035448
+    },
+    "one-night/b02-osc/treble": {
+      "controlledBassCorr": 0.06728196376386811,
+      "bassCorr": 0.20194240375924497,
+      "bassStep": 0.06728196376386811,
+      "onsetStep": 0.04609374991234611,
+      "staticJitter": 0.000927172899951477,
+      "staticFade": false,
+      "highCorr": 0.1132782152600445
+    },
+    "one-night/b03-gradient/balanced": {
+      "controlledBassCorr": 0.040401603573677586,
+      "bassCorr": 0.47520865753771124,
+      "bassStep": 0.040401603573677586,
+      "onsetStep": 0.0021994994551527733,
+      "staticJitter": 0.0009085090602971638,
+      "staticFade": false,
+      "highCorr": -0.022602916895805358
+    },
+    "one-night/b03-gradient/bass": {
+      "controlledBassCorr": 0.04650607624766873,
+      "bassCorr": 0.3244360504262573,
+      "bassStep": 0.04650607624766873,
+      "onsetStep": 0.0011067708625512964,
+      "staticJitter": 0.00044485637269526255,
+      "staticFade": false,
+      "highCorr": 0.5403827487105879
+    },
+    "one-night/b03-gradient/treble": {
+      "controlledBassCorr": 0.04934640503397175,
+      "bassCorr": 0.38970089803836583,
+      "bassStep": 0.04934640503397175,
+      "onsetStep": 0.0006906145635773153,
+      "staticJitter": 0.0003874996547323373,
+      "staticFade": false,
+      "highCorr": 0.6773649312295761
+    },
+    "one-night/b04-shape/balanced": {
+      "controlledBassCorr": 0.1654705331426835,
+      "bassCorr": 0.23817812680734332,
+      "bassStep": 0.1654705331426835,
+      "onsetStep": 0.10743846651166677,
+      "staticJitter": 0.00040422687817842244,
+      "staticFade": false,
+      "highCorr": 0.16629565660632956
+    },
+    "one-night/b04-shape/bass": {
+      "controlledBassCorr": 0.17873008140207577,
+      "bassCorr": 0.32608825380875794,
+      "bassStep": 0.17873008140207577,
+      "onsetStep": 0.1148743831447563,
+      "staticJitter": 0.0004460449609385981,
+      "staticFade": false,
+      "highCorr": 0.15291248312816436
+    },
+    "one-night/b04-shape/treble": {
+      "controlledBassCorr": 0.18746552870314404,
+      "bassCorr": 0.18191112802256365,
+      "bassStep": 0.18746552870314404,
+      "onsetStep": 0.10558618881543368,
+      "staticJitter": 0.0003915934108274512,
+      "staticFade": false,
+      "highCorr": 0.10386674807703117
+    },
+    "one-night/b05-voronoi/balanced": {
+      "controlledBassCorr": 0.06717601091322471,
+      "bassCorr": 0.34331699167327795,
+      "bassStep": 0.06336294916360274,
+      "onsetStep": 0.06717601091322471,
+      "staticJitter": 0.0001869488877535214,
+      "staticFade": false,
+      "highCorr": 0.06631761260579591
+    },
+    "one-night/b05-voronoi/bass": {
+      "controlledBassCorr": 0.06466375618771303,
+      "bassCorr": 0.1889599639804116,
+      "bassStep": 0.06356719782514333,
+      "onsetStep": 0.06466375618771303,
+      "staticJitter": 0.0001759441255031694,
+      "staticFade": false,
+      "highCorr": 0.13911785015283054
+    },
+    "one-night/b05-voronoi/treble": {
+      "controlledBassCorr": 0.062226817791587584,
+      "bassCorr": 0.29629795675632054,
+      "bassStep": 0.060557087445312054,
+      "onsetStep": 0.062226817791587584,
+      "staticJitter": 0.0001792895632720111,
+      "staticFade": false,
+      "highCorr": 0.29032351687837965
+    },
+    "one-night/r01-pulse/balanced": {
+      "controlledBassCorr": 0.3537479574627736,
+      "bassCorr": 0.6329672724008332,
+      "bassStep": 0,
+      "onsetStep": 0.3537479574627736,
+      "staticJitter": 0,
+      "staticFade": false,
+      "highCorr": 0.1179020234589389
+    },
+    "one-night/r01-pulse/bass": {
+      "controlledBassCorr": 0.3537479574627736,
+      "bassCorr": 0.5442771996427763,
+      "bassStep": 0,
+      "onsetStep": 0.3537479574627736,
+      "staticJitter": 0,
+      "staticFade": false,
+      "highCorr": 0.2997953765240108
+    },
+    "one-night/r01-pulse/treble": {
+      "controlledBassCorr": 0.3537479574627736,
+      "bassCorr": 0.5235222223807152,
+      "bassStep": 0,
+      "onsetStep": 0.3537479574627736,
+      "staticJitter": 0,
+      "staticFade": false,
+      "highCorr": 0.21296458516109293
+    },
+    "one-night/r02-bars/balanced": {
+      "controlledBassCorr": 0.033088235500583645,
+      "bassCorr": 0.44030566719362374,
+      "bassStep": 0.033088235500583645,
+      "onsetStep": 0.0017156859987652769,
+      "staticJitter": 0.0007410606143511567,
+      "staticFade": false,
+      "highCorr": 0.0320087152070738
+    },
+    "one-night/r02-bars/bass": {
+      "controlledBassCorr": 0.03506944454503337,
+      "bassCorr": 0.4240189470052133,
+      "bassStep": 0.03506944454503337,
+      "onsetStep": 0.0018816381149614851,
+      "staticJitter": 0.0008789282539992281,
+      "staticFade": false,
+      "highCorr": 0.1494583518393865
+    },
+    "one-night/r02-bars/treble": {
+      "controlledBassCorr": 0.021174172793318718,
+      "bassCorr": 0.30461104422855734,
+      "bassStep": 0.021174172793318718,
+      "onsetStep": 0.0019148285116078149,
+      "staticJitter": 0.0006489727676967619,
+      "staticFade": false,
+      "highCorr": 0.2827464646157174
+    },
+    "one-night/r03-rings/balanced": {
+      "controlledBassCorr": 0.06837724858310584,
+      "bassCorr": 0.20677374759136355,
+      "bassStep": 0,
+      "onsetStep": 0.06837724858310584,
+      "staticJitter": 0,
+      "staticFade": false,
+      "highCorr": 0.17620091958851525
+    },
+    "one-night/r03-rings/bass": {
+      "controlledBassCorr": 0.06837724858310584,
+      "bassCorr": 0.20908418983613236,
+      "bassStep": 0,
+      "onsetStep": 0.06837724858310584,
+      "staticJitter": 0,
+      "staticFade": false,
+      "highCorr": 0.19253060264548874
+    },
+    "one-night/r03-rings/treble": {
+      "controlledBassCorr": 0.06837724858310584,
+      "bassCorr": 0.34617850499375385,
+      "bassStep": 0,
+      "onsetStep": 0.06837724858310584,
+      "staticJitter": 0,
+      "staticFade": false,
+      "highCorr": 0.34233420336203885
+    },
+    "one-night/r04-spectrum/balanced": {
+      "controlledBassCorr": 0.028417330661300096,
+      "bassCorr": 0.49369107873839707,
+      "bassStep": 0.028417330661300096,
+      "onsetStep": 0.0014246321695299783,
+      "staticJitter": 0.000586949940302527,
+      "staticFade": false,
+      "highCorr": 0.018782775096523187
+    },
+    "one-night/r04-spectrum/bass": {
+      "controlledBassCorr": 0.03464179934977152,
+      "bassCorr": 0.4314638148166796,
+      "bassStep": 0.03464179934977152,
+      "onsetStep": 0.002085886324879111,
+      "staticJitter": 0.0006518780322976226,
+      "staticFade": false,
+      "highCorr": 0.011892711989266109
+    },
+    "one-night/r04-spectrum/treble": {
+      "controlledBassCorr": 0.03681193829683003,
+      "bassCorr": 0.48941138398461753,
+      "bassStep": 0.03681193829683003,
+      "onsetStep": 0.0013403798985368043,
+      "staticJitter": 0.0007049209818522936,
+      "staticFade": false,
+      "highCorr": 0.601831995798178
+    },
+    "one-night/r05-soft-pulse/balanced": {
+      "controlledBassCorr": 0.04158369070786398,
+      "bassCorr": 0.3976349577162702,
+      "bassStep": 0.0074971915186181955,
+      "onsetStep": 0.04158369070786398,
+      "staticJitter": 0.00015212981683813522,
+      "staticFade": false,
+      "highCorr": 0.24219883159111485
+    },
+    "one-night/r05-soft-pulse/bass": {
+      "controlledBassCorr": 0.04498825597362228,
+      "bassCorr": 0.3455219877044534,
+      "bassStep": 0.04498825597362228,
+      "onsetStep": 0.00041232636819283166,
+      "staticJitter": 0.00018395558341615346,
+      "staticFade": false,
+      "highCorr": 0.4734744240541596
+    },
+    "one-night/r05-soft-pulse/treble": {
+      "controlledBassCorr": 0.04864047188597147,
+      "bassCorr": 0.38260915057872535,
+      "bassStep": 0.04864047188597147,
+      "onsetStep": 0.00040339052565304523,
+      "staticJitter": 0.0001986579474897966,
+      "staticFade": false,
+      "highCorr": 0.5874525372922427
+    },
+    "one-night/r06-frequency-palette/balanced": {
+      "controlledBassCorr": 0.1213541664840544,
+      "bassCorr": 0.535636362606126,
+      "bassStep": 0.1213541664840544,
+      "onsetStep": 0.0006969974759747001,
+      "staticJitter": 0.00032587290374389607,
+      "staticFade": false,
+      "highCorr": 0.3704863899065893
+    },
+    "one-night/r06-frequency-palette/bass": {
+      "controlledBassCorr": 0.16602966773013275,
+      "bassCorr": 0.4600270976446416,
+      "bassStep": 0.16602966773013275,
+      "onsetStep": 0.0006535947030665828,
+      "staticJitter": 0.0003254327134678217,
+      "staticFade": false,
+      "highCorr": 0.4016299759634841
+    },
+    "one-night/r06-frequency-palette/treble": {
+      "controlledBassCorr": 0.1061402169877992,
+      "bassCorr": 0.3752250342789881,
+      "bassStep": 0.1061402169877992,
+      "onsetStep": 0.0007544423508293489,
+      "staticJitter": 0.0003088815892121532,
+      "staticFade": false,
+      "highCorr": 0.6120913350074051
+    },
+    "one-night/r07-soft-rings/balanced": {
+      "controlledBassCorr": 0.016549223922558275,
+      "bassCorr": 0.2394378924570711,
+      "bassStep": 0.009169475075916625,
+      "onsetStep": 0.016549223922558275,
+      "staticJitter": 0.00009398065810296445,
+      "staticFade": false,
+      "highCorr": 0.1724148964079189
+    },
+    "one-night/r07-soft-rings/bass": {
+      "controlledBassCorr": 0.014444189242945582,
+      "bassCorr": 0.5087704414294052,
+      "bassStep": 0.0071729473879232125,
+      "onsetStep": 0.014444189242945582,
+      "staticJitter": 0.00007919026031036073,
+      "staticFade": false,
+      "highCorr": 0.3290504880303919
+    },
+    "one-night/r07-soft-rings/treble": {
+      "controlledBassCorr": 0.016569648736941757,
+      "bassCorr": 0.34447144053326023,
+      "bassStep": 0.007612081438156904,
+      "onsetStep": 0.016569648736941757,
+      "staticJitter": 0.000041642013000245024,
+      "staticFade": false,
+      "highCorr": 0.44873895000976927
+    },
+    "one-night/esfera/balanced": {
+      "controlledBassCorr": 0.26749644054501664,
+      "bassCorr": 0.3079069653200953,
+      "bassStep": 0.10921798416358583,
+      "onsetStep": 0.26749644054501664,
+      "staticJitter": 0.04834065762920868,
+      "staticFade": false,
+      "highCorr": 0.24542864345047924
+    },
+    "one-night/esfera/bass": {
+      "controlledBassCorr": 0.19475337836672277,
+      "bassCorr": 0.24420543474190068,
+      "bassStep": 0.16669347430122833,
+      "onsetStep": 0.19475337836672277,
+      "staticJitter": 0.04787771098335866,
+      "staticFade": false,
+      "highCorr": 0.42468186215395254
+    },
+    "one-night/esfera/treble": {
+      "controlledBassCorr": 0.1393956761295889,
+      "bassCorr": 0.34196331156173615,
+      "bassStep": 0.1393956761295889,
+      "onsetStep": 0.08674811384841508,
+      "staticJitter": 0.048035343288569295,
+      "staticFade": false,
+      "highCorr": 0.4975650656316609
+    },
+    "one-night/esfera-ameba/balanced": {
+      "controlledBassCorr": 0.048660896645457134,
+      "bassCorr": 0.07075761065216554,
+      "bassStep": 0.03058363969127337,
+      "onsetStep": 0.048660896645457134,
+      "staticJitter": 0.011299732721651867,
+      "staticFade": false,
+      "highCorr": 0.4675335180330066
+    },
+    "one-night/esfera-ameba/bass": {
+      "controlledBassCorr": 0.12473192252949172,
+      "bassCorr": -0.26529999065787363,
+      "bassStep": 0.12473192252949172,
+      "onsetStep": 0.08535284027457238,
+      "staticJitter": 0.014231709215067142,
+      "staticFade": false,
+      "highCorr": 0.7344084519086964
+    },
+    "one-night/esfera-ameba/treble": {
+      "controlledBassCorr": 0.052232690330813916,
+      "bassCorr": 0.6281255663053562,
+      "bassStep": 0.049853196009701374,
+      "onsetStep": 0.052232690330813916,
+      "staticJitter": 0.003966380086519011,
+      "staticFade": false,
+      "highCorr": 0.5084864693827887
+    },
+    "one-night/zozobra/balanced": {
+      "controlledBassCorr": 0.013277419985217207,
+      "bassCorr": 0.37188889874114706,
+      "bassStep": 0.00959201399602142,
+      "onsetStep": 0.013277419985217207,
+      "staticJitter": 0.0017770488339049983,
+      "staticFade": false,
+      "highCorr": 0.3514923223149397
+    },
+    "one-night/zozobra/bass": {
+      "controlledBassCorr": 0.008975439036593718,
+      "bassCorr": 0.12842008602192098,
+      "bassStep": 0.008366523449327432,
+      "onsetStep": 0.008975439036593718,
+      "staticJitter": 0.0007828786991853985,
+      "staticFade": false,
+      "highCorr": 0.36124688245549075
+    },
+    "one-night/zozobra/treble": {
+      "controlledBassCorr": 0.011506842281304153,
+      "bassCorr": 0.8112434624046518,
+      "bassStep": 0.010310712880363651,
+      "onsetStep": 0.011506842281304153,
+      "staticJitter": 0.0007546624928168787,
+      "staticFade": false,
+      "highCorr": -0.028683582910418455
+    },
+    "one-night/sinestesia/balanced": {
+      "controlledBassCorr": 0.10562065983586032,
+      "bassCorr": 0.4153453396172784,
+      "bassStep": 0.0032028699979669982,
+      "onsetStep": 0.10562065983586032,
+      "staticJitter": 0.0027070831872590207,
+      "staticFade": false,
+      "highCorr": 0.09123091293652821
+    },
+    "one-night/sinestesia/bass": {
+      "controlledBassCorr": 0.08109043098577554,
+      "bassCorr": 0.2754144713896666,
+      "bassStep": 0.002657781838548972,
+      "onsetStep": 0.08109043098577554,
+      "staticJitter": 0.0019502637565267879,
+      "staticFade": false,
+      "highCorr": 0.19619703674294317
+    },
+    "one-night/sinestesia/treble": {
+      "controlledBassCorr": 0.06207363148215318,
+      "bassCorr": 0.20619633892179817,
+      "bassStep": 0.002231413350947311,
+      "onsetStep": 0.06207363148215318,
+      "staticJitter": 0.0014592753464379362,
+      "staticFade": false,
+      "highCorr": 0.2772118895806336
+    },
+    "one-night/albedo/balanced": {
+      "controlledBassCorr": 0.02377195668785705,
+      "bassCorr": 0.23440058045979784,
+      "bassStep": 0.0006204043707910779,
+      "onsetStep": 0.02377195668785705,
+      "staticJitter": 0.0005360639252903934,
+      "staticFade": false,
+      "highCorr": 0.2513663775653276
+    },
+    "one-night/albedo/bass": {
+      "controlledBassCorr": 0.024379595573398048,
+      "bassCorr": 0.35370068741906124,
+      "bassStep": 0.0006127450935880417,
+      "onsetStep": 0.024379595573398048,
+      "staticJitter": 0.0005580734437341948,
+      "staticFade": false,
+      "highCorr": 0.4041655875805597
+    },
+    "one-night/albedo/treble": {
+      "controlledBassCorr": 0.023177083245337047,
+      "bassCorr": 0.08692820852617641,
+      "bassStep": 0.0005016849901271509,
+      "onsetStep": 0.023177083245337047,
+      "staticJitter": 0.0004631683857263928,
+      "staticFade": false,
+      "highCorr": 0.09647209166775189
+    },
+    "one-night/sosiego/balanced": {
+      "controlledBassCorr": 0.0038577410228112165,
+      "bassCorr": 0.13652639191044202,
+      "bassStep": 0.0038577410228112165,
+      "onsetStep": 0.0033432902804776733,
+      "staticJitter": 0.00003002096745837291,
+      "staticFade": false,
+      "highCorr": 0.47996028097916765
+    },
+    "one-night/sosiego/bass": {
+      "controlledBassCorr": 0.0039470995758094036,
+      "bassCorr": 0.5146116207196225,
+      "bassStep": 0.0039470995758094036,
+      "onsetStep": 0.0037568932508721072,
+      "staticJitter": 0.000028832452252073977,
+      "staticFade": false,
+      "highCorr": 0
+    },
+    "one-night/sosiego/treble": {
+      "controlledBassCorr": 0.004300704408510059,
+      "bassCorr": -0.049207931161284246,
+      "bassStep": 0.004300704408510059,
+      "onsetStep": 0.003919015240435507,
+      "staticJitter": 0.0007463428002301706,
+      "staticFade": false,
+      "highCorr": 0.438198618723344
+    },
+    "one-night/anhedonia/balanced": {
+      "controlledBassCorr": 0.15723422181372548,
+      "bassCorr": 0.5199418974963157,
+      "bassStep": 0.15723422181372548,
+      "onsetStep": 0.048123468137254904,
+      "staticJitter": 0.001576101884719405,
+      "staticFade": false,
+      "highCorr": 0.19804956200594107
+    },
+    "one-night/anhedonia/bass": {
+      "controlledBassCorr": 0.1465877757352941,
+      "bassCorr": 0.6578343155516497,
+      "bassStep": 0.1465877757352941,
+      "onsetStep": 0.05385646446078431,
+      "staticJitter": 0.001961708713657877,
+      "staticFade": false,
+      "highCorr": 0.364240676734912
+    },
+    "one-night/anhedonia/treble": {
+      "controlledBassCorr": 0.15181908700980393,
+      "bassCorr": 0.7974235514663712,
+      "bassStep": 0.15181908700980393,
+      "onsetStep": 0.05517769607843137,
+      "staticJitter": 0.00207937161933739,
+      "staticFade": false,
+      "highCorr": 0.051535646921287856
+    },
+    "one-night/anhelo/balanced": {
+      "controlledBassCorr": 0.22195669931254586,
+      "bassCorr": 0.39599464462060774,
+      "bassStep": 0.1614864177328498,
+      "onsetStep": 0.22195669931254586,
+      "staticJitter": 0.002773904098357446,
+      "staticFade": false,
+      "highCorr": 0.0500469092966337
+    },
+    "one-night/anhelo/bass": {
+      "controlledBassCorr": 0.5109132454688341,
+      "bassCorr": 0.4855327417962087,
+      "bassStep": 0.11876276508224763,
+      "onsetStep": 0.5109132454688341,
+      "staticJitter": 0.004523132928345476,
+      "staticFade": false,
+      "highCorr": -0.008860981527425345
+    },
+    "one-night/anhelo/treble": {
+      "controlledBassCorr": 0.033975439085556634,
+      "bassCorr": 0.5532594231563912,
+      "bassStep": 0.033975439085556634,
+      "onsetStep": 0.02904156450462966,
+      "staticJitter": 0.0015004771623967949,
+      "staticFade": false,
+      "highCorr": 0.08020289970014895
+    },
+    "one-night/saudade/balanced": {
+      "controlledBassCorr": 0.13596813740395922,
+      "bassCorr": 0.5706643420715211,
+      "bassStep": 0.13596813740395922,
+      "onsetStep": 0.13279973489892047,
+      "staticJitter": 0.12279579032826766,
+      "staticFade": false,
+      "highCorr": -0.19605676446527018
+    },
+    "one-night/saudade/bass": {
+      "controlledBassCorr": 0.14569418910233414,
+      "bassCorr": 0.5661932933664321,
+      "bassStep": 0.14295981415905806,
+      "onsetStep": 0.14569418910233414,
+      "staticJitter": 0.13002693087787115,
+      "staticFade": false,
+      "highCorr": 0.5874601324266023
+    },
+    "one-night/saudade/treble": {
+      "controlledBassCorr": 0.1484170746391493,
+      "bassCorr": 0.4199089743268124,
+      "bassStep": 0.1484170746391493,
+      "onsetStep": 0.14606056007312374,
+      "staticJitter": 0.12703737746162228,
+      "staticFade": false,
+      "highCorr": 0.47402873444290256
+    },
+    "one-night/quiasmo/balanced": {
+      "controlledBassCorr": 0.016766237703553746,
+      "bassCorr": 0.634852345000489,
+      "bassStep": 0.016766237703553746,
+      "onsetStep": 0.00265395215657704,
+      "staticJitter": 0.004261087520327293,
+      "staticFade": false,
+      "highCorr": 0.41074000379864095
+    },
+    "one-night/quiasmo/bass": {
+      "controlledBassCorr": 0.01566202010795036,
+      "bassCorr": -0.023948524151609307,
+      "bassStep": 0.01566202010795036,
+      "onsetStep": 0.004037734895588501,
+      "staticJitter": 0.004984584540721254,
+      "staticFade": false,
+      "highCorr": 0.6578468768312329
+    },
+    "one-night/quiasmo/treble": {
+      "controlledBassCorr": 0.015110549411060763,
+      "bassCorr": -0.030564147725803983,
+      "bassStep": 0.015110549411060763,
+      "onsetStep": 0.005168760181107905,
+      "staticJitter": 0.006252905247567544,
+      "staticFade": false,
+      "highCorr": 0.5815150308799704
+    },
+    "one-night/epitafio/balanced": {
+      "controlledBassCorr": 0.056283190262083914,
+      "bassCorr": 0.6980775577315765,
+      "bassStep": 0.056283190262083914,
+      "onsetStep": 0.014232281127981111,
+      "staticJitter": 0.003934950429374419,
+      "staticFade": false,
+      "highCorr": -0.1787819094712899
+    },
+    "one-night/epitafio/bass": {
+      "controlledBassCorr": 0.05852736913252111,
+      "bassCorr": 0.47922197804243144,
+      "bassStep": 0.05852736913252111,
+      "onsetStep": 0.011967677557293107,
+      "staticJitter": 0.004081401782786628,
+      "staticFade": false,
+      "highCorr": 0.6397390587340528
+    },
+    "one-night/epitafio/treble": {
+      "controlledBassCorr": 0.0558810764375855,
+      "bassCorr": 0.3173326230827966,
+      "bassStep": 0.0558810764375855,
+      "onsetStep": 0.01417228353081965,
+      "staticJitter": 0.004205447459055653,
+      "staticFade": false,
+      "highCorr": 0.24774382143049103
+    },
+    "one-night/reducto/balanced": {
+      "controlledBassCorr": 0.011469822534013028,
+      "bassCorr": 0.4649862522272072,
+      "bassStep": 0.008596303295709339,
+      "onsetStep": 0.011469822534013028,
+      "staticJitter": 0.0071995789727965585,
+      "staticFade": false,
+      "highCorr": 0.3901628686106986
+    },
+    "one-night/reducto/bass": {
+      "controlledBassCorr": 0.005329605075074177,
+      "bassCorr": 0.16688216762870986,
+      "bassStep": 0.0036802994525607893,
+      "onsetStep": 0.005329605075074177,
+      "staticJitter": 0.004454815517191632,
+      "staticFade": false,
+      "highCorr": 0.2454385188258218
+    },
+    "one-night/reducto/treble": {
+      "controlledBassCorr": 0.024730647946981824,
+      "bassCorr": 0.7426560186203373,
+      "bassStep": 0.012326388879149568,
+      "onsetStep": 0.024730647946981824,
+      "staticJitter": 0.014096306827098152,
+      "staticFade": false,
+      "highCorr": 0.07358745456206554
+    },
+    "one-night/anastrofe/balanced": {
+      "controlledBassCorr": 0.03399075773708961,
+      "bassCorr": 0.469623146526001,
+      "bassStep": 0.027839051420782128,
+      "onsetStep": 0.03399075773708961,
+      "staticJitter": 0.008836867167608734,
+      "staticFade": false,
+      "highCorr": -0.07074708825821527
+    },
+    "one-night/anastrofe/bass": {
+      "controlledBassCorr": 0.04120710725877799,
+      "bassCorr": 0.017391560944764628,
+      "bassStep": 0.02282858467569538,
+      "onsetStep": 0.04120710725877799,
+      "staticJitter": 0.004294101780052521,
+      "staticFade": false,
+      "highCorr": 0.5289175572564369
+    },
+    "one-night/anastrofe/treble": {
+      "controlledBassCorr": 0.05177696087835904,
+      "bassCorr": 0.3146163857261517,
+      "bassStep": 0.03829912171680845,
+      "onsetStep": 0.05177696087835904,
+      "staticJitter": 0.003172364507991055,
+      "staticFade": false,
+      "highCorr": 0.1868842690277806
+    },
+    "one-night/patxi/balanced": {
+      "controlledBassCorr": 0.028224570727815815,
+      "bassCorr": -0.03041960443753278,
+      "bassStep": 0.028224570727815815,
+      "onsetStep": 0.028218188005335192,
+      "staticJitter": 1.3205713319810683e-7,
+      "staticFade": false,
+      "highCorr": 0.875228095604652
+    },
+    "one-night/patxi/bass": {
+      "controlledBassCorr": 0.04665798591632469,
+      "bassCorr": 0.3923472289361571,
+      "bassStep": 0.04661585974927042,
+      "onsetStep": 0.04665798591632469,
+      "staticJitter": 7.483224114346456e-7,
+      "staticFade": false,
+      "highCorr": 0.2662085995982975
+    },
+    "one-night/patxi/treble": {
+      "controlledBassCorr": 0.04701286799767438,
+      "bassCorr": 0.28718634611975186,
+      "bassStep": 0.04545419765453713,
+      "onsetStep": 0.04701286799767438,
+      "staticJitter": 0.0008880401459636521,
+      "staticFade": false,
+      "highCorr": 0.2311226651983404
+    },
+    "one-night/nebulosa-i/balanced": {
+      "controlledBassCorr": 0.15317095588235294,
+      "bassCorr": 0.5038109660025252,
+      "bassStep": 0.15317095588235294,
+      "onsetStep": 0.03257123161764706,
+      "staticJitter": 0.016294265551048005,
+      "staticFade": false,
+      "highCorr": 0.3121384115281737
+    },
+    "one-night/nebulosa-i/bass": {
+      "controlledBassCorr": 0.23832337622549019,
+      "bassCorr": 0.6117793516951491,
+      "bassStep": 0.23832337622549019,
+      "onsetStep": 0.04860983455882353,
+      "staticJitter": 0.019344917385057468,
+      "staticFade": false,
+      "highCorr": 0.4999908600571158
+    },
+    "one-night/nebulosa-i/treble": {
+      "controlledBassCorr": 0.16230851715686276,
+      "bassCorr": 0.35235681567171284,
+      "bassStep": 0.16230851715686276,
+      "onsetStep": 0.020856311274509803,
+      "staticJitter": 0.012705216784989858,
+      "staticFade": false,
+      "highCorr": 0.5533563040916823
+    },
+    "one-night/nebulosa-ii/balanced": {
+      "controlledBassCorr": 0.10077869721286584,
+      "bassCorr": 0.4829569505146578,
+      "bassStep": 0.10077869721286584,
+      "onsetStep": 0.006467014430182091,
+      "staticJitter": 0.0010921565212556202,
+      "staticFade": false,
+      "highCorr": 0.0747786007695185
+    },
+    "one-night/nebulosa-ii/bass": {
+      "controlledBassCorr": 0.056131280468795085,
+      "bassCorr": 0.6554697746821422,
+      "bassStep": 0.056131280468795085,
+      "onsetStep": 0.006553818893107567,
+      "staticJitter": 0.0012188873417169218,
+      "staticFade": false,
+      "highCorr": 0.25584417018173233
+    },
+    "one-night/nebulosa-ii/treble": {
+      "controlledBassCorr": 0.04609119684079333,
+      "bassCorr": 0.3799357670859888,
+      "bassStep": 0.04609119684079333,
+      "onsetStep": 0.0016888786997536526,
+      "staticJitter": 0.0003791360267355504,
+      "staticFade": false,
+      "highCorr": 0.32321787332639174
+    },
+    "one-night/nebulosa-iii/balanced": {
+      "controlledBassCorr": 0.004944087009803921,
+      "bassCorr": 0.6203792036397697,
+      "bassStep": 0.0027918198529411765,
+      "onsetStep": 0.004944087009803921,
+      "staticJitter": 0.0022757405764029753,
+      "staticFade": false,
+      "highCorr": 0.23636191388611025
+    },
+    "one-night/nebulosa-iii/bass": {
+      "controlledBassCorr": 0.008857996323529412,
+      "bassCorr": 0.6100373649329527,
+      "bassStep": 0.005384497549019608,
+      "onsetStep": 0.008857996323529412,
+      "staticJitter": 0.002737280256930358,
+      "staticFade": false,
+      "highCorr": 0.33238338072198
+    },
+    "one-night/nebulosa-iii/treble": {
+      "controlledBassCorr": 0.006422334558823529,
+      "bassCorr": 0.8056089418638629,
+      "bassStep": 0.0034734987745098037,
+      "onsetStep": 0.006422334558823529,
+      "staticJitter": 0.00217352835530764,
+      "staticFade": false,
+      "highCorr": 0.0555604621353938
+    },
+    "one-night/hilos-de-seda/balanced": {
+      "controlledBassCorr": 0.04099520022670428,
+      "bassCorr": 0.4811848783446298,
+      "bassStep": 0.04099520022670428,
+      "onsetStep": 0.03679917304247033,
+      "staticJitter": 0.0047676146372981456,
+      "staticFade": false,
+      "highCorr": 0.26034694704886824
+    },
+    "one-night/hilos-de-seda/bass": {
+      "controlledBassCorr": 0.07432214975649236,
+      "bassCorr": 0.4854885731852095,
+      "bassStep": 0.056279361204189415,
+      "onsetStep": 0.07432214975649236,
+      "staticJitter": 0.003522183852392407,
+      "staticFade": false,
+      "highCorr": 0.3609268266649711
+    },
+    "one-night/hilos-de-seda/treble": {
+      "controlledBassCorr": 0.039010160898461065,
+      "bassCorr": 0.5957180864934909,
+      "bassStep": 0.039010160898461065,
+      "onsetStep": 0.009728604350604263,
+      "staticJitter": 0.0019268456289823028,
+      "staticFade": false,
+      "highCorr": -0.24065717611751486
+    },
+    "one-night/vortice/balanced": {
+      "controlledBassCorr": 0.01626200052343455,
+      "bassCorr": 0.4398190043156635,
+      "bassStep": 0.014329301063701803,
+      "onsetStep": 0.01626200052343455,
+      "staticJitter": 0.0019032514042663688,
+      "staticFade": false,
+      "highCorr": 0.4070131594446014
+    },
+    "one-night/vortice/bass": {
+      "controlledBassCorr": 0.024555759829487288,
+      "bassCorr": 0.34842082483579423,
+      "bassStep": 0.024555759829487288,
+      "onsetStep": 0.01940742469958815,
+      "staticJitter": 0.002503583136696603,
+      "staticFade": false,
+      "highCorr": 0.3451677059631442
+    },
+    "one-night/vortice/treble": {
+      "controlledBassCorr": 0.027702460383229394,
+      "bassCorr": 0.5893706215307776,
+      "bassStep": 0.027702460383229394,
+      "onsetStep": 0.025707210182194032,
+      "staticJitter": 0.0016256672519739614,
+      "staticFade": false,
+      "highCorr": 0.25585661061338943
+    },
+    "one-night/aurora/balanced": {
+      "controlledBassCorr": 0.010754952740435506,
+      "bassCorr": 0.6884626187354862,
+      "bassStep": 0.007056780422435087,
+      "onsetStep": 0.010754952740435506,
+      "staticJitter": 0.003566995235392981,
+      "staticFade": false,
+      "highCorr": 0.18998862817370055
+    },
+    "one-night/aurora/bass": {
+      "controlledBassCorr": 0.021972017749851826,
+      "bassCorr": 0.48993411246602203,
+      "bassStep": 0.016577308055232554,
+      "onsetStep": 0.021972017749851826,
+      "staticJitter": 0.0036769547988991223,
+      "staticFade": false,
+      "highCorr": 0.386882405940509
+    },
+    "one-night/aurora/treble": {
+      "controlledBassCorr": 0.05120251289769715,
+      "bassCorr": 0.5422375744505809,
+      "bassStep": 0.0453929229109895,
+      "onsetStep": 0.05120251289769715,
+      "staticJitter": 0.004289875968917953,
+      "staticFade": false,
+      "highCorr": -0.00009824351618018512
+    },
+    "one-night/vortice-de-sueno/balanced": {
+      "controlledBassCorr": 0.04601077503061342,
+      "bassCorr": 0.3126721048357213,
+      "bassStep": 0.04601077503061342,
+      "onsetStep": 0.01789598678382497,
+      "staticJitter": 0.001997672328704992,
+      "staticFade": false,
+      "highCorr": 0.5769039956105833
+    },
+    "one-night/vortice-de-sueno/bass": {
+      "controlledBassCorr": 0.060396243478673714,
+      "bassCorr": 0.41617936715466197,
+      "bassStep": 0.060396243478673714,
+      "onsetStep": 0.021788195098576813,
+      "staticJitter": 0.003170119578633054,
+      "staticFade": false,
+      "highCorr": 0.5289647778186296
+    },
+    "one-night/vortice-de-sueno/treble": {
+      "controlledBassCorr": 0.06048943164208265,
+      "bassCorr": 0.37706901327870956,
+      "bassStep": 0.06048943164208265,
+      "onsetStep": 0.02900709842295185,
+      "staticJitter": 0.0029673678572631258,
+      "staticFade": false,
+      "highCorr": 0.6307093766123725
+    },
+    "one-night/celulas-de-agua/balanced": {
+      "controlledBassCorr": 0.07373876677821482,
+      "bassCorr": 0.4267062707544227,
+      "bassStep": 0.06763429278462176,
+      "onsetStep": 0.07373876677821482,
+      "staticJitter": 0.0006862569007011252,
+      "staticFade": false,
+      "highCorr": -0.03039493618424517
+    },
+    "one-night/celulas-de-agua/bass": {
+      "controlledBassCorr": 0.08344822278812382,
+      "bassCorr": 0.2617264324915469,
+      "bassStep": 0.07345026583894722,
+      "onsetStep": 0.08344822278812382,
+      "staticJitter": 0.0007027640517727372,
+      "staticFade": false,
+      "highCorr": 0.40304189906753335
+    },
+    "one-night/celulas-de-agua/treble": {
+      "controlledBassCorr": 0.08052619509398937,
+      "bassCorr": 0.3506795361127906,
+      "bassStep": 0.06980570892520321,
+      "onsetStep": 0.08052619509398937,
+      "staticJitter": 0.0007493802078825152,
+      "staticFade": false,
+      "highCorr": 0.26632627974075374
+    },
+    "one-night/luz-polarizada/balanced": {
+      "controlledBassCorr": 0.03641876012324264,
+      "bassCorr": 0.3456200051406401,
+      "bassStep": 0.03641876012324264,
+      "onsetStep": 0.0035896648210016827,
+      "staticJitter": 0.0017838717793272538,
+      "staticFade": false,
+      "highCorr": 0.2638827217760291
+    },
+    "one-night/luz-polarizada/bass": {
+      "controlledBassCorr": 0.05353477318615963,
+      "bassCorr": 0.5360920556818299,
+      "bassStep": 0.05353477318615963,
+      "onsetStep": 0.003940716820458571,
+      "staticJitter": 0.0019921699548272405,
+      "staticFade": false,
+      "highCorr": 0.12371208410103318
+    },
+    "one-night/luz-polarizada/treble": {
+      "controlledBassCorr": 0.05453431404369208,
+      "bassCorr": 0.5015735964942081,
+      "bassStep": 0.05453431404369208,
+      "onsetStep": 0.004279002810225767,
+      "staticJitter": 0.0018552706473613405,
+      "staticFade": false,
+      "highCorr": 0.3895988946969156
+    },
+    "one-night/eye-in-the-sky/balanced": {
+      "controlledBassCorr": 0.06381867882959982,
+      "bassCorr": 0.2594333641252178,
+      "bassStep": 0.06381867882959982,
+      "onsetStep": 0.057596762215389924,
+      "staticJitter": 0.0010326427385523322,
+      "staticFade": false,
+      "highCorr": 0.17923502081928946
+    },
+    "one-night/eye-in-the-sky/bass": {
+      "controlledBassCorr": 0.0634752856969249,
+      "bassCorr": 0.19373142571228016,
+      "bassStep": 0.0634752856969249,
+      "onsetStep": 0.05513556955345705,
+      "staticJitter": 0.0010476092230515999,
+      "staticFade": false,
+      "highCorr": 0.3335562000602447
+    },
+    "one-night/eye-in-the-sky/treble": {
+      "controlledBassCorr": 0.06415951799090001,
+      "bassCorr": 0.35478777238684184,
+      "bassStep": 0.06415951799090001,
+      "onsetStep": 0.059858813407082184,
+      "staticJitter": 0.0010473891934021007,
+      "staticFade": false,
+      "highCorr": 0.22125019694759152
+    },
+    "one-night/ee-1/balanced": {
+      "controlledBassCorr": 0.09181474512933717,
+      "bassCorr": 0.7554046226469501,
+      "bassStep": 0.07338133067915252,
+      "onsetStep": 0.09181474512933717,
+      "staticJitter": 0.014904936173519257,
+      "staticFade": false,
+      "highCorr": 0.12258445599577557
+    },
+    "one-night/ee-1/bass": {
+      "controlledBassCorr": 0.04907066948568065,
+      "bassCorr": 0.793160555214274,
+      "bassStep": 0.04333894975830381,
+      "onsetStep": 0.04907066948568065,
+      "staticJitter": 0.013115518159869657,
+      "staticFade": false,
+      "highCorr": 0.14050787411719695
+    },
+    "one-night/ee-1/treble": {
+      "controlledBassCorr": 0.06398080014281303,
+      "bassCorr": 0.520515360100341,
+      "bassStep": 0.0521509899260184,
+      "onsetStep": 0.06398080014281303,
+      "staticJitter": 0.012184515546567637,
+      "staticFade": false,
+      "highCorr": 0.27133225058394944
+    },
+    "one-night/onda-expansiva/balanced": {
+      "controlledBassCorr": 0.06979549688597521,
+      "bassCorr": 0.4948827854940262,
+      "bassStep": 0.06979549688597521,
+      "onsetStep": 0.050141697683755086,
+      "staticJitter": 0.042553034377113705,
+      "staticFade": false,
+      "highCorr": -0.16232574541874184
+    },
+    "one-night/onda-expansiva/bass": {
+      "controlledBassCorr": 0.06339231090547115,
+      "bassCorr": 0.6565713256867681,
+      "bassStep": 0.0512701702998111,
+      "onsetStep": 0.06339231090547115,
+      "staticJitter": 0.04045869620186934,
+      "staticFade": false,
+      "highCorr": 0.20622520313059367
+    },
+    "one-night/onda-expansiva/treble": {
+      "controlledBassCorr": 0.04120072466047371,
+      "bassCorr": 0.6263192774239144,
+      "bassStep": 0.04120072466047371,
+      "onsetStep": 0.03811019121431837,
+      "staticJitter": 0.027468411914848088,
+      "staticFade": false,
+      "highCorr": -0.1463442377384162
+    },
+    "one-night/motivo-demoniaco/balanced": {
+      "controlledBassCorr": 0.0628919015923862,
+      "bassCorr": 0.4353407888931793,
+      "bassStep": 0.0628919015923862,
+      "onsetStep": 0.04623927703713907,
+      "staticJitter": 0.002425273272011774,
+      "staticFade": false,
+      "highCorr": 0.32499650458014495
+    },
+    "one-night/motivo-demoniaco/bass": {
+      "controlledBassCorr": 0.06035028597906086,
+      "bassCorr": 0.13277741995439832,
+      "bassStep": 0.023632812464733005,
+      "onsetStep": 0.06035028597906086,
+      "staticJitter": 0.001594237742233679,
+      "staticFade": false,
+      "highCorr": 0.3500909055557211
+    },
+    "one-night/motivo-demoniaco/treble": {
+      "controlledBassCorr": 0.03811274498493374,
+      "bassCorr": 0.6080476647900381,
+      "bassStep": 0.03315461581257884,
+      "onsetStep": 0.03811274498493374,
+      "staticJitter": 0.004676451215173696,
+      "staticFade": false,
+      "highCorr": 0.3653240071236888
+    },
+    "one-night/noesis/balanced": {
+      "controlledBassCorr": 0.6454363251725833,
+      "bassCorr": 0.48193055200503415,
+      "bassStep": 0.0017297280185362871,
+      "onsetStep": 0.6454363251725833,
+      "staticJitter": 0.00012646675049412325,
+      "staticFade": false,
+      "highCorr": 0.17183734825124042
+    },
+    "one-night/noesis/bass": {
+      "controlledBassCorr": 0.5833205672455769,
+      "bassCorr": 0.5417142605395653,
+      "bassStep": 0.0036649815007752063,
+      "onsetStep": 0.5833205672455769,
+      "staticJitter": 0.00013359782158159743,
+      "staticFade": false,
+      "highCorr": 0.20186903554882835
+    },
+    "one-night/noesis/treble": {
+      "controlledBassCorr": 0.5315831797672254,
+      "bassCorr": 0.4536180619014867,
+      "bassStep": 0.0017756841054149702,
+      "onsetStep": 0.5315831797672254,
+      "staticJitter": 0.00013144087497248208,
+      "staticFade": false,
+      "highCorr": -0.08090359157561333
+    },
+    "one-night/c02-chroma/balanced": {
+      "controlledBassCorr": 0.017676419436055073,
+      "bassCorr": 0.17275971482154281,
+      "bassStep": 0.017676419436055073,
+      "onsetStep": 0.0005591298055186794,
+      "staticJitter": 0.00025258127222450963,
+      "staticFade": false,
+      "highCorr": 0.3196371726728171
+    },
+    "one-night/c02-chroma/bass": {
+      "controlledBassCorr": 0.01670879272438184,
+      "bassCorr": 0.4091812047526185,
+      "bassStep": 0.01670879272438184,
+      "onsetStep": 0.0005591299166838985,
+      "staticJitter": 0.00021586938801868878,
+      "staticFade": false,
+      "highCorr": 0.25395547022944975
+    },
+    "one-night/c02-chroma/treble": {
+      "controlledBassCorr": 0.01770705666390759,
+      "bassCorr": 0.26181713974370013,
+      "bassStep": 0.01770705666390759,
+      "onsetStep": 0.0004136030594179151,
+      "staticJitter": 0.00020442444742502968,
+      "staticFade": false,
+      "highCorr": 0.36333187156948055
+    },
+    "one-night/c03-tempo/balanced": {
+      "controlledBassCorr": 0.324165127921151,
+      "bassCorr": 0.5140889230369209,
+      "bassStep": 0.1667624071362547,
+      "onsetStep": 0.324165127921151,
+      "staticJitter": 0.0002815017870553669,
+      "staticFade": false,
+      "highCorr": 0.1105312817638495
+    },
+    "one-night/c03-tempo/bass": {
+      "controlledBassCorr": 0.2348051944596912,
+      "bassCorr": 0.5646125940676354,
+      "bassStep": 0.10758655004593654,
+      "onsetStep": 0.2348051944596912,
+      "staticJitter": 0.00023127606516720335,
+      "staticFade": false,
+      "highCorr": -0.02677227136920736
+    },
+    "one-night/c03-tempo/treble": {
+      "controlledBassCorr": 0.30864480594972005,
+      "bassCorr": 0.4070823206781328,
+      "bassStep": 0.13916717655876853,
+      "onsetStep": 0.30864480594972005,
+      "staticJitter": 0.0002551784006560107,
+      "staticFade": false,
+      "highCorr": -0.0068634867137127575
+    },
+    "one-night/c04-synesthesia/balanced": {
+      "controlledBassCorr": 0.018238102384459446,
+      "bassCorr": -0.006545235028319136,
+      "bassStep": 0.018238102384459446,
+      "onsetStep": 0.0005642361662752342,
+      "staticJitter": 0.0002222521544089056,
+      "staticFade": false,
+      "highCorr": 0.3174051863753546
+    },
+    "one-night/c04-synesthesia/bass": {
+      "controlledBassCorr": 0.01867085377589854,
+      "bassCorr": 0.5713562025766081,
+      "bassStep": 0.01867085377589854,
+      "onsetStep": 0.0004825367895868041,
+      "staticJitter": 0.0001823709048979372,
+      "staticFade": false,
+      "highCorr": 0.0969877063072618
+    },
+    "one-night/c04-synesthesia/treble": {
+      "controlledBassCorr": 0.015640318816226413,
+      "bassCorr": 0.29132132213229034,
+      "bassStep": 0.015640318816226413,
+      "onsetStep": 0.0005310456998938439,
+      "staticJitter": 0.0002093985900937745,
+      "staticFade": false,
+      "highCorr": 0.5553380556772857
+    },
+    "one-night/c05-spectrum-orbit/balanced": {
+      "controlledBassCorr": 0.060093699216696564,
+      "bassCorr": 0.44319358838741674,
+      "bassStep": 0.060093699216696564,
+      "onsetStep": 0.001625051714626013,
+      "staticJitter": 0.0008834623383450057,
+      "staticFade": false,
+      "highCorr": 0.14456264624177623
+    },
+    "one-night/c05-spectrum-orbit/bass": {
+      "controlledBassCorr": 0.0618081090204856,
+      "bassCorr": 0.4140971788799386,
+      "bassStep": 0.0618081090204856,
+      "onsetStep": 0.0018382351516800768,
+      "staticJitter": 0.0008781799177580625,
+      "staticFade": false,
+      "highCorr": 0.16476950118309677
+    },
+    "one-night/c05-spectrum-orbit/treble": {
+      "controlledBassCorr": 0.05915160341663103,
+      "bassCorr": 0.44020853603275684,
+      "bassStep": 0.05915160341663103,
+      "onsetStep": 0.0019531246895591419,
+      "staticJitter": 0.0008754948133941516,
+      "staticFade": false,
+      "highCorr": 0.5936745127543415
+    },
+    "one-night/c06-soft-bloom/balanced": {
+      "controlledBassCorr": 0.05365732225552932,
+      "bassCorr": 0.29503912677943783,
+      "bassStep": 0.05365732225552932,
+      "onsetStep": 0.00044551662479837734,
+      "staticJitter": 0.00014561499970221415,
+      "staticFade": false,
+      "highCorr": 0.15303546488579783
+    },
+    "one-night/c06-soft-bloom/bass": {
+      "controlledBassCorr": 0.051313572377423004,
+      "bassCorr": 0.4383651686342037,
+      "bassStep": 0.051313572377423004,
+      "onsetStep": 0.00033828635590479655,
+      "staticJitter": 0.0002466827294580825,
+      "staticFade": false,
+      "highCorr": 0.2522148164988189
+    },
+    "one-night/c06-soft-bloom/treble": {
+      "controlledBassCorr": 0.04887535759834481,
+      "bassCorr": 0.43271944068168006,
+      "bassStep": 0.04887535759834481,
+      "onsetStep": 0.0003919015419395531,
+      "staticJitter": 0.00015565133176978862,
+      "staticFade": false,
+      "highCorr": 0.25330163416649615
+    },
+    "one-night/sh01-plasma/balanced": {
+      "controlledBassCorr": 0.05022339673676327,
+      "bassCorr": 0.29314265577826965,
+      "bassStep": 0.05022339673676327,
+      "onsetStep": 0.02022952329659579,
+      "staticJitter": 0.0072417049558532245,
+      "staticFade": false,
+      "highCorr": 0.36162186263548507
+    },
+    "one-night/sh01-plasma/bass": {
+      "controlledBassCorr": 0.054296874455815436,
+      "bassCorr": 0.5458414349250783,
+      "bassStep": 0.054296874455815436,
+      "onsetStep": 0.016924530059537465,
+      "staticJitter": 0.007075753183991342,
+      "staticFade": false,
+      "highCorr": 0.15502305671903782
+    },
+    "one-night/sh01-plasma/treble": {
+      "controlledBassCorr": 0.05005106238611773,
+      "bassCorr": 0.39700883560975436,
+      "bassStep": 0.05005106238611773,
+      "onsetStep": 0.020963541392748263,
+      "staticJitter": 0.00712848798075264,
+      "staticFade": false,
+      "highCorr": -0.023189934151937423
+    },
+    "one-night/sh02-tunnel/balanced": {
+      "controlledBassCorr": 0.24028033135999816,
+      "bassCorr": 0.4985903550042193,
+      "bassStep": 0.24028033135999816,
+      "onsetStep": 0.0200686781311079,
+      "staticJitter": 0.007145963491606851,
+      "staticFade": false,
+      "highCorr": 0.12330524090052343
+    },
+    "one-night/sh02-tunnel/bass": {
+      "controlledBassCorr": 0.24036330654384003,
+      "bassCorr": 0.46301788394973126,
+      "bassStep": 0.24036330654384003,
+      "onsetStep": 0.018821486889717954,
+      "staticJitter": 0.007113037255344385,
+      "staticFade": false,
+      "highCorr": 0.35877247296583903
+    },
+    "one-night/sh02-tunnel/treble": {
+      "controlledBassCorr": 0.2409313728459928,
+      "bassCorr": 0.46638613880250407,
+      "bassStep": 0.2409313728459928,
+      "onsetStep": 0.018945312328344465,
+      "staticJitter": 0.007306721040817982,
+      "staticFade": false,
+      "highCorr": 0.2904278769218295
+    },
+    "one-night/sh03-julia/balanced": {
+      "controlledBassCorr": 0.09592652213622761,
+      "bassCorr": 0.4506305190901822,
+      "bassStep": 0.09592652213622761,
+      "onsetStep": 0.0010837926894572436,
+      "staticJitter": 0.00047659429180309265,
+      "staticFade": false,
+      "highCorr": 0.08115893872758126
+    },
+    "one-night/sh03-julia/bass": {
+      "controlledBassCorr": 0.07574040017949016,
+      "bassCorr": 0.49240528021172475,
+      "bassStep": 0.07574040017949016,
+      "onsetStep": 0.0016978146983127969,
+      "staticJitter": 0.0009161244477431886,
+      "staticFade": false,
+      "highCorr": 0.25533761872766003
+    },
+    "one-night/sh03-julia/treble": {
+      "controlledBassCorr": 0.09890727021767959,
+      "bassCorr": 0.4965533171476797,
+      "bassStep": 0.09890727021767959,
+      "onsetStep": 0.004194750956387497,
+      "staticJitter": 0.0016579333612030374,
+      "staticFade": false,
+      "highCorr": -0.07856477678853219
+    },
+    "one-night/sh04-metaballs/balanced": {
+      "controlledBassCorr": 0.020400582203029784,
+      "bassCorr": 0.5612168553159608,
+      "bassStep": 0.020400582203029784,
+      "onsetStep": 0.004340277670645246,
+      "staticJitter": 0.002340448582189931,
+      "staticFade": false,
+      "highCorr": 0.4359078980993499
+    },
+    "one-night/sh04-metaballs/bass": {
+      "controlledBassCorr": 0.05720230789510442,
+      "bassCorr": 0.5648245938207238,
+      "bassStep": 0.05720230789510442,
+      "onsetStep": 0.006192555299197671,
+      "staticJitter": 0.0030803206822635925,
+      "staticFade": false,
+      "highCorr": 0.3808972757645171
+    },
+    "one-night/sh04-metaballs/treble": {
+      "controlledBassCorr": 0.04560866013714843,
+      "bassCorr": 0.3565670443490995,
+      "bassStep": 0.04560866013714843,
+      "onsetStep": 0.007029973411608451,
+      "staticJitter": 0.0019844665575986307,
+      "staticFade": false,
+      "highCorr": 0.45293922129300174
+    },
+    "one-night/sh05-fbm/balanced": {
+      "controlledBassCorr": 0.14742519355221542,
+      "bassCorr": 0.4025331111509279,
+      "bassStep": 0.14742519355221542,
+      "onsetStep": 0.010680912860997897,
+      "staticJitter": 0.0038655325225060095,
+      "staticFade": false,
+      "highCorr": 0.09754981754340424
+    },
+    "one-night/sh05-fbm/bass": {
+      "controlledBassCorr": 0.15588362887079427,
+      "bassCorr": 0.4392599977044043,
+      "bassStep": 0.15588362887079427,
+      "onsetStep": 0.006407015653916032,
+      "staticJitter": 0.003220081197664153,
+      "staticFade": false,
+      "highCorr": 0.24854672502211902
+    },
+    "one-night/sh05-fbm/treble": {
+      "controlledBassCorr": 0.1416066689025291,
+      "bassCorr": 0.38531158815468686,
+      "bassStep": 0.1416066689025291,
+      "onsetStep": 0.012854881934917477,
+      "staticJitter": 0.005257546753637389,
+      "staticFade": false,
+      "highCorr": 0.7109848463403848
+    },
+    "one-night/sh06-halftone/balanced": {
+      "controlledBassCorr": 0.07287581787015512,
+      "bassCorr": 0.45857051003383736,
+      "bassStep": 0.07287581787015512,
+      "onsetStep": 0.032526554291789404,
+      "staticJitter": 0.011769195614444651,
+      "staticFade": false,
+      "highCorr": 0.15746248356770057
+    },
+    "one-night/sh06-halftone/bass": {
+      "controlledBassCorr": 0.053396904789933974,
+      "bassCorr": 0.2388385403071832,
+      "bassStep": 0.053396904789933974,
+      "onsetStep": 0.02135927425651793,
+      "staticJitter": 0.006227242092314183,
+      "staticFade": false,
+      "highCorr": 0.2521856265195329
+    },
+    "one-night/sh06-halftone/treble": {
+      "controlledBassCorr": 0.06553564276272321,
+      "bassCorr": 0.5426238890115321,
+      "bassStep": 0.06553564276272321,
+      "onsetStep": 0.013908037474018285,
+      "staticJitter": 0.006615798236777662,
+      "staticFade": false,
+      "highCorr": 0.4206162009309056
+    },
+    "one-night/sh07-mandelbrot/balanced": {
+      "controlledBassCorr": 0.04572737998415844,
+      "bassCorr": 0.39115058821653215,
+      "bassStep": 0.04572737998415844,
+      "onsetStep": 0.006615094442660099,
+      "staticJitter": 0.002689959810265265,
+      "staticFade": false,
+      "highCorr": -0.05567048472329466
+    },
+    "one-night/sh07-mandelbrot/bass": {
+      "controlledBassCorr": 0.03461116293317401,
+      "bassCorr": 0.6312007857816232,
+      "bassStep": 0.03461116293317401,
+      "onsetStep": 0.00699805960848964,
+      "staticJitter": 0.0034579600901749087,
+      "staticFade": false,
+      "highCorr": 0.2314490316471777
+    },
+    "one-night/sh07-mandelbrot/treble": {
+      "controlledBassCorr": 0.04133731643144297,
+      "bassCorr": 0.521622844417735,
+      "bassStep": 0.04133731643144297,
+      "onsetStep": 0.008318014604076013,
+      "staticJitter": 0.0035359178204168117,
+      "staticFade": false,
+      "highCorr": 0.16516627646959206
+    },
+    "one-night/sh08-raymarch/balanced": {
+      "controlledBassCorr": 0.02700929357396329,
+      "bassCorr": 0.5999459659025077,
+      "bassStep": 0.02700929357396329,
+      "onsetStep": 0.007687398754790718,
+      "staticJitter": 0.003149914597000541,
+      "staticFade": false,
+      "highCorr": 0.13192100087606834
+    },
+    "one-night/sh08-raymarch/bass": {
+      "controlledBassCorr": 0.023090279680978067,
+      "bassCorr": 0.14123142960232823,
+      "bassStep": 0.023090279680978067,
+      "onsetStep": 0.005379393120643262,
+      "staticJitter": 0.00269959995084196,
+      "staticFade": false,
+      "highCorr": 0.4766641325204775
+    },
+    "one-night/sh08-raymarch/treble": {
+      "controlledBassCorr": 0.02646292767523989,
+      "bassCorr": 0.39435475084860167,
+      "bassStep": 0.02646292767523989,
+      "onsetStep": 0.005402367244766769,
+      "staticJitter": 0.0027109568572916127,
+      "staticFade": false,
+      "highCorr": 0.27605712612960337
+    },
+    "one-night/sh09-kaleido/balanced": {
+      "controlledBassCorr": 0.06470588281757526,
+      "bassCorr": 0.27380651600762096,
+      "bassStep": 0.06470588281757526,
+      "onsetStep": 0.010516237776256258,
+      "staticJitter": 0.005604725003983489,
+      "staticFade": false,
+      "highCorr": 0.29749442509569035
+    },
+    "one-night/sh09-kaleido/bass": {
+      "controlledBassCorr": 0.08259420982281239,
+      "bassCorr": 0.4838366874272362,
+      "bassStep": 0.08259420982281239,
+      "onsetStep": 0.016685815512398987,
+      "staticJitter": 0.004833687329975739,
+      "staticFade": false,
+      "highCorr": 0.11697188382089958
+    },
+    "one-night/sh09-kaleido/treble": {
+      "controlledBassCorr": 0.08341886245784824,
+      "bassCorr": 0.4793770000614141,
+      "bassStep": 0.08341886245784824,
+      "onsetStep": 0.01093622313951617,
+      "staticJitter": 0.006447469574425897,
+      "staticFade": false,
+      "highCorr": 0.5605029690655432
+    },
+    "one-night/sh10-voronoi/balanced": {
+      "controlledBassCorr": 0.10328712264913609,
+      "bassCorr": 0.15363813420813296,
+      "bassStep": 0.10328712264913609,
+      "onsetStep": 0.04253855234094183,
+      "staticJitter": 0.01808456425423837,
+      "staticFade": false,
+      "highCorr": 0.33448016236997563
+    },
+    "one-night/sh10-voronoi/bass": {
+      "controlledBassCorr": 0.09599417922733004,
+      "bassCorr": 0.3649614372221717,
+      "bassStep": 0.09599417922733004,
+      "onsetStep": 0.03555964080208237,
+      "staticJitter": 0.016310068428538584,
+      "staticFade": false,
+      "highCorr": 0.3343453118891699
+    },
+    "one-night/sh10-voronoi/treble": {
+      "controlledBassCorr": 0.09797155814754376,
+      "bassCorr": 0.4563031488587556,
+      "bassStep": 0.09797155814754376,
+      "onsetStep": 0.06190767980411229,
+      "staticJitter": 0.019306444910934546,
+      "staticFade": false,
+      "highCorr": 0.2450551774159029
+    },
+    "one-night/g01-hex-grid/balanced": {
+      "controlledBassCorr": 0.13258399444486144,
+      "bassCorr": 0.19749244140533953,
+      "bassStep": 0.08018025164697867,
+      "onsetStep": 0.13258399444486144,
+      "staticJitter": 0.0018697969094227352,
+      "staticFade": false,
+      "highCorr": 0.22727810903701012
+    },
+    "one-night/g01-hex-grid/bass": {
+      "controlledBassCorr": 0.1369676749796068,
+      "bassCorr": 0.24943630974233333,
+      "bassStep": 0.08396012345979484,
+      "onsetStep": 0.1369676749796068,
+      "staticJitter": 0.001584553512569235,
+      "staticFade": false,
+      "highCorr": 0.1670692394218501
+    },
+    "one-night/g01-hex-grid/treble": {
+      "controlledBassCorr": 0.12965813666107315,
+      "bassCorr": 0.37069766729340603,
+      "bassStep": 0.08253293767076114,
+      "onsetStep": 0.12965813666107315,
+      "staticJitter": 0.0011906711080352738,
+      "staticFade": false,
+      "highCorr": 0.2792863279216126
+    },
+    "one-night/g02-moire/balanced": {
+      "controlledBassCorr": 0.14601205048315666,
+      "bassCorr": 0.6442673215425564,
+      "bassStep": 0.14601205048315666,
+      "onsetStep": 0.062051929898706136,
+      "staticJitter": 0.01363137747892169,
+      "staticFade": false,
+      "highCorr": 0.33482518131485034
+    },
+    "one-night/g02-moire/bass": {
+      "controlledBassCorr": 0.14179687446311992,
+      "bassCorr": 0.3919134797119201,
+      "bassStep": 0.14179687446311992,
+      "onsetStep": 0.024615757894136156,
+      "staticJitter": 0.01201979624103702,
+      "staticFade": false,
+      "highCorr": 0.03615870042143517
+    },
+    "one-night/g02-moire/treble": {
+      "controlledBassCorr": 0.14855621920752468,
+      "bassCorr": 0.5699504267063592,
+      "bassStep": 0.14855621920752468,
+      "onsetStep": 0.04181091731742901,
+      "staticJitter": 0.013519040888277378,
+      "staticFade": false,
+      "highCorr": -0.011334785193475395
+    },
+    "one-night/g03-starfield/balanced": {
+      "controlledBassCorr": 0.025008935685835634,
+      "bassCorr": 0.20043966183005443,
+      "bassStep": 0.025008935685835634,
+      "onsetStep": 0.0013148487929035635,
+      "staticJitter": 0.0004433158374541994,
+      "staticFade": false,
+      "highCorr": 0.5893001888116766
+    },
+    "one-night/g03-starfield/bass": {
+      "controlledBassCorr": 0.023820465554793675,
+      "bassCorr": 0.30495541270052495,
+      "bassStep": 0.023820465554793675,
+      "onsetStep": 0.0011246424825752483,
+      "staticJitter": 0.00046369661303127514,
+      "staticFade": false,
+      "highCorr": 0.681140012544662
+    },
+    "one-night/g03-starfield/treble": {
+      "controlledBassCorr": 0.024706393684826647,
+      "bassCorr": 0.3605454034241914,
+      "bassStep": 0.024706393684826647,
+      "onsetStep": 0.00107996288467856,
+      "staticJitter": 0.0004103455221515962,
+      "staticFade": false,
+      "highCorr": 0.7348390665685066
+    },
+    "one-night/g04-tesseract/balanced": {
+      "controlledBassCorr": 0.17293070870116078,
+      "bassCorr": 0.24924820116609622,
+      "bassStep": 0.17293070870116078,
+      "onsetStep": 0.1523654513387466,
+      "staticJitter": 0.002243562657065706,
+      "staticFade": false,
+      "highCorr": 0.028272376750319683
+    },
+    "one-night/g04-tesseract/bass": {
+      "controlledBassCorr": 0.1646726919602895,
+      "bassCorr": 0.028926505553202725,
+      "bassStep": 0.1563763786307034,
+      "onsetStep": 0.1646726919602895,
+      "staticJitter": 0.0018466429313604782,
+      "staticFade": false,
+      "highCorr": 0.22858084508661197
+    },
+    "one-night/g04-tesseract/treble": {
+      "controlledBassCorr": 0.18825444237251457,
+      "bassCorr": 0.3355010272683374,
+      "bassStep": 0.18825444237251457,
+      "onsetStep": 0.16395782261057393,
+      "staticJitter": 0.0028977736909777756,
+      "staticFade": false,
+      "highCorr": -0.08440388516568781
+    },
+    "one-night/g05-lattice/balanced": {
+      "controlledBassCorr": 0.13173381301994416,
+      "bassCorr": 0.45761961588797245,
+      "bassStep": 0.13173381301994416,
+      "onsetStep": 0.03381842291530441,
+      "staticJitter": 0.009179511361524331,
+      "staticFade": false,
+      "highCorr": 0.3303143814037202
+    },
+    "one-night/g05-lattice/bass": {
+      "controlledBassCorr": 0.13037045560777188,
+      "bassCorr": 0.43229614215679707,
+      "bassStep": 0.13037045560777188,
+      "onsetStep": 0.030555555721124013,
+      "staticJitter": 0.013237186820775855,
+      "staticFade": false,
+      "highCorr": 0.5841597195624916
+    },
+    "one-night/g05-lattice/treble": {
+      "controlledBassCorr": 0.1439095691869072,
+      "bassCorr": 0.682900874473517,
+      "bassStep": 0.1439095691869072,
+      "onsetStep": 0.03076873988497491,
+      "staticJitter": 0.00995037283992711,
+      "staticFade": false,
+      "highCorr": 0.3218410816060519
+    },
+    "one-night/g06-spiral/balanced": {
+      "controlledBassCorr": 0.08382735781225503,
+      "bassCorr": 0.2176538324935925,
+      "bassStep": 0.08382735781225503,
+      "onsetStep": 0.010844311249606749,
+      "staticJitter": 0.0052574582619591284,
+      "staticFade": false,
+      "highCorr": 0.6512245114874402
+    },
+    "one-night/g06-spiral/bass": {
+      "controlledBassCorr": 0.10582873746752738,
+      "bassCorr": 0.2861154038317954,
+      "bassStep": 0.10582873746752738,
+      "onsetStep": 0.014123774670502718,
+      "staticJitter": 0.005213923735683878,
+      "staticFade": false,
+      "highCorr": 0.16102046288942704
+    },
+    "one-night/g06-spiral/treble": {
+      "controlledBassCorr": 0.08936887213996812,
+      "bassCorr": 0.28205581864327733,
+      "bassStep": 0.08936887213996812,
+      "onsetStep": 0.014880769568331101,
+      "staticJitter": 0.005620483435473787,
+      "staticFade": false,
+      "highCorr": 0.4482902927058355
+    },
+    "one-night/g07-concentric/balanced": {
+      "controlledBassCorr": 0.14533036832592688,
+      "bassCorr": 0.5305315568629401,
+      "bassStep": 0.14533036832592688,
+      "onsetStep": 0.06634242453557604,
+      "staticJitter": 0.00002086502773796811,
+      "staticFade": false,
+      "highCorr": -0.005456160984378389
+    },
+    "one-night/g07-concentric/bass": {
+      "controlledBassCorr": 0.15147952087150485,
+      "bassCorr": 0.18050442761948288,
+      "bassStep": 0.15147952087150485,
+      "onsetStep": 0.06925168721594245,
+      "staticJitter": 0.00001787173473515483,
+      "staticFade": false,
+      "highCorr": 0.2660811817462126
+    },
+    "one-night/g07-concentric/treble": {
+      "controlledBassCorr": 0.15471685747033917,
+      "bassCorr": 0.19225752625389803,
+      "bassStep": 0.15471685747033917,
+      "onsetStep": 0.07109375227477821,
+      "staticJitter": 0.000016903314308752636,
+      "staticFade": false,
+      "highCorr": 0.18099530317663146
+    },
+    "one-night/g08-checker/balanced": {
+      "controlledBassCorr": 0.1987068464656534,
+      "bassCorr": 0.26089050343007375,
+      "bassStep": 0.1987068464656534,
+      "onsetStep": 0.036408546312789745,
+      "staticJitter": 0.014110480197119711,
+      "staticFade": false,
+      "highCorr": 0.06610814768284906
+    },
+    "one-night/g08-checker/bass": {
+      "controlledBassCorr": 0.2636003803538259,
+      "bassCorr": 0.3480310410043532,
+      "bassStep": 0.2636003803538259,
+      "onsetStep": 0.03175296017970872,
+      "staticJitter": 0.016213533981350434,
+      "staticFade": false,
+      "highCorr": 0.2538393034447109
+    },
+    "one-night/g08-checker/treble": {
+      "controlledBassCorr": 0.27888709390033767,
+      "bassCorr": 0.5404952103108811,
+      "bassStep": 0.27888709390033767,
+      "onsetStep": 0.041438162261528855,
+      "staticJitter": 0.01815763502082242,
+      "staticFade": false,
+      "highCorr": 0.4130370198806448
+    },
+    "one-night/g09-triangles/balanced": {
+      "controlledBassCorr": 0.20655126190703252,
+      "bassCorr": 0.1176747276233622,
+      "bassStep": 0.20655126190703252,
+      "onsetStep": 0.19421211197246413,
+      "staticJitter": 0.0023949441544244355,
+      "staticFade": false,
+      "highCorr": 0.19432744875571972
+    },
+    "one-night/g09-triangles/bass": {
+      "controlledBassCorr": 0.21003880272710732,
+      "bassCorr": 0.12521471572029155,
+      "bassStep": 0.21003880272710732,
+      "onsetStep": 0.19466018167429366,
+      "staticJitter": 0.002577403085732907,
+      "staticFade": false,
+      "highCorr": 0.11075073123990037
+    },
+    "one-night/g09-triangles/treble": {
+      "controlledBassCorr": 0.21656836771986027,
+      "bassCorr": 0.3121317061769397,
+      "bassStep": 0.21656836771986027,
+      "onsetStep": 0.20465941588764133,
+      "staticJitter": 0.0022668927478765536,
+      "staticFade": false,
+      "highCorr": 0.23607391687229543
+    },
+    "one-night/g10-wireframe/balanced": {
+      "controlledBassCorr": 0.0100107230714011,
+      "bassCorr": 0.7038427172081523,
+      "bassStep": 0.0100107230714011,
+      "onsetStep": 0.0017973856196976175,
+      "staticJitter": 0.0021860297538523962,
+      "staticFade": false,
+      "highCorr": 0.4156559746548765
+    },
+    "one-night/g10-wireframe/bass": {
+      "controlledBassCorr": 0.012719566957778572,
+      "bassCorr": 0.4236460693668991,
+      "bassStep": 0.012719566957778572,
+      "onsetStep": 0.006475949837305747,
+      "staticJitter": 0.001960432135998734,
+      "staticFade": false,
+      "highCorr": 0.38427772027557344
+    },
+    "one-night/g10-wireframe/treble": {
+      "controlledBassCorr": 0.012525531143981817,
+      "bassCorr": 0.4470972344537552,
+      "bassStep": 0.012525531143981817,
+      "onsetStep": 0.0055951287488307,
+      "staticJitter": 0.0017931157835155342,
+      "staticFade": false,
+      "highCorr": 0.8170648339672436
+    },
+    "one-night/t01-cells/balanced": {
+      "controlledBassCorr": 0.05567555154123636,
+      "bassCorr": 0.36813844841421794,
+      "bassStep": 0.05567555154123636,
+      "onsetStep": 0.0015012255404144525,
+      "staticJitter": 0.0006497651084454981,
+      "staticFade": false,
+      "highCorr": -0.07538116729431095
+    },
+    "one-night/t01-cells/bass": {
+      "controlledBassCorr": 0.05530024506014717,
+      "bassCorr": 0.5126228845839449,
+      "bassStep": 0.05530024506014717,
+      "onsetStep": 0.005559385446352227,
+      "staticJitter": 0.0006232656443480873,
+      "staticFade": false,
+      "highCorr": 0.303832932708538
+    },
+    "one-night/t01-cells/treble": {
+      "controlledBassCorr": 0.055845333145721356,
+      "bassCorr": 0.48092796824084977,
+      "bassStep": 0.055845333145721356,
+      "onsetStep": 0.004037735053319849,
+      "staticJitter": 0.0007491160880826525,
+      "staticFade": false,
+      "highCorr": 0.22212585042631844
+    },
+    "one-night/t02-coral/balanced": {
+      "controlledBassCorr": 0.07950240006526549,
+      "bassCorr": 0.42984657824083716,
+      "bassStep": 0.07950240006526549,
+      "onsetStep": 0.005222375401838993,
+      "staticJitter": 0.0018319845891307644,
+      "staticFade": false,
+      "highCorr": 0.16570759965889525
+    },
+    "one-night/t02-coral/bass": {
+      "controlledBassCorr": 0.07791309242157321,
+      "bassCorr": 0.6092030719194691,
+      "bassStep": 0.07791309242157321,
+      "onsetStep": 0.009780943687256499,
+      "staticJitter": 0.0026257800170364637,
+      "staticFade": false,
+      "highCorr": 0.3439878822717796
+    },
+    "one-night/t02-coral/treble": {
+      "controlledBassCorr": 0.08567070055081892,
+      "bassCorr": 0.43980443070566644,
+      "bassStep": 0.08567070055081892,
+      "onsetStep": 0.0069367849886618265,
+      "staticJitter": 0.0019664627638097004,
+      "staticFade": false,
+      "highCorr": 0.49822310278997145
+    },
+    "one-night/t03-veins/balanced": {
+      "controlledBassCorr": 0.04868770432669907,
+      "bassCorr": 0.4479819802909444,
+      "bassStep": 0.04868770432669907,
+      "onsetStep": 0.0019224876734227235,
+      "staticJitter": 0.0006476521993715862,
+      "staticFade": false,
+      "highCorr": 0.27828757913730806
+    },
+    "one-night/t03-veins/bass": {
+      "controlledBassCorr": 0.04871451170914167,
+      "bassCorr": 0.4374964353510888,
+      "bassStep": 0.04871451170914167,
+      "onsetStep": 0.0023794935216131965,
+      "staticJitter": 0.0007391237669219493,
+      "staticFade": false,
+      "highCorr": 0.5068859775949861
+    },
+    "one-night/t03-veins/treble": {
+      "controlledBassCorr": 0.06011029408831496,
+      "bassCorr": 0.4079352566570906,
+      "bassStep": 0.06011029408831496,
+      "onsetStep": 0.0014578227929579204,
+      "staticJitter": 0.0008125475444878182,
+      "staticFade": false,
+      "highCorr": 0.6740182500395152
+    },
+    "one-night/t04-moss/balanced": {
+      "controlledBassCorr": 0.08458435455526626,
+      "bassCorr": 0.35060775932975724,
+      "bassStep": 0.08458435455526626,
+      "onsetStep": 0.0030637252926324294,
+      "staticJitter": 0.0012827149451681318,
+      "staticFade": false,
+      "highCorr": 0.3386283585817075
+    },
+    "one-night/t04-moss/bass": {
+      "controlledBassCorr": 0.0840379900394884,
+      "bassCorr": 0.4295708082153143,
+      "bassStep": 0.0840379900394884,
+      "onsetStep": 0.00373008606850407,
+      "staticJitter": 0.0011173794215432972,
+      "staticFade": false,
+      "highCorr": 0.26654775108701406
+    },
+    "one-night/t04-moss/treble": {
+      "controlledBassCorr": 0.08612642971565947,
+      "bassCorr": 0.44370768709603015,
+      "bassStep": 0.08612642971565947,
+      "onsetStep": 0.0025888480494876266,
+      "staticJitter": 0.0012049332980160678,
+      "staticFade": false,
+      "highCorr": 0.7368343948252252
+    },
+    "one-night/t05-fluid/balanced": {
+      "controlledBassCorr": 0.08290568853080199,
+      "bassCorr": 0.5054936814171537,
+      "bassStep": 0.08290568853080199,
+      "onsetStep": 0.0057444854081361825,
+      "staticJitter": 0.0022420660120342495,
+      "staticFade": false,
+      "highCorr": 0.1350434201816912
+    },
+    "one-night/t05-fluid/bass": {
+      "controlledBassCorr": 0.08258399720036644,
+      "bassCorr": 0.4460130707388155,
+      "bassStep": 0.08258399720036644,
+      "onsetStep": 0.007319751025666026,
+      "staticJitter": 0.0024191546202500295,
+      "staticFade": false,
+      "highCorr": 0.3625488263987091
+    },
+    "one-night/t05-fluid/treble": {
+      "controlledBassCorr": 0.07081929110800939,
+      "bassCorr": 0.38775408404319356,
+      "bassStep": 0.07081929110800939,
+      "onsetStep": 0.006070005983073155,
+      "staticJitter": 0.0024600042936271226,
+      "staticFade": false,
+      "highCorr": 0.5853982909724843
+    },
+    "one-night/t06-scanlines/balanced": {
+      "controlledBassCorr": 0.038937397943992244,
+      "bassCorr": 0.34540676773993845,
+      "bassStep": 0.038937397943992244,
+      "onsetStep": 0.03479881582087746,
+      "staticJitter": 0.013532906767557688,
+      "staticFade": false,
+      "highCorr": 0.3674051439662962
+    },
+    "one-night/t06-scanlines/bass": {
+      "controlledBassCorr": 0.045960988864010455,
+      "bassCorr": 0.31163748869401914,
+      "bassStep": 0.045960988864010455,
+      "onsetStep": 0.03982332567227822,
+      "staticJitter": 0.013172874977765574,
+      "staticFade": false,
+      "highCorr": 0.6765513169705014
+    },
+    "one-night/t06-scanlines/treble": {
+      "controlledBassCorr": 0.039488868437269155,
+      "bassCorr": 0.403281231087912,
+      "bassStep": 0.039488868437269155,
+      "onsetStep": 0.03247931999903099,
+      "staticJitter": 0.01405814200251831,
+      "staticFade": false,
+      "highCorr": 0.7083763172450608
+    },
+    "one-night/t07-rgb-shift/balanced": {
+      "controlledBassCorr": 0.020383989343456192,
+      "bassCorr": 0.2736949404091263,
+      "bassStep": 0.020383989343456192,
+      "onsetStep": 0.004493464441860423,
+      "staticJitter": 0.0018988054454769936,
+      "staticFade": false,
+      "highCorr": 0.2682003533511134
+    },
+    "one-night/t07-rgb-shift/bass": {
+      "controlledBassCorr": 0.018382353642407586,
+      "bassCorr": 0.4291772932954641,
+      "bassStep": 0.018382353642407586,
+      "onsetStep": 0.004942809834199793,
+      "staticJitter": 0.0020833333494535886,
+      "staticFade": false,
+      "highCorr": 0.19273658637581453
+    },
+    "one-night/t07-rgb-shift/treble": {
+      "controlledBassCorr": 0.019812092360328225,
+      "bassCorr": 0.22678678081459755,
+      "bassStep": 0.019812092360328225,
+      "onsetStep": 0.003839870527678845,
+      "staticJitter": 0.0019537412934886836,
+      "staticFade": false,
+      "highCorr": 0.4997348570041749
+    },
+    "one-night/t08-block-glitch/balanced": {
+      "controlledBassCorr": 0.05920266563189216,
+      "bassCorr": 0.4247695820138219,
+      "bassStep": 0.05920266563189216,
+      "onsetStep": 0.019366574729792772,
+      "staticJitter": 0.0012409849031755928,
+      "staticFade": false,
+      "highCorr": 0.07818173915451353
+    },
+    "one-night/t08-block-glitch/bass": {
+      "controlledBassCorr": 0.04469720190801822,
+      "bassCorr": 0.24419934736736346,
+      "bassStep": 0.04469720190801822,
+      "onsetStep": 0.015339052206927948,
+      "staticJitter": 0.0010473010924550628,
+      "staticFade": false,
+      "highCorr": 0.12348337670462652
+    },
+    "one-night/t08-block-glitch/treble": {
+      "controlledBassCorr": 0.04779156489907216,
+      "bassCorr": 0.23105050280575487,
+      "bassStep": 0.04779156489907216,
+      "onsetStep": 0.01627604159921426,
+      "staticJitter": 0.0010648646971367947,
+      "staticFade": false,
+      "highCorr": 0.09529483156395237
+    },
+    "one-night/t09-vhs/balanced": {
+      "controlledBassCorr": 0.07678334359661676,
+      "bassCorr": 0.596507986541282,
+      "bassStep": 0.07678334359661676,
+      "onsetStep": 0.042727481905261384,
+      "staticJitter": 0.019673387490325003,
+      "staticFade": false,
+      "highCorr": 0.30768066783485254
+    },
+    "one-night/t09-vhs/bass": {
+      "controlledBassCorr": 0.05154845793126608,
+      "bassCorr": 0.2170924419122134,
+      "bassStep": 0.05154845793126608,
+      "onsetStep": 0.02839307605457839,
+      "staticJitter": 0.014503174676804504,
+      "staticFade": false,
+      "highCorr": 0.5458314622202227
+    },
+    "one-night/t09-vhs/treble": {
+      "controlledBassCorr": 0.0671849469951007,
+      "bassCorr": 0.46704242010387376,
+      "bassStep": 0.0671849469951007,
+      "onsetStep": 0.04075903792411326,
+      "staticJitter": 0.016884913098014622,
+      "staticFade": false,
+      "highCorr": 0.7406251071211019
+    },
+    "one-night/t10-ghost/balanced": {
+      "controlledBassCorr": 0.010060508853947634,
+      "bassCorr": 0.8381917286666165,
+      "bassStep": 0.0026220383753717018,
+      "onsetStep": 0.010060508853947634,
+      "staticJitter": 0.0012648872476493961,
+      "staticFade": false,
+      "highCorr": 0.12731513167606345
+    },
+    "one-night/t10-ghost/bass": {
+      "controlledBassCorr": 0.025266799068434494,
+      "bassCorr": 0.15456639894592164,
+      "bassStep": 0.011380463275903216,
+      "onsetStep": 0.025266799068434494,
+      "staticJitter": 0.0009537606347112036,
+      "staticFade": false,
+      "highCorr": 0.44985624236824673
+    },
+    "one-night/t10-ghost/treble": {
+      "controlledBassCorr": 0.005642361125073341,
+      "bassCorr": 0.23897177730878097,
+      "bassStep": 0.005642361125073341,
+      "onsetStep": 0.005416411378845463,
+      "staticJitter": 0.0009723366708127923,
+      "staticFade": false,
+      "highCorr": 0.44362512539932825
+    }
+  }
+}

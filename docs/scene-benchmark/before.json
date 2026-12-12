@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-12T10:03:33.986Z",
+    "tracks": [
+      "one-night"
+    ],
+    "presets": [
+      "balanced",
+      "bass"
+    ],
+    "note": "Métrica antigua: bassCorr solo envolvente, jitter sin normalizar."
+  },
+  "rows": [
+    {
+      "track": "one-night",
+      "scene": "b03-gradient",
+      "title": "Gradiente",
+      "preset": "balanced",
+      "bassCorr": 0.23765136362086717,
+      "jitter": 0.019533914678237018,
+      "bassLagMs": 0
+    },
+    {
+      "track": "one-night",
+      "scene": "b03-gradient",
+      "title": "Gradiente",
+      "preset": "bass",
+      "bassCorr": -0.014497690226122236,
+      "jitter": 0.026897585316866385,
+      "bassLagMs": 0
+    },
+    {
+      "track": "one-night",
+      "scene": "r01-pulse",
+      "title": "Pulso",
+      "preset": "balanced",
+      "bassCorr": 0.2759769049571153,
+      "jitter": 1.2479574173501058,
+      "bassLagMs": 16.666666666666668
+    },
+    {
+      "track": "one-night",
+      "scene": "r01-pulse",
+      "title": "Pulso",
+      "preset": "bass",
+      "bassCorr": 0.39101483904201895,
+      "jitter": 1.4647811806815512,
+      "bassLagMs": 0
+    },
+    {
+      "track": "one-night",
+      "scene": "esfera",
+      "title": "Esfera",
+      "preset": "balanced",
+      "bassCorr": 0.12929021568406493,
+      "jitter": 0.4282531027032548,
+      "bassLagMs": 0
+    },
+    {
+      "track": "one-night",
+      "scene": "esfera",
+      "title": "Esfera",
+      "preset": "bass",
+      "bassCorr": 0.0025282625768270404,
+      "jitter": 0.24876013924093807,
+      "bassLagMs": 433.33333333333337
+    },
+    {
+      "track": "one-night",
+      "scene": "sinestesia",
+      "title": "Sinestesia",
+      "preset": "balanced",
+      "bassCorr": 0.3487831561957522,
+      "jitter": 0.5420477260060671,
+      "bassLagMs": 33.333333333333336
+    },
+    {
+      "track": "one-night",
+      "scene": "sinestesia",
+      "title": "Sinestesia",
+      "preset": "bass",
+      "bassCorr": 0.22776591617027306,
+      "jitter": 0.6108451852527987,
+      "bassLagMs": 83.33333333333333
+    },
+    {
+      "track": "one-night",
+      "scene": "saudade",
+      "title": "Saudade",
+      "preset": "balanced",
+      "bassCorr": 0.3768465306049809,
+      "jitter": 0.052991141792105026,
+      "bassLagMs": 316.66666666666663
+    },
+    {
+      "track": "one-night",
+      "scene": "saudade",
+      "title": "Saudade",
+      "preset": "bass",
+      "bassCorr": 0.15523848273184035,
+      "jitter": 0.06614100432195583,
+      "bassLagMs": 0
+    },
+    {
+      "track": "one-night",
+      "scene": "noesis",
+      "title": "Noesis (CQT + wavelet)",
+      "preset": "balanced",
+      "bassCorr": 0.5136892598515163,
+      "jitter": 0.312393406734747,
+      "bassLagMs": 33.333333333333336
+    },
+    {
+      "track": "one-night",
+      "scene": "noesis",
+      "title": "Noesis (CQT + wavelet)",
+      "preset": "bass",
+      "bassCorr": 0.4965927585123315,
+      "jitter": 0.4745800217159656,
+      "bassLagMs": 66.66666666666667
+    },
+    {
+      "track": "one-night",
+      "scene": "c03-tempo",
+      "title": "Tempo",
+      "preset": "balanced",
+      "bassCorr": 0.2998559462334266,
+      "jitter": 2.5849472089287113,
+      "bassLagMs": 0
+    },
+    {
+      "track": "one-night",
+      "scene": "c03-tempo",
+      "title": "Tempo",
+      "preset": "bass",
+      "bassCorr": 0.26984451135725696,
+      "jitter": 4.237912439749021,
+      "bassLagMs": 66.66666666666667
+    },
+    {
+      "track": "one-night",
+      "scene": "c06-soft-bloom",
+      "title": "Bloom suave",
+      "preset": "balanced",
+      "bassCorr": 0.020536313997688974,
+      "jitter": 0.26077196327578117,
+      "bassLagMs": 33.333333333333336
+    },
+    {
+      "track": "one-night",
+      "scene": "c06-soft-bloom",
+      "title": "Bloom suave",
+      "preset": "bass",
+      "bassCorr": 0.16369236287376324,
+      "jitter": 0.23931052091241883,
+      "bassLagMs": 83.33333333333333
+    }
+  ]
+}
