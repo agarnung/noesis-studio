@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hydra Music Recorder — visuales audiorreactivos en el navegador</title>
+  <meta name="description" content="Estudio estático para convertir tu música en visuales Hydra reactivos: CQT, wavelets, onsets, tempo y tonalidad. 75 escenas, 6 presets, modo micrófono y grabación audio + vídeo en WebM." />
+  <link rel="canonical" href="https://agarnung.github.io/hydra-music-recorder/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://agarnung.github.io/hydra-music-recorder/" />
+  <meta property="og:title" content="Hydra Music Recorder — visuales audiorreactivos en el navegador" />
+  <meta property="og:description" content="Convierte una pista en visuales Hydra reactivos y graba audio + vídeo en WebM. Sin backend, sin registro y sin subir tu audio." />
+  <meta property="og:image" content="https://agarnung.github.io/hydra-music-recorder/docs/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hydra Music Recorder" />
+  <meta name="twitter:description" content="Visuales audiorreactivos con Hydra, CQT, wavelets y grabación WebM en el navegador." />
+  <meta name="twitter:image" content="https://agarnung.github.io/hydra-music-recorder/docs/og.jpg" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #08090d;
+      --panel: #0f1118;
+      --panel-2: #141722;
+      --line: #232838;
+      --text: #e8ecf7;
+      --muted: #8b93a7;
+      --accent: #37e0b0;
+      --accent-2: #6c8cff;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(108,140,255,.16), transparent 60%),
+                  radial-gradient(900px 500px at 0% 0%, rgba(55,224,176,.10), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .04em; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+    nav { margin-left: auto; display: flex; gap: 16px; font-size: 13px; color: var(--muted); }
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 56px 0 28px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+    .eyebrow { color: var(--accent); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+    h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.05; letter-spacing: -.03em; margin: 10px 0 16px; }
+    .lead { color: #c9d2e2; font-size: 17px; max-width: 56ch; margin: 0 0 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+      transition: border-color .15s, transform .1s;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: 0; color: #04110d; }
+    .hero-shot { position: relative; }
+    .hero-shot img { width: 100%; display: block; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+    .hero-shot .tag {
+      position: absolute; left: 12px; bottom: 12px; font-size: 11px; color: var(--muted);
+      background: rgba(8,9,13,.72); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px;
+      backdrop-filter: blur(8px);
+    }
+    section { padding: 40px 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: linear-gradient(180deg, var(--panel), var(--panel-2)); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+    .card h3 { margin: 0 0 8px; font-size: 15px; }
+    .card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--line); }
+    .shots figcaption { color: var(--muted); font-size: 12px; margin-top: 6px; }
+    .note {
+      border-left: 3px solid var(--accent); background: rgba(55,224,176,.06);
+      border-radius: 10px; padding: 14px 16px; color: #c9d2e2; font-size: 13.5px;
+    }
+    .motion-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .motion-grid img {
+      width: 100%;
+      display: block;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #05060b;
+    }
+    .motion-copy h3 { margin: 0 0 8px; font-size: 20px; }
+    .motion-copy p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+    .note strong { color: var(--text); }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 12.5px; }
+    footer a { color: var(--muted); }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 28px; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .motion-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+    @media (max-width: 620px) {
+      .grid, .shots { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span> HYDRA MUSIC RECORDER</div>
+      <nav>
+        <a href="#features">Qué incluye</a>
+        <a href="#shots">Capturas</a>
+        <a href="https://github.com/agarnung/hydra-music-recorder">GitHub</a>
+        <a href="https://www.buymeacoffee.com/agarnung">Apoya</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Noesis Studio · v2.2</div>
+          <h1>Tu música, convertida en visuales que reaccionan.</h1>
+          <p class="lead">
+            Un estudio estático que analiza tu pista con CQT, wavelets, onsets,
+            tempo y tonalidad, y mueve 75 escenas Hydra en tiempo real. Carga un
+            archivo o usa el micrófono y graba audio + vídeo sincronizados en
+            WebM desde el navegador.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="./studio.html">Abrir Studio</a>
+            <a class="btn" href="https://www.youtube.com/@agarnungm">Ver vídeos</a>
+            <a class="btn" href="https://github.com/agarnung/hydra-music-recorder">Código (GPL-3.0)</a>
+            <a class="btn" href="./legacy.html">Modo clásico</a>
+          </div>
+        </div>
+        <div class="hero-shot">
+          <img src="./docs/screenshots/studio.png" alt="Noesis Studio con una escena Hydra audiorreactiva" />
+          <span class="tag">75 escenas · CQT + wavelets · grabación WebM</span>
+        </div>
+      </section>
+
+      <section id="motion">
+        <div class="eyebrow">Movimiento real</div>
+        <h2>No es una captura: es el canvas.</h2>
+        <div class="motion-grid">
+          <img src="./docs/promo/sinestesia.gif" alt="Escena Sinestesia reaccionando al audio" loading="lazy" />
+          <div class="motion-copy">
+            <h3>El bajo mueve la escena.</h3>
+            <p>Sinestesia usa CQT, onsets y feedback. Este GIF sale del canvas real con audio sintético, no de un vídeo pregrabado.</p>
+            <p>75 escenas, 6 presets y editor en vivo para que el resultado sea tuyo.</p>
+            <p><a href="./studio.html">Probar Sinestesia</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="eyebrow">Qué incluye</div>
+        <h2>Un motor, 75 escenas y un editor</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>CQT + wavelets</h3>
+            <p>Resolución musical en graves con CQT, transitorios con DWT Haar y textura con CWT Morlet.</p>
+          </div>
+          <div class="card">
+            <h3>Onsets, tempo y tonalidad</h3>
+            <p>Kick, snare, hat, voz, BPM, croma y tonalidad estimada, con histeresis y suavizado.</p>
+          </div>
+          <div class="card">
+            <h3>75 escenas en 8 carpetas</h3>
+            <p>Básicas, ritmo, esferas, canciones, completas, shaders GLSL, geometría y texturas.</p>
+          </div>
+          <div class="card">
+            <h3>6 presets de motor</h3>
+            <p>Equilibrado, Punch, Subgraves, Graves, Agudos y Brillo, con foco de bandas y AGC.</p>
+          </div>
+          <div class="card">
+            <h3>Editor y HUD</h3>
+            <p>Aplica código Hydra, ajusta parámetros, importa/exporta patches y mira beat, BPM, croma y tonalidad.</p>
+          </div>
+          <div class="card">
+            <h3>Grabación sincronizada</h3>
+            <p>Canvas + pista de audio en un WebM VP9/Opus. Pantalla completa y onsets por clic para conciertos.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="shots">
+        <div class="eyebrow">Capturas</div>
+        <h2>Así se ve</h2>
+        <div class="shots">
+          <figure>
+            <img src="./docs/screenshots/studio-scenes.png" alt="Vista de escenas con carpetas y previews animadas" loading="lazy" />
+            <figcaption>Biblioteca de 75 escenas en 8 carpetas.</figcaption>
+          </figure>
+          <figure>
+            <img src="./docs/screenshots/studio-sinestesia.png" alt="Escena Sinestesia con CQT y feedback" loading="lazy" />
+            <figcaption>Sinestesia: CQT, onsets y feedback.</figcaption>
+          </figure>
+          <figure>
+            <img src="./docs/screenshots/studio-zozobra.png" alt="Escena Zozobra con esfera 3D" loading="lazy" />
+            <figcaption>Zozobra: esfera 3D y graves.</figcaption>
+          </figure>
+          <figure>
+            <img src="./docs/screenshots/studio-hud.png" alt="HUD con bandas, onset, pitch y CQT" loading="lazy" />
+            <figcaption>HUD: bandas, onset, pitch y CQT.</figcaption>
+          </figure>
+          <figure>
+            <img src="./docs/screenshots/studio-editor.png" alt="Editor universal de escenas" loading="lazy" />
+            <figcaption>Editor universal con parámetros en vivo.</figcaption>
+          </figure>
+          <figure>
+            <img src="./docs/screenshots/studio-fullscreen.png" alt="Modo pantalla completa para conciertos" loading="lazy" />
+            <figcaption>Pantalla completa para conciertos.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <div class="note">
+          <strong>Importante:</strong> la demo no incluye audio. Carga tu propio
+          archivo o usa el micrófono. Todo ocurre en tu navegador: no hay backend,
+          no hay registro y no se sube tu audio. Hydra se carga desde un CDN
+          público, así que hace falta conexión a Internet. Para el micrófono y la
+          grabación, usa Chrome/Chromium con WebGL2 sobre HTTPS.
+        </div>
+      </section>
+
+      <section>
+        <div class="eyebrow">Empieza</div>
+        <h2>Tres formas de usarlo</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>1. Abre el Studio</h3>
+            <p>Elige una escena, carga un archivo de audio o activa el micrófono y pulsa play.</p>
+            <p><a href="./studio.html">Abrir Studio</a></p>
+          </div>
+          <div class="card">
+            <h3>2. Ajusta el motor</h3>
+            <p>Prueba los presets, mueve los sliders y edita el patch en la pestaña Visual.</p>
+            <p><a href="./studio.html">Ver escenas</a></p>
+          </div>
+          <div class="card">
+            <h3>3. Graba</h3>
+            <p>Pulsa Grabar para descargar un WebM con audio y vídeo sincronizados.</p>
+            <p><a href="./studio.html">Grabar ahora</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Hecho por <a href="https://github.com/agarnung">Alejandro Garnung Menéndez</a>.
+        Código abierto bajo <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>.
+        Hydra es de <a href="https://hydra.ojack.xyz/">Olivia Jack</a> (AGPL-3.0); los
+        patches de terceros conservan sus licencias originales.
+      </p>
+      <p>
+        <a href="https://github.com/agarnung/hydra-music-recorder">Repositorio</a> ·
+        <a href="https://www.buymeacoffee.com/agarnung">Buy Me a Coffee</a> ·
+        <a href="https://www.youtube.com/@agarnungm">YouTube</a> ·
+        <a href="./legal.html">Legal y términos</a> ·
+        <a href="./legacy.html">Modo clásico</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
