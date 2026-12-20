@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal y términos de uso — Hydra Music Recorder</title>
+  <meta name="description" content="Licencias, privacidad y términos de uso de Hydra Music Recorder / Noesis Studio." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #08090d;
+      --panel: #0f1118;
+      --panel-2: #141722;
+      --line: #232838;
+      --text: #e8ecf7;
+      --muted: #8b93a7;
+      --accent: #37e0b0;
+      --accent-2: #6c8cff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 420px at 85% 0%, rgba(108,140,255,.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(860px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+    header a { margin-left: auto; color: var(--muted); font-weight: 600; font-size: 13px; }
+    main { padding: 36px 0 56px; }
+    .eyebrow { color: var(--accent); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+    h1 { margin: 10px 0 8px; font-size: clamp(30px, 4vw, 44px); line-height: 1.08; letter-spacing: -.03em; }
+    .lead { color: #c9d2e2; font-size: 16px; margin: 0 0 28px; max-width: 70ch; }
+    section {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0 0 8px; font-size: 17px; letter-spacing: -.01em; }
+    p, li { color: #c9d2e2; font-size: 14px; }
+    p { margin: 0 0 10px; }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12.5px;
+      color: #cfe6ff;
+      background: rgba(0,0,0,.28);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 1px 5px;
+    }
+    .note {
+      border-left: 3px solid var(--accent);
+      background: rgba(55,224,176,.06);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #c9d2e2;
+      font-size: 13.5px;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0 40px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="dot"></span> HYDRA MUSIC RECORDER
+      <a href="./studio.html">Abrir Studio</a>
+    </header>
+
+    <main>
+      <div class="eyebrow">Legal</div>
+      <h1>Licencias, privacidad y términos de uso</h1>
+      <p class="lead">
+        Resumen claro de qué puedes hacer, qué licencias se aplican y qué
+        responsabilidad tienes al usar Hydra Music Recorder. No es asesoramiento
+        legal.
+      </p>
+
+      <section>
+        <h2>1. Titular y contacto</h2>
+        <p>
+          Hydra Music Recorder / Noesis Studio lo mantiene Alejandro Garnung
+          Menéndez (agarnung). Contacto:
+          <a href="https://github.com/agarnung/hydra-music-recorder/issues">GitHub Issues</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Licencias</h2>
+        <ul>
+          <li>
+            <strong>El código de este repositorio</strong> se distribuye bajo
+            <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>,
+            salvo que un archivo indique otra cosa.
+          </li>
+          <li>
+            <strong>Hydra</strong> es un proyecto de Olivia Jack y se distribuye
+            bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a>.
+            Aquí se carga desde un CDN público; no se incluye su código fuente.
+          </li>
+          <li>
+            <strong>Patches de terceros</strong> conservan su licencia original.
+            Por ejemplo, <code>patch10.js</code> y <code>patch11.js</code> son
+            CC BY-NC-SA 4.0 (Olivia Jack). No los uses comercialmente sin
+            revisar esa licencia.
+          </li>
+          <li>
+            Algunos patches están inspirados en obras de terceros. Si reutilizas o
+            vendes una versión derivada, revisa la licencia original y atribuye
+            correctamente.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Tu audio y tus grabaciones</h2>
+        <ul>
+          <li>El repositorio <strong>no incluye audio</strong>. Cargas tu propio archivo o usas el micrófono.</li>
+          <li>No se sube audio a ningún servidor: el análisis y la grabación ocurren en tu navegador.</li>
+          <li>Eres responsable de tener los derechos del audio que cargas y de lo que grabas.</li>
+          <li>No uses la app para distribuir audio de terceros sin permiso.</li>
+          <li>Las grabaciones WebM se descargan en tu equipo; no se alojan aquí.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Privacidad y datos</h2>
+        <ul>
+          <li>No hay backend, ni cuentas, ni base de datos de usuarios.</li>
+          <li>El micrófono se procesa localmente en el navegador; no se envía a ningún servidor.</li>
+          <li>La app carga Hydra desde <code>unpkg.com</code>, así que ese CDN recibe una petición HTTP normal.</li>
+          <li>Si añades analítica, debe ser sin cookies y con UTM; esta página no instala cookies propias.</li>
+          <li>Las grabaciones y el audio no salen de tu equipo salvo que tú los compartas.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Uso aceptable</h2>
+        <ul>
+          <li>No uses la app para contenido ilegal, abusivo, difamatorio o que infrinja derechos.</li>
+          <li>No presentes este proyecto como el proyecto oficial de Hydra: di “hecho con Hydra”.</li>
+          <li>No vendas visuales derivados de patches de terceros sin cumplir su licencia.</li>
+          <li>No retires los créditos de autoría, licencia o fuente de los patches.</li>
+          <li>No uses marcas de terceros para sugerir patrocinio o afiliación.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Sin garantía</h2>
+        <p>
+          El software es experimental y se ofrece “tal cual”, sin garantía de
+          ningún tipo. Puede fallar, cambiar o perder datos. Úsalo bajo tu propio
+          riesgo y guarda copias de tus grabaciones. En la medida permitida por la
+          ley, no hay responsabilidad por daños derivados del uso.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. Marcas y atribución</h2>
+        <p>
+          Hydra es un proyecto de Olivia Jack. Hydra Music Recorder es un proyecto
+          independiente hecho con Hydra. Si publicas visuales o vídeos, atribuye:
+          “Hydra Music Recorder de Alejandro Garnung, hecho con Hydra de Olivia
+          Jack”. Conserva también los créditos de los patches de terceros.
+        </p>
+      </section>
+
+      <section>
+        <h2>8. Cambios</h2>
+        <p>
+          Esta página puede cambiar cuando cambie el proyecto. La versión vigente es
+          la publicada en este repositorio. Si no estás de acuerdo con estos
+          términos, no uses la app.
+        </p>
+      </section>
+
+      <section>
+        <h2>9. Enlaces</h2>
+        <ul>
+          <li><a href="https://github.com/agarnung/hydra-music-recorder">Repositorio y licencia</a></li>
+          <li><a href="https://github.com/agarnung/hydra-music-recorder/issues">Contacto</a></li>
+          <li><a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a></li>
+          <li><a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0 (Hydra)</a></li>
+          <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></li>
+        </ul>
+      </section>
+
+      <div class="note">
+        Última actualización: 2026-12-20. Este texto es un resumen informativo,
+        no un contrato ni asesoramiento legal. Para un uso comercial o una
+        distribución modificada, revisa las licencias con detalle.
+      </div>
+    </main>
+
+    <footer>
+      <a href="./studio.html">Studio</a> ·
+      <a href="./index.html">Modo clásico</a> ·
+      <a href="https://github.com/agarnung/hydra-music-recorder">GitHub</a> ·
+      <a href="https://www.buymeacoffee.com/agarnung">Apoya</a>
+    </footer>
+  </div>
+</body>
+</html>
