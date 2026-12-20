@@ -255,7 +255,7 @@ function main() {
   lines.push("");
   lines.push("- `tools/backtest-scenes-sync.js` — pipeline.");
   lines.push("- `docs/scene-benchmark/results.json` — resultados completos.");
-  lines.push("- `docs/scene-benchmark/results.csv` — tabla plana.");
+  lines.push("- `docs/scene-benchmark/results.csv` — tabla plana generada localmente (no versionada).");
   lines.push("- `test/fixtures/scene-benchmark-baseline.json` — baseline de regresión.");
   lines.push("- `test/scene-benchmark.test.js` — test de regresión.");
   lines.push("");

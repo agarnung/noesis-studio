@@ -10,7 +10,7 @@
     "feedback"
   ],
   "visual": {
-    "file": "patches/patchAnástrofe.js"
+    "file": "patches/patchAnastrofe.js"
   },
   "preview": "docs/previews/anastrofe.webp",
   "engine": {},

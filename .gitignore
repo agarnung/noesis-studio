@@ -1,15 +1,57 @@
+# dependencies
 node_modules/
+.venv/
+video-edit/.venv/
+
+# generated benchmark table (derived from results.json)
+docs/scene-benchmark/results.csv
+
+# generated static site (GitHub Pages workflow)
+_site/
+
+# audio / video media (never version recordings or source audio)
 *.wav
 *.mp3
+*.flac
+*.ogg
+*.m4a
+*.aac
+*.webm
+*.mp4
 *.mkv
+*.mov
 test-assets/
-video-edit/.venv/
-video-edit/__pycache__/
+
+# video-edit generated artifacts
 video-edit/audio/
 video-edit/clips/
-video-edit/concat.mp4
-video-edit/noesis-demo.mp4
-video-edit/build*.log
 video-edit/shots/
 video-edit/slides.html
+video-edit/promo/
+video-edit/promo-slides.html
 video-edit/concat.txt
+video-edit/*.log
+video-edit/build*.log
+
+# python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# logs and coverage
+*.log
+coverage/
+.nyc_output/
+
+# environment and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
