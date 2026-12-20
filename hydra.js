@@ -7,8 +7,8 @@ const params = new URLSearchParams(window.location.search);
 
 HydraShared.initHydraShell();
 
-audio.src = params.get("src") || (window.AUDIO_FILE || "./sinestesia.wav");
 audio.crossOrigin = "anonymous";
+audio.src = params.get("src") || (window.AUDIO_FILE || "./sinestesia.wav");
 
 HydraShared.setFileMode(audio);
 
