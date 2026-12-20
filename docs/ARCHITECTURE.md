@@ -188,7 +188,7 @@ capturada o a las iniciales.
   YIN, onset, tempo/BPM, croma/tonalidad, FeatureExtractor (incluido
   enable/disable), AudioEngine (defaults/overrides), compatibilidad, runtime de
   escenas y validación de escenas.
-- `npm run bench` mide el coste por frame del extractor (≈2.6–2.9 ms de media
+- `npm run bench` mide el coste por frame del extractor (≈1.4–2.9 ms de media
   con FFT 8192 + CQT 85 bins + DWT/CWT en este equipo).
 - El análisis corre en un timer fijo (`analysisHz`, 60 por defecto) independiente
   del render de Hydra, para que el tempo no se aliasie si el canvas baja de FPS.

@@ -21,7 +21,7 @@ const FEATURES = require("../src/audio/features.js");
 const SAMPLE_RATE = 44100;
 const FFT_SIZE = 8192;
 const HOP = 4096;
-const DEFAULT_DIR = "/home/alejandro/Música/last-window";
+const DEFAULT_DIR = process.env.NOESIS_LAST_WINDOW_DIR || "/home/alejandro/Música/last-window";
 const DEFAULT_FILES = [
   "15 - One Night.wav",
   "20 - Straight Chaser.wav",

@@ -9,9 +9,9 @@ const os = require("node:os");
 const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "..");
-const PORT = 8132;
-const CDP_PORT = 9463;
-const CHROME = process.env.CHROME_PATH || "/usr/bin/google-chrome";
+const PORT = Number(process.env.NOESIS_UI_PORT || 8132);
+const CDP_PORT = Number(process.env.NOESIS_UI_CDP_PORT || 9463);
+const CHROME = process.env.CHROME_PATH || process.env.CHROME_BIN || "/usr/bin/google-chrome";
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",

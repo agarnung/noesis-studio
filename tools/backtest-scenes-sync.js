@@ -14,7 +14,7 @@
  * Flags:
  *   --tracks=id,id        manifest track ids (default one-night,silent-tears)
  *   --seconds=6           seconds per scene/preset capture
- *   --presets=balanced,bass,treble   preset ids (balanced|soft|punch|bass|treble|voice)
+ *   --presets=balanced,bass,treble   preset ids (balanced|punch|sub|bass|treble|brillo)
  *   --scenes=id,id        restrict scenes
  *   --start=20            offset in the source track (seconds)
  *   --no-demucs           never run Demucs; skip tracks whose stems are missing
@@ -33,7 +33,8 @@ const FFT = require("../src/dsp/fft.js");
 const ROOT = path.resolve(__dirname, "..");
 const OUT_DIR = path.join(ROOT, "docs", "scene-benchmark");
 const TEST_ASSETS = path.join(ROOT, "test-assets");
-const DEMUCS = "/opt/proyectos_personales/productos/basscribe/backend/.venv/bin/demucs";
+const DEMUCS = process.env.NOESIS_DEMUCS_BIN
+  || "/opt/proyectos_personales/productos/basscribe/backend/.venv/bin/demucs";
 const MANIFEST = process.env.NOESIS_DEMUCS_MANIFEST
   || "/opt/proyectos_personales/productos/basscribe/assets/benchmark/last-window-demucs/manifest.json";
 const SR = 44100;
@@ -44,11 +45,9 @@ const PORT = Number(process.env.NOESIS_BENCH_PORT || 8124);
 const CDP_PORT = Number(process.env.NOESIS_BENCH_CDP_PORT || 9445);
 const PRESET_LABELS = {
   balanced: "Equilibrado",
-  soft: "Suave",
   punch: "Punch",
   bass: "Graves",
   treble: "Agudos",
-  voice: "Voz",
   sub: "Subgraves",
   brillo: "Brillo"
 };
@@ -533,6 +532,7 @@ async function main() {
 
   const server = await ensureServer();
   const chromeBin = process.env.CHROME_BIN
+    || process.env.CHROME_PATH
     || (spawnSync("which", ["google-chrome"]).status === 0 ? "google-chrome" : "chromium");
   const chrome = spawn(chromeBin, [
     "--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--mute-audio",

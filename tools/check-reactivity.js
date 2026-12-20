@@ -18,9 +18,9 @@ const { spawn } = require("child_process");
 
 const root = path.resolve(__dirname, "..");
 const scenesDir = path.join(root, "scenes");
-const port = 8126;
-const cdpPort = 9334;
-const chromeBin = process.env.CHROME_BIN || "chromium";
+const port = Number(process.env.NOESIS_REACT_PORT || 8126);
+const cdpPort = Number(process.env.NOESIS_REACT_CDP_PORT || 9334);
+const chromeBin = process.env.CHROME_BIN || process.env.CHROME_PATH || "chromium";
 const args = process.argv.slice(2);
 const onlyArg = args.find((a) => a.startsWith("--only="));
 const only = onlyArg ? onlyArg.slice("--only=".length).split(",").filter(Boolean) : null;
