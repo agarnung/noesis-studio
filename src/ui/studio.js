@@ -26,6 +26,8 @@
     current: null,
     mode: "idle",
     onsetClick: false,
+    benchmark: false,
+    manualTick: false,
     recording: false,
     recorder: null,
     chunks: [],
@@ -1124,6 +1126,13 @@
     try {
       state.recorder = new MediaRecorder(stream, options);
     } catch (err) {
+      stream.getTracks().forEach((track) => {
+        try {
+          track.stop();
+        } catch (stopErr) {
+          // ignore
+        }
+      });
       toast(`No se pudo iniciar la grabación: ${err.message || err}`, true);
       return;
     }
@@ -1160,6 +1169,13 @@
     try {
       state.recorder.start(1000);
     } catch (err) {
+      stream.getTracks().forEach((track) => {
+        try {
+          track.stop();
+        } catch (stopErr) {
+          // ignore
+        }
+      });
       toast(`No se pudo iniciar la grabación: ${err.message || err}`, true);
       return;
     }
@@ -1416,6 +1432,8 @@
       state.userAudio = true;
       state.audioSrc = url;
       state.audioError = false;
+      state.audioReady = false;
+      state.playRequested = false;
       if (state.audioEl) state.audioEl.src = url;
       toast(`Audio configurado: ${url}`);
       updateBadges();
