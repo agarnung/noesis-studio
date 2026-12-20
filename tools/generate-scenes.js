@@ -68,7 +68,7 @@ const SCENES = [
   { file: "patchQuiasmo.js", id: "quiasmo", title: "Quiasmo", folder: "songs", audio: "quiasmo.wav", tags: ["voronoi", "feedback"] },
   { file: "patchEpitafio.js", id: "epitafio", title: "Epitafio", folder: "songs", audio: "epitafio.wav", tags: ["voronoi", "bass"] },
   { file: "patchReducto.js", id: "reducto", title: "Reducto", folder: "songs", audio: "reducto.wav", tags: ["voronoi", "time"] },
-  { file: "patchAnástrofe.js", id: "anastrofe", title: "Anástrofe", folder: "songs", audio: "anastrofe.wav", tags: ["noise", "feedback"] },
+  { file: "patchAnastrofe.js", id: "anastrofe", title: "Anástrofe", folder: "songs", audio: "anastrofe.wav", tags: ["noise", "feedback"] },
   { file: "patxi.js", id: "patxi", title: "Patxi", folder: "songs", audio: "patxi.wav", tags: ["grain", "bass"] },
 
   // --- classic / experimental ---------------------------------------------

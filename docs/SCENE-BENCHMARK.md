@@ -806,7 +806,7 @@ El “antes” usa la métrica antigua (correlación solo con envolvente y jitte
 
 - `tools/backtest-scenes-sync.js` — pipeline.
 - `docs/scene-benchmark/results.json` — resultados completos.
-- `docs/scene-benchmark/results.csv` — tabla plana.
+- `docs/scene-benchmark/results.csv` — tabla plana generada localmente (no versionada).
 - `test/fixtures/scene-benchmark-baseline.json` — baseline de regresión.
 - `test/scene-benchmark.test.js` — test de regresión.
 
