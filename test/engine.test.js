@@ -72,3 +72,23 @@ test("audio onset mode ignores manual clicks and keeps the audio onset", () => {
   assert.equal(engine._resolveOnset(audio).kick, audio.kick);
   engine.dispose();
 });
+
+test("setConfig only rebuilds the DSP extractor when DSP config changes", () => {
+  const engine = new AudioEngine();
+  let calls = 0;
+  engine.audioCtx = { sampleRate: 44100 };
+  engine.analyser = { fftSize: 4096 };
+  engine.timeDomain = new Float32Array(4096);
+  engine.extractor = {
+    configure() {
+      calls += 1;
+    }
+  };
+  engine.setConfig({ inputGain: 4, smoothing: 0.4, bandFocus: "bass" });
+  assert.equal(calls, 0, "gain/smoothing/bandFocus must not reset the DSP");
+  engine.setConfig({ features: { cqt: { fmin: 40 } } });
+  assert.equal(calls, 1, "feature changes must rebuild the DSP");
+  engine.setConfig({ fftSize: 2048 });
+  assert.equal(calls, 2, "FFT size changes must rebuild the DSP");
+  engine.dispose();
+});

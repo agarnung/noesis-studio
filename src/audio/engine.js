@@ -420,20 +420,31 @@
     setConfig(config) {
       const previousAnalysisHz = this._analysisHz;
       const previousUseWorker = this.config.useWorker;
+      const previousConfig = this.config;
+      const previousFftSize = nearestFftSize(previousConfig.fftSize);
       this.config = merge(this.config, config || {});
+      const nextFftSize = nearestFftSize(this.config.fftSize);
+      // Rebuilding the whole DSP pipeline resets onset/tempo history, so only do
+      // it when a field that actually feeds the extractor changed. Gain,
+      // smoothing, band focus and live filters are applied without a reset.
+      const featuresChanged = JSON.stringify(previousConfig.features) !== JSON.stringify(this.config.features);
+      const extractorChanged = featuresChanged
+        || previousConfig.bandAgc !== this.config.bandAgc
+        || previousFftSize !== nextFftSize;
+
       if (this.gainNode) {
         this.gainNode.gain.value = this.mode === "live" ? this.config.liveGain : this.config.inputGain;
       }
       if (this.liveHighpass) this.liveHighpass.frequency.value = this.config.liveHighpassHz;
       if (this.analyser) {
-        const size = nearestFftSize(this.config.fftSize);
+        const size = nextFftSize;
         if (this.analyser.fftSize !== size) {
           this.analyser.fftSize = size;
           this.timeDomain = new Float32Array(size);
         }
       }
-      if (this.extractor) this.extractor.configure(this._workerConfig());
-      if (this.worker) {
+      if (this.extractor && extractorChanged) this.extractor.configure(this._workerConfig());
+      if (this.worker && extractorChanged) {
         try {
           this.worker.postMessage({ type: "configure", config: this._workerConfig() });
         } catch (err) {
