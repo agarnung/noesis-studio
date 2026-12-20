@@ -1,6 +1,6 @@
 {
   "name": "hydra-music-recorder",
-  "version": "2.0.0",
+  "version": "2.2.0",
   "description": "Unified audio-reactive Hydra framework: CQT + wavelets + onset detection, scene editor and synced recording.",
   "scripts": {
     "test": "node --test",
@@ -16,8 +16,5 @@
     "benchmark:scenes:multi": "node tools/backtest-scenes-sync.js --tracks=one-night,silent-tears,distant-memory --seconds=2",
     "benchmark:scenes:report": "node tools/report-scene-benchmark.js",
     "fps": "node tools/measure-fps.js"
-  },
-  "dependencies": {
-    "puppeteer": "^24.35.0"
   }
 }
