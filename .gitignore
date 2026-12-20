@@ -6,6 +6,9 @@ video-edit/.venv/
 # generated benchmark table (derived from results.json)
 docs/scene-benchmark/results.csv
 
+# private promotion plan (not published)
+docs/DIFUSION.md
+
 # generated static site (GitHub Pages workflow)
 _site/
 

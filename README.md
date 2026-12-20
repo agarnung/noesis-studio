@@ -3,9 +3,29 @@
 A simple framework to customize Hydra visuals and record it along with music. 
 
 
-![hydra-music-recorder](./assets//hydra-music-recorder.png)
+![hydra-music-recorder](./assets/hydra-music-recorder.png)
 
 Using  [Hydra](https://hydra.ojack.xyz/) to create audio-reactive visuals and generate music videos automatically.
+
+**Demo online (GitHub Pages):** https://agarnung.github.io/hydra-music-recorder/studio.html
+· **Landing:** https://agarnung.github.io/hydra-music-recorder/
+· **Legal:** https://agarnung.github.io/hydra-music-recorder/legal.html
+· **Repo:** https://github.com/agarnung/hydra-music-recorder
+
+> La demo de Pages es 100 % estática. No incluye audio: carga tu propio archivo
+> o usa el micrófono. El modo `studio.html` necesita Chrome/Chromium con WebGL2
+> y HTTPS para el micrófono (Pages lo proporciona).
+
+## Hardware recomendado
+
+| Componente | Mínimo | Recomendado | Notas |
+|---|---|---|---|
+| Navegador | Chrome/Chromium actualizado | Chrome/Chromium con WebGL2 | el render de Hydra y la grabación WebM viven en el navegador |
+| GPU | integrada | dedicada o integrada reciente | con SwiftShader (sin GPU) las escenas dan ~33 fps a 1280×800 |
+| CPU | 2 núcleos | 4 núcleos | DSP en Web Worker a 60 Hz; los benchmarks usan Demucs + Chrome headless |
+| RAM | 4 GB | 8 GB | pestaña con Hydra + audio + grabación; el benchmark headless consume más |
+| Disco | 1 GB | 5 GB | grabaciones WebM VP9/Opus y previews; el audio no se versiona |
+| Audio | salida del sistema | interfaz de audio o micrófono | el modo `live` captura micrófono o sistema desde el navegador |
 
 ## Noesis Studio (nuevo motor unificado)
 
@@ -63,7 +83,7 @@ canciones antiguas:
 - **Tests UI (modal, fullscreen, persistencia, atajos):** `npm run test:ui` (requiere Chrome).
 - **Regenerar escenas:** `npm run scenes`.
 - **Regenerar previews animadas:** `npm run previews` (requiere `ffmpeg`).
-- **Comprobar reactividad:** `node tools/check-reactivity.js` (reporta escenas que no responden; ahora 75/75).
+- **Comprobar reactividad:** `node tools/check-reactivity.js` (reporta escenas que no responden; ahora 75/75). Si el puerto 8126 está ocupado, usa `NOESIS_REACT_PORT=8136 NOESIS_REACT_CDP_PORT=9466`.
 - **Backtest con Last Window:** `npm run backtest` (8 pistas, FFT + CQT, mediana/p95,
   línea base JSON y test de regresión; ver `docs/ENGINE-BACKTEST.md`).
 - **Benchmark de escenas en sincronía:** `npm run benchmark:scenes` (Demucs + Chrome
@@ -72,6 +92,10 @@ canciones antiguas:
 - **Benchmark multipista:** `npm run benchmark:scenes:multi` (3 pistas, 3 presets).
 - **FPS de escenas pesadas:** `npm run fps` (headless, 1280×800; ver
   `docs/PERFORMANCE.md`).
+- **Publicar en GitHub Pages:** el workflow `.github/workflows/pages.yml` monta
+  `_site/` con la landing, `studio.html`, `live.html` y el modo clásico. Activa
+  Pages con **Source: GitHub Actions** y abre
+  `https://agarnung.github.io/hydra-music-recorder/`.
 
 ### Escenas
 
@@ -163,20 +187,29 @@ en pantallas bajas), con sliders cuadrados más grandes y placeholders cuando no
   </tr>
 </table>
 
-El vídeo explicativo extenso (29 slides, narración TTS, capturas y ffmpeg) está en
-[`video-edit/`](./video-edit/README.md). Render final:
-[`video-edit/noesis-demo.mp4`](./video-edit/noesis-demo.mp4) · 20:04.
+El vídeo explicativo extenso (29 slides, narración TTS, capturas y ffmpeg) y el
+corte promocional (≈1:40, capturas reales del Studio y GIF) se generan con
+[`video-edit/`](./video-edit/README.md). Los renders (`noesis-demo.mp4` y
+`hydra-promo.mp4`) no se versionan por tamaño: publícalos en YouTube o en un
+Release y enlázalos desde la ficha del proyecto.
 
 La documentación técnica está en [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md),
 la auditoría de bugs/correcciones en [`docs/AUDIT.md`](./docs/AUDIT.md), la
 auditoría de interfaz en [`docs/UI-AUDIT.md`](./docs/UI-AUDIT.md), el backtest
-del motor con Last Window en [`docs/ENGINE-BACKTEST.md`](./docs/ENGINE-BACKTEST.md)
-y el benchmark de escenas en [`docs/SCENE-BENCHMARK.md`](./docs/SCENE-BENCHMARK.md).
+del motor con Last Window en [`docs/ENGINE-BACKTEST.md`](./docs/ENGINE-BACKTEST.md),
+el benchmark de escenas en [`docs/SCENE-BENCHMARK.md`](./docs/SCENE-BENCHMARK.md).
 
 The project is **two-fold** (modo clásico, sigue disponible):
 
 1. **Live Playing**: Customizable JavaScript patches for Hydra visuals that react to audio (see `hydra.js` and `hydra-shared.js`).
 2. **Offline Recording**: Bash scripts to launch a local server and facilitate recording or live sessions (`start.sh`, `scripts/serve.sh`).
+
+> **Nota:** el botón **Record** de `index.html` captura solo el canvas (vídeo WebM sin
+> audio). Para grabar audio + vídeo sincronizados usa **Noesis Studio**
+> (`studio.html`), que añade la pista de audio del motor al WebM. Si ya tienes un
+> vídeo y un audio separados, puedes unirlos con
+> `scripts/merge_audio_video.sh video.webm audio.wav salida.mkv` y reescalar con
+> `scripts/video_to_HD.sh entrada.webm salida_1080p.mkv`.
 
 - **Record / file playback (default):** `./start.sh` or `./start.sh song.wav` (also `./start.sh record song.wav`).
 - **Live input (mic / system capture via browser):** `./start.sh live` — then open `http://localhost:8123/live.html`, click to allow audio, pick your input (ASIO4ALL-backed devices appear if the OS exposes them to the browser). Recording is disabled in this page; visuals use `hydra_live.js` and shared logic in `hydra-shared.js`.
@@ -186,7 +219,7 @@ The project is **two-fold** (modo clásico, sigue disponible):
   - **Live page only:** press **R** to hide the mic panel and debug HUD (full-screen visuals only); press **R** again to show them.
   - Optional: `OPEN_LIVE_BROWSER=1 ./start.sh live` tries to open the live URL (`xdg-open` / `wslview`).
 
-> **Note — YIN (live pitch):** `live.html` uses **YIN** ([Cheveigné & Kawahara, 2002](http://audition.ens.fr/adc/pdf/2002_JASA_YIN.pdf)): for each lag τ it builds the **difference function** (sum of \((x[j]-x[j+\tau])^2\)), then the **cumulative mean normalized** version; the **first** good local minimum gives the **fundamental** \(f_0 = f_s/\tau\). Autocorrelation-by-maximum often favours harmonics and confuses low vs high strings. See `estimateLiveYinF0` in `hydra-shared.js` (FFT fallback if YIN fails).
+> **Note — YIN (live pitch):** `live.html` uses **YIN** ([Cheveigné & Kawahara, 2002](https://doi.org/10.1121/1.1458024)): for each lag τ it builds the **difference function** (sum of \((x[j]-x[j+\tau])^2\)), then the **cumulative mean normalized** version; the **first** good local minimum gives the **fundamental** \(f_0 = f_s/\tau\). Autocorrelation-by-maximum often favours harmonics and confuses low vs high strings. See `estimateLiveYinF0` in `hydra-shared.js` (FFT fallback if YIN fails).
 
 For all the information about the project, check **[this post](https://agarnung.github.io/blog/hydra)**.
 
