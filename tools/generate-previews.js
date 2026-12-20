@@ -19,9 +19,9 @@ const { spawn, spawnSync } = require("child_process");
 const root = path.resolve(__dirname, "..");
 const scenesDir = path.join(root, "scenes");
 const previewDir = path.join(root, "docs", "previews");
-const port = 8125;
-const cdpPort = 9333;
-const chromeBin = process.env.CHROME_BIN || "chromium";
+const port = Number(process.env.NOESIS_PREVIEW_PORT || 8125);
+const cdpPort = Number(process.env.NOESIS_PREVIEW_CDP_PORT || 9333);
+const chromeBin = process.env.CHROME_BIN || process.env.CHROME_PATH || "chromium";
 
 const args = process.argv.slice(2);
 const onlyArg = args.find((a) => a.startsWith("--only="));

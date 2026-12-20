@@ -111,8 +111,8 @@ abajo está corregido y cubierto por tests o por validación en Chromium headles
 
 ## Verificación
 
-- `npm test`: **46/46**.
-- `npm run bench`: ≈**2.6–2.9 ms/frame** (FFT 8192 + CQT 85 bins + DWT/CWT).
+- `npm test`: **48/48**.
+- `npm run bench`: ≈**1.4–2.9 ms/frame** (depende de la máquina) (FFT 8192 + CQT 85 bins + DWT/CWT).
 - `npm run fps`: **23–43 FPS** en headless a 1280×800 con las escenas más pesadas
   (media ≈33 FPS); ver `docs/PERFORMANCE.md`.
 - Vista de escenas: 75 escenas en 8 carpetas, previews WebP y botón para plegar todo.
@@ -143,3 +143,68 @@ abajo está corregido y cubierto por tests o por validación en Chromium headles
   click real de 120 y la tonalidad detectada es E major.
 - Capturas reales del Studio, editor, HUD y varias escenas en
   `docs/screenshots/` y enlazadas desde el README.
+
+## Revisión pre-push (2026-12-20)
+
+Correcciones aplicadas antes de publicar la rama:
+
+- **CI usaba Node 20.** `tools/ui-e2e.js` y `tools/check-reactivity.js` usan el
+  `WebSocket` global, disponible por defecto en Node 21+. El workflow ahora usa
+  Node 22 y ejecuta `npm ci`.
+- **`puppeteer` era una dependencia sin uso.** Ningún script lo requiere; se
+  eliminó para no descargar un navegador en cada `npm install`.
+- **Hydra se cargaba sin versión en `index.html` y `live.html`.** Ahora ambos
+  fijan `hydra-synth@1.4.0`, igual que `studio.html`.
+- **`hydra.js` asignaba `crossOrigin` después de `src`.** Se movió antes para que
+  el atributo afecte a la petición.
+- **`AudioEngine.setConfig()` reconstruía todo el DSP en cada movimiento de
+  slider.** Ahora solo reconstruye el extractor y el worker si cambian `features`,
+  `bandAgc` o `fftSize`; ganancia, suavizado y foco de bandas ya no resetean
+  onset/tempo. Cubierto por un test nuevo.
+- **La grabación del Studio podía dejar pistas vivas** si `MediaRecorder` fallaba
+  al construirse o al arrancar. Ahora se paran todas las pistas del stream.
+- **El campo de URL de audio no reiniciaba el estado de reproducción.** Ahora
+  marca `audioReady=false` y `playRequested=false` hasta que el archivo cargue.
+- **El `<audio id="main-audio">` del Studio no se usaba.** Se eliminó; el motor
+  crea su propio elemento.
+- **El benchmark de escenas seguía anunciando los presets `soft` y `voice`.** El
+  Studio ya no los tiene; el tool ahora acepta `balanced|punch|sub|bass|treble|brillo`.
+- **Rutas de audio y Demucs estaban fijas a esta máquina.** Se añadieron
+  `NOESIS_LAST_WINDOW_DIR` y `NOESIS_DEMUCS_BIN` (el manifiesto ya tenía
+  `NOESIS_DEMUCS_MANIFEST`).
+- **El README enlazaba `video-edit/noesis-demo.mp4`, que no se versiona.** Ahora
+  indica que el render se publica en YouTube o en un Release.
+- **El README decía 46/46 tests.** Actualizado a 48/48; el paquete pasa a 2.2.0.
+
+Limitaciones conocidas que se mantienen:
+
+- El botón **Record** de `index.html` captura solo el canvas (vídeo sin audio);
+  el Studio es la vía para audio + vídeo sincronizados.
+- `tools/check-reactivity.js` y `tools/generate-previews.js` usan puertos fijos
+  (8125/8126); si están ocupados, el servidor no arranca y el script espera.
+  Se pueden cambiar con `NOESIS_REACT_PORT`/`NOESIS_REACT_CDP_PORT` y
+  `NOESIS_PREVIEW_PORT`/`NOESIS_PREVIEW_CDP_PORT`.
+- Los benchmarks requieren Demucs, `ffmpeg`, Chrome headless y audio local en
+  `test-assets/` (ignorado por git). Los tests unitarios no los necesitan.
+- La CQT usa el tramo más reciente hasta `maxKernel`; con `fftSize` menor que el
+  kernel de graves, la ventana queda corta y pierde algo de selectividad.
+- **`hydrav1.js` y `hydrav2.js` estaban versionados pero ninguna página los
+  carga.** Eran restos de generaciones anteriores; se eliminaron. La referencia a
+  “hydrav1 era” en `src/compat/legacy.js` es solo un comentario histórico.
+- **`patches/patchAnástrofe.js` usaba un nombre con tilde.** Se renombró a
+  `patches/patchAnastrofe.js` y se actualizaron el generador y la escena para
+  evitar problemas en sistemas de archivos que no normalizan Unicode.
+- **`.gitignore` no cubría `_site/`, `*.webm`, `*.mp4`, `*.flac`, `*.log`,
+  `__pycache__/`, `.env` ni ficheros de editor.** Ahora sí; los artefactos
+  generados y los medios no se versionan.
+- **`docs/scene-benchmark/results.csv` estaba versionado y es derivable de
+  `results.json`.** Se destrackeó y se añadió a `.gitignore`; el informe lo marca
+  como tabla generada localmente.
+- **Faltaban assets de promoción.** Se añadieron `docs/og.jpg` (1200×630), seis
+  capturas del Studio, dos stills del canvas y `docs/promo/sinestesia.gif` con
+  `tools/capture-promo.js` (Chrome headless + audio sintético).
+- **El vídeo de 20:04 no servía para promoción.** Se añadió
+  `video-edit/build_promo.py`, que monta un corte de ≈1:40 con capturas reales,
+  TTS, zoompan y ffmpeg; el MP4 no se versiona.
+- **Faltaba una página legal.** Se añadió `legal.html` con licencias, privacidad,
+  uso aceptable y descargo, enlazada desde la landing y el modal Acerca de.

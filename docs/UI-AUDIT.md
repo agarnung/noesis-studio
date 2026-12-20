@@ -86,4 +86,4 @@ legibles y que el flujo de escenas/patches sea claro.
 - Sliders cuadrados, panel con scroll y **6 presets** visibles: Equilibrado, Punch, Subgraves, Graves, Agudos y Brillo.
 - Exportar/Importar patch y exportar escena JSON.
 - Suavizado de impulsos, highpass/compressor live y presets de frecuencia.
-- Tests 46/46, UI e2e (modal, fullscreen, persistencia y atajos) y comprobación de reactividad 75/75.
+- Tests 48/48, UI e2e (modal, fullscreen, persistencia y atajos) y comprobación de reactividad 75/75.
