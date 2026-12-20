@@ -1,0 +1,56 @@
+1
+00:00:00,000 --> 00:00:10,584
+Esto es Hydra Music Recorder: sube una canción y obtén
+visuales que siguen el bajo, los golpes y el tempo.
+Todo en el navegador, sin backend.
+
+2
+00:00:11,134 --> 00:00:21,574
+Un visualizador normal es un vídeo o una plantilla. No
+sigue tu canción de verdad. Y la reactividad de audio
+de Hydra es limitada.
+
+3
+00:00:22,124 --> 00:00:32,564
+Hydra Music Recorder une motor, 75 escenas y estudio.
+Todo comparte el mismo estado de audio y la misma
+interpretación del sonido.
+
+4
+00:00:33,114 --> 00:00:44,034
+El motor usa FFT, CQT, wavelets, onsets, tempo y croma
+en un Web Worker. Así el render de Hydra no se queda
+sin frames.
+
+5
+00:00:44,584 --> 00:00:54,256
+Sinestesia usa CQT, onsets y feedback: el bajo mueve
+la escena. Elige entre 75 escenas y 6 presets.
+
+6
+00:00:54,806 --> 00:01:03,422
+El editor te deja aplicar código Hydra, ajustar
+parámetros e importar o exportar el patch. La escena
+es tuya.
+
+7
+00:01:03,972 --> 00:01:14,892
+Activa el micrófono y toca. La entrada en vivo filtra
+el ruido y responde a tu instrumento. Si el audio no
+llega, usa los onsets por clic.
+
+8
+00:01:15,442 --> 00:01:24,538
+Graba el canvas y el audio en un solo WebM, con VP9 y
+Opus. Sin OBS, sin plugins y sin backend.
+
+9
+00:01:25,088 --> 00:01:34,376
+Tu audio no sale de tu equipo: el micrófono se procesa
+en el navegador y las grabaciones se descargan. Sin
+cuentas ni subidas.
+
+10
+00:01:34,926 --> 00:01:44,166
+Pruébalo con tu canción: 75 escenas, 6 presets y
+grabación en el navegador. Sin backend ni registro.

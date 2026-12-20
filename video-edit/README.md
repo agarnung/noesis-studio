@@ -68,3 +68,30 @@ Salida:
 - Las capturas se toman de `docs/screenshots` y `docs/previews`.
 - El tono de sala es ruido marrón a muy bajo volumen.
 - Si cambias el guion, borra `audio/` y vuelve a ejecutar.
+
+## Vídeo promocional
+
+`build_promo.py` monta un corte corto (≈1:40) para YouTube, Reddit, Mastodon
+y LinkedIn. Usa capturas reales del Studio y del canvas en `docs/promo/`,
+narración TTS (`es-MX-JorgeNeural`), zoompan y ffmpeg.
+
+```bash
+cd video-edit
+.venv/bin/python build_promo.py --force
+```
+
+Salida:
+
+- `video-edit/hydra-promo.mp4` (no se versiona por tamaño)
+- `video-edit/hydra-promo.srt`
+- `video-edit/promo-slides.html` (generado)
+- `video-edit/promo/` (audio, capturas y clips intermedios, ignorado)
+
+Las capturas se generan antes con:
+
+```bash
+node tools/capture-promo.js
+```
+
+Ese script guarda en `docs/promo/` las capturas del Studio, los stills del
+canvas y un GIF de Sinestesia. El GIF y los PNG sí se versionan; los MP4 no.
