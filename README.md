@@ -1,6 +1,6 @@
 ## Noesis Studio
 
-A simple framework to customize Hydra visuals and record it along with music. 
+**Hydra Music Recorder** — a simple framework to customize Hydra visuals and record it along with music.
 
 
 ![Noesis Studio](./assets/noesis-studio.png)
