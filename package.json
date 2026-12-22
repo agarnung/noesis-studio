@@ -1,7 +1,7 @@
 {
   "name": "noesis-studio",
   "version": "2.2.0",
-  "description": "Hydra Music Recorder (Noesis Studio): unified audio-reactive Hydra framework with CQT + wavelets, onset detection, scene editor and synced WebM recording.",
+  "description": "Hydra music recorder (Noesis Studio): unified audio-reactive Hydra framework with CQT + wavelets, onset detection, scene editor and synced WebM recording.",
   "scripts": {
     "test": "node --test",
     "test:ui": "node tools/ui-e2e.js",
