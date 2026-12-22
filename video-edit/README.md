@@ -67,12 +67,12 @@ Salida:
 - La duración objetivo es ≈ 20 min; el vídeo final queda en 20:04.
 - Las capturas se toman de `docs/screenshots` y `docs/previews`.
 - El tono de sala es ruido marrón a muy bajo volumen.
-- Si cambias el guion, borra `audio/` y vuelve a ejecutar.
+- Si se cambia el guion, hay que borrar `audio/` y volver a ejecutar.
 
 ## Vídeo promocional
 
 `build_promo.py` monta un corte corto (≈1:40) para YouTube, Reddit, Mastodon
-y LinkedIn. Usa capturas reales del Studio y del canvas en `docs/promo/`,
+y LinkedIn. El montaje usa capturas reales del Studio y del canvas en `docs/promo/`,
 narración TTS (`es-MX-JorgeNeural`), zoompan y ffmpeg.
 
 ```bash
@@ -82,8 +82,8 @@ cd video-edit
 
 Salida:
 
-- `video-edit/hydra-promo.mp4` (no se versiona por tamaño)
-- `video-edit/hydra-promo.srt`
+- `video-edit/noesis-promo.mp4` (no se versiona por tamaño)
+- `video-edit/noesis-promo.srt`
 - `video-edit/promo-slides.html` (generado)
 - `video-edit/promo/` (audio, capturas y clips intermedios, ignorado)
 

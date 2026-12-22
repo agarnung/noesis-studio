@@ -29,9 +29,8 @@ Using  [Hydra](https://hydra.ojack.xyz/) to create audio-reactive visuals and ge
 
 ## Noesis Studio (nuevo motor unificado)
 
-La rama `feat/unified-audio-engine` añade un motor audiorreactivo único y una GUI
-unificada con editor de escenas universal, manteniendo compatibilidad con todas las
-canciones antiguas:
+Noesis Studio añade un motor audiorreactivo único y una GUI unificada con editor de
+escenas universal, manteniendo compatibilidad con todas las canciones antiguas:
 
 - **CQT (Constant-Q Transform)** con bins por octava para resolver graves y notas
   musicales mucho mejor que una FFT lineal.
@@ -83,7 +82,7 @@ canciones antiguas:
 - **Tests UI (modal, fullscreen, persistencia, atajos):** `npm run test:ui` (requiere Chrome).
 - **Regenerar escenas:** `npm run scenes`.
 - **Regenerar previews animadas:** `npm run previews` (requiere `ffmpeg`).
-- **Comprobar reactividad:** `node tools/check-reactivity.js` (reporta escenas que no responden; ahora 75/75). Si el puerto 8126 está ocupado, usa `NOESIS_REACT_PORT=8136 NOESIS_REACT_CDP_PORT=9466`.
+- **Comprobar reactividad:** `node tools/check-reactivity.js` (reporta escenas que no responden; ahora 75/75). Si el puerto 8126 está ocupado, se pueden usar `NOESIS_REACT_PORT=8136 NOESIS_REACT_CDP_PORT=9466`.
 - **Backtest con Last Window:** `npm run backtest` (8 pistas, FFT + CQT, mediana/p95,
   línea base JSON y test de regresión; ver `docs/ENGINE-BACKTEST.md`).
 - **Benchmark de escenas en sincronía:** `npm run benchmark:scenes` (Demucs + Chrome
@@ -92,9 +91,9 @@ canciones antiguas:
 - **Benchmark multipista:** `npm run benchmark:scenes:multi` (3 pistas, 3 presets).
 - **FPS de escenas pesadas:** `npm run fps` (headless, 1280×800; ver
   `docs/PERFORMANCE.md`).
-- **Publicar en GitHub Pages:** el workflow `.github/workflows/pages.yml` monta
-  `_site/` con la landing, `studio.html`, `live.html` y el modo clásico. Activa
-  Pages con **Source: GitHub Actions** y abre
+- **GitHub Pages:** el workflow `.github/workflows/pages.yml` monta `_site/` con la
+  landing, `studio.html`, `live.html` y el modo clásico. Pages debe usar
+  **Source: GitHub Actions**; la URL publicada es
   `https://agarnung.github.io/noesis-studio/`.
 
 ### Escenas
@@ -190,8 +189,8 @@ en pantallas bajas), con sliders cuadrados más grandes y placeholders cuando no
 El vídeo explicativo extenso (29 slides, narración TTS, capturas y ffmpeg) y el
 corte promocional (≈1:40, capturas reales del Studio y GIF) se generan con
 [`video-edit/`](./video-edit/README.md). Los renders (`noesis-demo.mp4` y
-`hydra-promo.mp4`) no se versionan por tamaño: publícalos en YouTube o en un
-Release y enlázalos desde la ficha del proyecto.
+`noesis-promo.mp4`) no se versionan por tamaño; pueden publicarse en YouTube o en un
+Release y enlazarse desde la ficha del proyecto.
 
 La documentación técnica está en [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md),
 la auditoría de bugs/correcciones en [`docs/AUDIT.md`](./docs/AUDIT.md), la
@@ -205,9 +204,9 @@ The project is **two-fold** (modo clásico, sigue disponible):
 2. **Offline Recording**: Bash scripts to launch a local server and facilitate recording or live sessions (`start.sh`, `scripts/serve.sh`).
 
 > **Nota:** el botón **Record** de `index.html` captura solo el canvas (vídeo WebM sin
-> audio). Para grabar audio + vídeo sincronizados usa **Noesis Studio**
-> (`studio.html`), que añade la pista de audio del motor al WebM. Si ya tienes un
-> vídeo y un audio separados, puedes unirlos con
+> audio). Para grabar audio + vídeo sincronizados se usa **Noesis Studio**
+> (`studio.html`), que añade la pista de audio del motor al WebM. Los vídeos y
+> audios separados se pueden unir con
 > `scripts/merge_audio_video.sh video.webm audio.wav salida.mkv` y reescalar con
 > `scripts/video_to_HD.sh entrada.webm salida_1080p.mkv`.
 
