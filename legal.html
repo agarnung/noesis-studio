@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Legal y términos de uso — Noesis Studio</title>
-  <meta name="description" content="Licencias, privacidad y términos de uso de Noesis Studio." />
+  <title data-i18n="legal.meta.title">Legal y términos de uso — Noesis Studio</title>
+  <meta name="description" data-i18n-content="legal.meta.description" content="Licencias, privacidad y términos de uso de Noesis Studio." />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <style>
     :root {
@@ -40,7 +40,8 @@
       letter-spacing: .04em;
     }
     .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
-    header a { margin-left: auto; color: var(--muted); font-weight: 600; font-size: 13px; }
+    header .lang-switch { margin-left: auto; }
+    header a { margin-left: 12px; color: var(--muted); font-weight: 600; font-size: 13px; }
     main { padding: 36px 0 56px; }
     .eyebrow { color: var(--accent); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
     h1 { margin: 10px 0 8px; font-size: clamp(30px, 4vw, 44px); line-height: 1.08; letter-spacing: -.03em; }
@@ -88,21 +89,22 @@
   <div class="wrap">
     <header>
       <span class="dot"></span> NOESIS STUDIO
-      <a href="./studio.html">Abrir Studio</a>
+      <div data-lang-switch></div>
+      <a href="./studio.html" data-i18n="legal.open">Abrir Studio</a>
     </header>
 
     <main>
-      <div class="eyebrow">Legal</div>
-      <h1>Licencias, privacidad y términos de uso</h1>
-      <p class="lead">
+      <div class="eyebrow" data-i18n="legal.eyebrow">Legal</div>
+      <h1 data-i18n="legal.h1">Licencias, privacidad y términos de uso</h1>
+      <p class="lead" data-i18n="legal.lead">
         Resumen claro de qué puedes hacer, qué licencias se aplican y qué
         responsabilidad tienes al usar Noesis Studio. No es asesoramiento
         legal.
       </p>
 
       <section>
-        <h2>1. Titular y contacto</h2>
-        <p>
+        <h2 data-i18n="legal.s1.title">1. Titular y contacto</h2>
+        <p data-i18n-html="legal.s1.body">
           Noesis Studio lo mantiene Alejandro Garnung
           Menéndez (agarnung). Contacto:
           <a href="https://github.com/agarnung/noesis-studio/issues">GitHub Issues</a>.
@@ -110,8 +112,8 @@
       </section>
 
       <section>
-        <h2>2. Licencias</h2>
-        <ul>
+        <h2 data-i18n="legal.s2.title">2. Licencias</h2>
+        <ul data-i18n-html="legal.s2.body">
           <li>
             <strong>El código de este repositorio</strong> se distribuye bajo
             <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>,
@@ -137,8 +139,8 @@
       </section>
 
       <section>
-        <h2>3. Tu audio y tus grabaciones</h2>
-        <ul>
+        <h2 data-i18n="legal.s3.title">3. Tu audio y tus grabaciones</h2>
+        <ul data-i18n-html="legal.s3.body">
           <li>El repositorio <strong>no incluye audio</strong>. Cargas tu propio archivo o usas el micrófono.</li>
           <li>No se sube audio a ningún servidor: el análisis y la grabación ocurren en tu navegador.</li>
           <li>Eres responsable de tener los derechos del audio que cargas y de lo que grabas.</li>
@@ -148,8 +150,8 @@
       </section>
 
       <section>
-        <h2>4. Privacidad y datos</h2>
-        <ul>
+        <h2 data-i18n="legal.s4.title">4. Privacidad y datos</h2>
+        <ul data-i18n-html="legal.s4.body">
           <li>No hay backend, ni cuentas, ni base de datos de usuarios.</li>
           <li>El micrófono se procesa localmente en el navegador; no se envía a ningún servidor.</li>
           <li>La app carga Hydra desde <code>unpkg.com</code>, así que ese CDN recibe una petición HTTP normal.</li>
@@ -159,8 +161,8 @@
       </section>
 
       <section>
-        <h2>5. Uso aceptable</h2>
-        <ul>
+        <h2 data-i18n="legal.s5.title">5. Uso aceptable</h2>
+        <ul data-i18n-html="legal.s5.body">
           <li>No uses la app para contenido ilegal, abusivo, difamatorio o que infrinja derechos.</li>
           <li>No presentes este proyecto como el proyecto oficial de Hydra: di “hecho con Hydra”.</li>
           <li>No vendas visuales derivados de patches de terceros sin cumplir su licencia.</li>
@@ -170,8 +172,8 @@
       </section>
 
       <section>
-        <h2>6. Sin garantía</h2>
-        <p>
+        <h2 data-i18n="legal.s6.title">6. Sin garantía</h2>
+        <p data-i18n="legal.s6.body">
           El software es experimental y se ofrece “tal cual”, sin garantía de
           ningún tipo. Puede fallar, cambiar o perder datos. Úsalo bajo tu propio
           riesgo y guarda copias de tus grabaciones. En la medida permitida por la
@@ -180,8 +182,8 @@
       </section>
 
       <section>
-        <h2>7. Marcas y atribución</h2>
-        <p>
+        <h2 data-i18n="legal.s7.title">7. Marcas y atribución</h2>
+        <p data-i18n="legal.s7.body">
           Hydra es un proyecto de Olivia Jack. Noesis Studio es un proyecto
           independiente hecho con Hydra. Si publicas visuales o vídeos, atribuye:
           “Noesis Studio de Alejandro Garnung, hecho con Hydra de Olivia
@@ -190,8 +192,8 @@
       </section>
 
       <section>
-        <h2>8. Cambios</h2>
-        <p>
+        <h2 data-i18n="legal.s8.title">8. Cambios</h2>
+        <p data-i18n="legal.s8.body">
           Esta página puede cambiar cuando cambie el proyecto. La versión vigente es
           la publicada en este repositorio. Si no estás de acuerdo con estos
           términos, no uses la app.
@@ -199,8 +201,8 @@
       </section>
 
       <section>
-        <h2>9. Enlaces</h2>
-        <ul>
+        <h2 data-i18n="legal.s9.title">9. Enlaces</h2>
+        <ul data-i18n-html="legal.s9.body">
           <li><a href="https://github.com/agarnung/noesis-studio">Repositorio y licencia</a></li>
           <li><a href="https://github.com/agarnung/noesis-studio/issues">Contacto</a></li>
           <li><a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a></li>
@@ -209,7 +211,7 @@
         </ul>
       </section>
 
-      <div class="note">
+      <div class="note" data-i18n="legal.note">
         Última actualización: 2026-12-20. Este texto es un resumen informativo,
         no un contrato ni asesoramiento legal. Para un uso comercial o una
         distribución modificada, revisa las licencias con detalle.
@@ -217,11 +219,12 @@
     </main>
 
     <footer>
-      <a href="./studio.html">Studio</a> ·
-      <a href="./index.html">Modo clásico</a> ·
-      <a href="https://github.com/agarnung/noesis-studio">GitHub</a> ·
-      <a href="https://www.buymeacoffee.com/agarnung">Apoya</a>
+      <a href="./studio.html" data-i18n="legal.footer.studio">Studio</a> ·
+      <a href="./index.html" data-i18n="legal.footer.legacy">Modo clásico</a> ·
+      <a href="https://github.com/agarnung/noesis-studio" data-i18n="legal.footer.github">GitHub</a> ·
+      <a href="https://www.buymeacoffee.com/agarnung" data-i18n="legal.footer.support">Apóyame</a>
     </footer>
   </div>
+  <script src="./i18n.js"></script>
 </body>
 </html>

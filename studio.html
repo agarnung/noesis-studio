@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Noesis Studio — audio-reactive Hydra visuals</title>
+  <title data-i18n="studio.title">Noesis Studio — visuales Hydra audiorreactivos</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <style>
     :root {
@@ -937,91 +937,92 @@
     <div id="brand">
       <span class="dot"></span>
       NOESIS STUDIO
-      <small>audio-reactive hydra studio · v2.2</small>
+      <small data-i18n="studio.brandSub">audio-reactive hydra studio · v2.2</small>
     </div>
     <div id="top-status">
-      <button type="button" id="fullscreen-btn" class="pill" title="Pantalla completa (F)" aria-pressed="false">
+      <button type="button" id="fullscreen-btn" class="pill" title="Pantalla completa (F)" data-i18n-title="studio.fullscreen" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
           <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
-        Pantalla
+        <span data-i18n="studio.fullscreenShort">Pantalla</span>
       </button>
-      <button type="button" id="about-btn" class="pill" title="Licencia, autoría y enlaces del proyecto">
+      <button type="button" id="about-btn" class="pill" title="Licencia, autoría y enlaces del proyecto" data-i18n-title="studio.aboutTitle">
         <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
           <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
           <path d="M12 10.5v6M12 7.2v.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
         </svg>
-        Acerca
+        <span data-i18n="studio.about">Acerca</span>
       </button>
-      <a id="bmc-btn" class="pill" href="https://www.buymeacoffee.com/agarnung" target="_blank" rel="noopener noreferrer" title="Invítame a un café (Buy Me a Coffee)">
+      <a id="bmc-btn" class="pill" href="https://www.buymeacoffee.com/agarnung" target="_blank" rel="noopener noreferrer" title="Invítame a un café (Buy Me a Coffee)" data-i18n-title="studio.bmcTitle">
         <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
           <path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
           <path d="M17 9h2.5a2.5 2.5 0 0 1 0 5H17M4 21h13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
         </svg>
         BMC
       </a>
-      <span class="pill" id="pill-audio" title="Estado del motor de audio"><span class="led"></span><span id="audio-state">sin audio</span></span>
-      <span class="pill" id="pill-live" title="Entrada en vivo (micrófono o tarjeta)"><span class="led"></span><span>live</span></span>
-      <span class="pill" id="pill-rec" title="Grabación de audio + vídeo"><span class="led"></span><span>rec</span></span>
+      <span class="pill" id="pill-audio" title="Estado del motor de audio" data-i18n-title="studio.audioStatusTitle"><span class="led"></span><span id="audio-state" data-i18n="studio.audio.none">sin audio</span></span>
+      <span class="pill" id="pill-live" title="Entrada en vivo (micrófono o tarjeta)" data-i18n-title="studio.liveTitle"><span class="led"></span><span>live</span></span>
+      <span class="pill" id="pill-rec" title="Grabación de audio + vídeo" data-i18n-title="studio.recTitle"><span class="led"></span><span>rec</span></span>
       <span id="fps-label">-- fps</span>
+      <div data-lang-switch></div>
     </div>
   </header>
 
   <aside id="scenes">
     <div class="panel-head">
       <div class="panel-head-row">
-        <div class="panel-title">Escenas</div>
-        <button type="button" id="scene-fold-btn" title="Replegar / desplegar todas las carpetas" aria-label="Replegar o desplegar todas las carpetas" aria-pressed="false">
+        <div class="panel-title" data-i18n="studio.scenes">Escenas</div>
+        <button type="button" id="scene-fold-btn" title="Replegar / desplegar todas las carpetas" data-i18n-title="studio.foldTitle" aria-label="Replegar o desplegar todas las carpetas" data-i18n-aria-label="studio.foldAria" aria-pressed="false">
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
             <path d="M4 6l4-4 4 4M4 10l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
       </div>
-      <input id="scene-search" type="search" placeholder="Buscar escena…" title="Filtra por título, carpeta, id o etiqueta" />
+      <input id="scene-search" type="search" placeholder="Buscar escena…" data-i18n-placeholder="studio.searchPlaceholder" title="Filtra por título, carpeta, id o etiqueta" data-i18n-title="studio.searchTitle" />
     </div>
     <ul id="scene-list"></ul>
     <div class="sidebar-actions">
-      <button type="button" id="scene-import-btn" title="Importa una escena JSON exportada">Importar JSON</button>
-      <input id="scene-import" type="file" accept="application/json,.json" hidden title="Archivo JSON de escena" />
+      <button type="button" id="scene-import-btn" title="Importa una escena JSON exportada" data-i18n-title="studio.importJsonTitle" data-i18n="studio.importJson">Importar JSON</button>
+      <input id="scene-import" type="file" accept="application/json,.json" hidden title="Archivo JSON de escena" data-i18n-title="studio.sceneFileTitle" />
     </div>
   </aside>
 
   <main id="stage">
     <canvas id="hydra-canvas"></canvas>
-    <div id="stage-hint">
+    <div id="stage-hint" data-i18n-html="studio.hint">
       <kbd>R</kbd> ocultar UI · <kbd>F</kbd> pantalla completa · <kbd>Espacio</kbd> play/pausa · <kbd>O</kbd> onsets · <kbd>Ctrl</kbd>+<kbd>S</kbd> guardar · <kbd>P</kbd> PNG
     </div>
     <div id="stage-overlay">
-      <span class="badge" id="badge-scene" title="Escena activa">sin escena</span>
-      <span class="badge" id="badge-audio" title="Estado del audio">sin audio</span>
-      <span class="badge" id="badge-fps" title="Fotogramas por segundo del render">-- fps</span>
+      <span class="badge" id="badge-scene" title="Escena activa" data-i18n-title="studio.scene" data-i18n="studio.noScene">sin escena</span>
+      <span class="badge" id="badge-audio" title="Estado del audio" data-i18n-title="studio.audioStatusTitle" data-i18n="studio.noAudio">sin audio</span>
+      <span class="badge" id="badge-fps" title="Fotogramas por segundo del render" data-i18n-title="studio.fpsTitle">-- fps</span>
     </div>
   </main>
 
   <aside id="inspector">
     <div id="tabs">
-      <button type="button" class="tab active" data-tab="tab-audio" title="Entrada, motor, suavizado y espectro">Audio</button>
-      <button type="button" class="tab" data-tab="tab-visual" title="Código Hydra y parámetros de la escena">Visual</button>
-      <button type="button" class="tab" data-tab="tab-scene" title="Título, audio y exportación de la escena">Escena</button>
-      <button type="button" class="tab" data-tab="tab-hud" title="Medidores de bandas, onset, pitch y croma">HUD</button>
+      <button type="button" class="tab active" data-tab="tab-audio" title="Entrada, motor, suavizado y espectro" data-i18n-title="studio.tab.audioTitle" data-i18n="studio.tab.audio">Audio</button>
+      <button type="button" class="tab" data-tab="tab-visual" title="Código Hydra y parámetros de la escena" data-i18n-title="studio.tab.visualTitle" data-i18n="studio.tab.visual">Visual</button>
+      <button type="button" class="tab" data-tab="tab-scene" title="Título, audio y exportación de la escena" data-i18n-title="studio.tab.sceneTitle" data-i18n="studio.tab.scene">Escena</button>
+      <button type="button" class="tab" data-tab="tab-hud" title="Medidores de bandas, onset, pitch y croma" data-i18n-title="studio.tab.hudTitle" data-i18n="studio.tab.hud">HUD</button>
     </div>
 
     <section class="tab-panel active" id="tab-audio">
       <div class="group">
-        <div class="group-title">Entrada</div>
+        <div class="group-title" data-i18n="studio.input">Entrada</div>
         <div class="row">
-          <label class="file-label" for="audio-file" title="Carga un archivo de audio local para analizarlo">Cargar audio</label>
-          <input id="audio-file" type="file" accept="audio/*" title="Archivo de audio local" />
-          <button type="button" id="live-btn" title="Captura micrófono con supresión de ruido y compresor">Micrófono / live</button>
+          <label class="file-label" for="audio-file" title="Carga un archivo de audio local para analizarlo" data-i18n-title="studio.loadAudioTitle" data-i18n="studio.loadAudio">Cargar audio</label>
+          <input id="audio-file" type="file" accept="audio/*" title="Archivo de audio local" data-i18n-title="studio.audioFileTitle" />
+          <button type="button" id="live-btn" title="Captura micrófono con supresión de ruido y compresor" data-i18n-title="studio.micLiveTitle" data-i18n="studio.micLive">Micrófono / live</button>
         </div>
         <div class="control">
-          <label for="audio-url">URL de audio</label>
+          <label for="audio-url" data-i18n="studio.audioUrl">URL de audio</label>
           <output></output>
-          <input id="audio-url" type="text" placeholder="https://… o ./cancion.wav" title="URL de audio remoto o ruta local; pulsa Enter para aplicar" />
+          <input id="audio-url" type="text" placeholder="https://… o ./cancion.wav" data-i18n-placeholder="studio.audioUrlPlaceholder" title="URL de audio remoto o ruta local; pulsa Enter para aplicar" data-i18n-title="studio.audioUrlTitle" />
         </div>
       </div>
       <div class="group">
-        <div class="group-title">Onsets</div>
+        <div class="group-title" data-i18n="studio.onsets">Onsets</div>
         <label class="onset-toggle" for="onset-click">
           <span class="onset-copy">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -1029,84 +1030,84 @@
               <path d="M12.5 12.5l2.8 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
             </svg>
             <span>
-              <strong>Onsets por clic</strong>
-              <small id="onset-state">Audio</small>
+              <strong data-i18n="studio.onsetClick">Onsets por clic</strong>
+              <small id="onset-state" data-i18n="studio.onsetAudio">Audio</small>
             </span>
           </span>
-          <input id="onset-click" type="checkbox" aria-label="Usar el clic izquierdo como único origen de onsets">
+          <input id="onset-click" type="checkbox" aria-label="Usar el clic izquierdo como único origen de onsets" data-i18n-aria-label="studio.onsetAria">
           <span class="onset-switch" aria-hidden="true"></span>
         </label>
-        <p class="onset-hint" id="onset-hint">Desactivado: la escena responde al audio. Activado: el clic izquierdo genera un impulso que sustituye a las bandas y onsets del audio. El audio sigue sonando.</p>
+        <p class="onset-hint" id="onset-hint" data-i18n="studio.onsetHintOff">Desactivado: la escena responde al audio. Activado: el clic izquierdo genera un impulso que sustituye a las bandas y onsets del audio. El audio sigue sonando.</p>
       </div>
       <div class="group" id="engine-controls">
-        <div class="group-title">Motor</div>
+        <div class="group-title" data-i18n="studio.engine">Motor</div>
         <div class="preset-row" id="preset-row"></div>
       </div>
       <div class="group" id="perf-controls">
-        <div class="group-title">Rendimiento</div>
+        <div class="group-title" data-i18n="studio.performance">Rendimiento</div>
       </div>
       <div class="group">
-        <div class="group-title" title="Espectro CQT y forma de onda en tiempo real">Espectro CQT + onda</div>
+        <div class="group-title" title="Espectro CQT y forma de onda en tiempo real" data-i18n-title="studio.cqtSpectrumTitle" data-i18n="studio.cqtSpectrum">Espectro CQT + onda</div>
         <div class="canvases">
-          <canvas id="spectrum-canvas" width="640" height="240" title="Espectro CQT (frecuencia logarítmica)"></canvas>
-          <canvas id="wave-canvas" width="640" height="240" title="Forma de onda en el dominio del tiempo"></canvas>
+          <canvas id="spectrum-canvas" width="640" height="240" title="Espectro CQT (frecuencia logarítmica)" data-i18n-title="studio.cqtCanvasTitle"></canvas>
+          <canvas id="wave-canvas" width="640" height="240" title="Forma de onda en el dominio del tiempo" data-i18n-title="studio.waveCanvasTitle"></canvas>
         </div>
       </div>
     </section>
 
     <section class="tab-panel" id="tab-visual">
       <div class="group">
-        <div class="group-title">Código del patch</div>
+        <div class="group-title" data-i18n="studio.patchCode">Código del patch</div>
         <div class="row">
-          <button type="button" class="primary" id="apply-code" title="Evalúa el código Hydra actual (Ctrl+Enter)">Aplicar (Ctrl+Enter)</button>
-          <button type="button" id="reload-scene" title="Vuelve a cargar el código guardado de la escena">Recargar</button>
-          <button type="button" id="export-code" title="Descarga el código Hydra actual como archivo .js">Exportar patch</button>
-          <button type="button" id="import-patch" title="Carga un archivo .js en el editor y lo aplica">Importar patch</button>
-          <input id="patch-import" type="file" accept=".js,text/javascript" hidden title="Archivo de patch Hydra (.js)" />
+          <button type="button" class="primary" id="apply-code" title="Evalúa el código Hydra actual (Ctrl+Enter)" data-i18n-title="studio.applyTitle" data-i18n="studio.apply">Aplicar (Ctrl+Enter)</button>
+          <button type="button" id="reload-scene" title="Vuelve a cargar el código guardado de la escena" data-i18n-title="studio.reloadTitle" data-i18n="studio.reload">Recargar</button>
+          <button type="button" id="export-code" title="Descarga el código Hydra actual como archivo .js" data-i18n-title="studio.exportPatchTitle" data-i18n="studio.exportPatch">Exportar patch</button>
+          <button type="button" id="import-patch" title="Carga un archivo .js en el editor y lo aplica" data-i18n-title="studio.importPatchTitle" data-i18n="studio.importPatch">Importar patch</button>
+          <input id="patch-import" type="file" accept=".js,text/javascript" hidden title="Archivo de patch Hydra (.js)" data-i18n-title="studio.patchFileTitle" />
         </div>
-        <div class="code-status" id="code-status">Listo.</div>
-        <textarea id="code-editor" spellcheck="false" placeholder="// Selecciona una escena o escribe un patch de Hydra…"></textarea>
+        <div class="code-status" id="code-status" data-i18n="studio.codeReady">Listo.</div>
+        <textarea id="code-editor" spellcheck="false" placeholder="// Selecciona una escena o escribe un patch de Hydra…" data-i18n-placeholder="studio.codePlaceholder"></textarea>
       </div>
       <div class="group" id="scene-params">
-        <div class="group-title">Parámetros de escena</div>
+        <div class="group-title" data-i18n="studio.sceneParams">Parámetros de escena</div>
         <div id="params-container" class="params"></div>
       </div>
     </section>
 
     <section class="tab-panel" id="tab-scene">
       <div class="group">
-        <div class="group-title">Escena</div>
+        <div class="group-title" data-i18n="studio.scene">Escena</div>
         <div class="row">
-          <button type="button" id="save-scene" title="Descarga la escena actual como JSON (Ctrl+S)">Descargar escena</button>
+          <button type="button" id="save-scene" title="Descarga la escena actual como JSON (Ctrl+S)" data-i18n-title="studio.saveSceneTitle" data-i18n="studio.saveScene">Descargar escena</button>
         </div>
         <div class="control">
-          <label for="scene-title">Título</label>
+          <label for="scene-title" data-i18n="studio.titleLabel">Título</label>
           <output></output>
-          <input id="scene-title" type="text" title="Título visible en la lista de escenas" />
+          <input id="scene-title" type="text" title="Título visible en la lista de escenas" data-i18n-title="studio.titleInputTitle" />
         </div>
         <div class="control">
-          <label for="scene-audio">Audio de la escena</label>
+          <label for="scene-audio" data-i18n="studio.sceneAudio">Audio de la escena</label>
           <output></output>
-          <input id="scene-audio" type="text" placeholder="cancion.wav" title="Audio asociado a esta escena" />
+          <input id="scene-audio" type="text" placeholder="cancion.wav" data-i18n-placeholder="studio.sceneAudioPlaceholder" title="Audio asociado a esta escena" data-i18n-title="studio.sceneAudioTitle" />
         </div>
         <div class="control">
-          <label for="scene-tags">Tags</label>
+          <label for="scene-tags" data-i18n="studio.tags">Tags</label>
           <output></output>
-          <input id="scene-tags" type="text" placeholder="bass, feedback, ambient" />
+          <input id="scene-tags" type="text" placeholder="bass, feedback, ambient" data-i18n-placeholder="studio.tagsPlaceholder" />
         </div>
-        <div class="code-status" id="scene-status">Selecciona una escena.</div>
+        <div class="code-status" id="scene-status" data-i18n="studio.sceneStatus">Selecciona una escena.</div>
       </div>
     </section>
 
     <section class="tab-panel" id="tab-hud">
       <div class="group">
-        <div class="group-title">Señales</div>
+        <div class="group-title" data-i18n="studio.signals">Señales</div>
         <div class="meters" id="meters"></div>
       </div>
       <div class="group">
-        <div class="group-title">Croma / tonalidad</div>
+        <div class="group-title" data-i18n="studio.chromaKey">Croma / tonalidad</div>
         <canvas id="chroma-canvas" width="640" height="160"></canvas>
-        <div class="group-title">Diagnóstico</div>
+        <div class="group-title" data-i18n="studio.diagnostics">Diagnóstico</div>
         <div class="meters" id="diagnostics"></div>
       </div>
     </section>
@@ -1114,45 +1115,45 @@
 
   <footer id="transport">
     <div class="transport-main">
-      <button type="button" id="play-btn" title="Play / Pause (Espacio)">▶</button>
-      <span id="time-label" title="Tiempo actual / duración">0:00 / 0:00</span>
+      <button type="button" id="play-btn" title="Play / Pause (Espacio)" data-i18n-title="studio.playTitle">▶</button>
+      <span id="time-label" title="Tiempo actual / duración" data-i18n-title="studio.timeTitle">0:00 / 0:00</span>
       <input id="seek" type="range" min="0" max="1000" value="0" />
-      <input id="volume" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volumen de reproducción" title="Volumen de reproducción" />
+      <input id="volume" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volumen de reproducción" data-i18n-aria-label="studio.volumeAria" title="Volumen de reproducción" data-i18n-title="studio.volumeTitle" />
     </div>
     <span class="sep"></span>
-    <button type="button" id="snapshot-btn" title="Descargar fotograma (P)">PNG</button>
-    <button type="button" id="record-btn" class="danger">Grabar</button>
-    <span id="record-state" class="badge" style="background:transparent;border:0;color:var(--muted)">listo</span>
+    <button type="button" id="snapshot-btn" title="Descargar fotograma (P)" data-i18n-title="studio.snapshotTitle">PNG</button>
+    <button type="button" id="record-btn" class="danger" data-i18n="studio.record">Grabar</button>
+    <span id="record-state" class="badge" style="background:transparent;border:0;color:var(--muted)" data-i18n="studio.recordState">listo</span>
   </footer>
 
   <div id="about-modal" class="modal" hidden aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="about-title">
       <div class="modal-head">
         <div>
-          <div class="eyebrow">ACERCA DE</div>
+          <div class="eyebrow" data-i18n="studio.about.eyebrow">ACERCA DE</div>
           <h2 id="about-title">Noesis Studio</h2>
-          <p class="modal-sub">Noesis Studio · v2.2</p>
+          <p class="modal-sub" data-i18n="studio.about.subtitle">Noesis Studio · v2.2</p>
         </div>
-        <button type="button" id="about-close" class="modal-close" aria-label="Cerrar">×</button>
+        <button type="button" id="about-close" class="modal-close" aria-label="Cerrar" data-i18n-aria-label="common.close">×</button>
       </div>
       <div class="about-body">
-        <p>Motor audiorreactivo unificado con FFT, CQT, wavelets, detección de onsets, tempo, croma y tonalidad. Incluye 75 escenas Hydra, editor en vivo, grabación sincronizada de audio y vídeo, y un benchmark con stems de Demucs.</p>
+        <p data-i18n="studio.about.description">Motor audiorreactivo unificado con FFT, CQT, wavelets, detección de onsets, tempo, croma y tonalidad. Incluye 75 escenas Hydra, editor en vivo, grabación sincronizada de audio y vídeo, y un benchmark con stems de Demucs.</p>
         <dl class="about-meta">
-          <div><dt>Autor</dt><dd>Alejandro Garnung Menéndez <span>(agarnung)</span></dd></div>
-          <div><dt>Licencia</dt><dd><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GPL-3.0</a></dd></div>
-          <div><dt>Versión</dt><dd>2.2</dd></div>
-          <div><dt>Terceros</dt><dd><a href="https://github.com/hydra-synth/hydra-synth" target="_blank" rel="noopener noreferrer">Hydra</a> (AGPL-3.0); patches con sus licencias originales, p. ej. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a></dd></div>
+          <div><dt data-i18n="studio.about.author">Autor</dt><dd>Alejandro Garnung Menéndez <span>(agarnung)</span></dd></div>
+          <div><dt data-i18n="studio.about.license">Licencia</dt><dd><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GPL-3.0</a></dd></div>
+          <div><dt data-i18n="studio.about.version">Versión</dt><dd>2.2</dd></div>
+          <div><dt data-i18n="studio.about.thirdParties">Terceros</dt><dd data-i18n-html="studio.about.thirdPartiesValue"><a href="https://github.com/hydra-synth/hydra-synth" target="_blank" rel="noopener noreferrer">Hydra</a> (AGPL-3.0); patches con sus licencias originales, p. ej. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a></dd></div>
         </dl>
         <div class="about-links">
-          <a href="https://github.com/agarnung/noesis-studio" target="_blank" rel="noopener noreferrer">Repositorio GitHub</a>
-          <a href="https://www.buymeacoffee.com/agarnung" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
-          <a href="https://hydra.ojack.xyz/" target="_blank" rel="noopener noreferrer">Hydra</a>
-          <a href="https://agarnung.github.io/blog/hydra" target="_blank" rel="noopener noreferrer">Web del proyecto</a>
-          <a href="https://www.youtube.com/@agarnungm" target="_blank" rel="noopener noreferrer">YouTube</a>
-          <a href="https://github.com/agarnung" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="./legal.html" target="_blank" rel="noopener noreferrer">Legal y términos</a>
+          <a href="https://github.com/agarnung/noesis-studio" target="_blank" rel="noopener noreferrer" data-i18n="studio.about.repo">Repositorio GitHub</a>
+          <a href="https://www.buymeacoffee.com/agarnung" target="_blank" rel="noopener noreferrer" data-i18n="studio.about.support">Buy Me a Coffee</a>
+          <a href="https://hydra.ojack.xyz/" target="_blank" rel="noopener noreferrer" data-i18n="studio.about.hydra">Hydra</a>
+          <a href="https://agarnung.github.io/blog/hydra" target="_blank" rel="noopener noreferrer" data-i18n="studio.about.website">Web del proyecto</a>
+          <a href="https://www.youtube.com/@agarnungm" target="_blank" rel="noopener noreferrer" data-i18n="studio.about.youtube">YouTube</a>
+          <a href="https://github.com/agarnung" target="_blank" rel="noopener noreferrer" data-i18n="studio.about.github">GitHub</a>
+          <a href="./legal.html" target="_blank" rel="noopener noreferrer" data-i18n="studio.about.legal">Legal y términos</a>
         </div>
-        <p class="about-note"><b>Descargo de responsabilidad:</b> software experimental, sin garantía. El audio, las imágenes y las grabaciones son responsabilidad de quien los usa. No se distribuye audio de terceros; los stems de Demucs se generan localmente. Las licencias de los patches de terceros se conservan en sus cabeceras.</p>
+        <p class="about-note" data-i18n-html="studio.about.disclaimer"><b>Descargo de responsabilidad:</b> software experimental, sin garantía. El audio, las imágenes y las grabaciones son responsabilidad de quien los usa. No se distribuye audio de terceros; los stems de Demucs se generan localmente. Las licencias de los patches de terceros se conservan en sus cabeceras.</p>
       </div>
     </div>
   </div>
@@ -1171,6 +1172,7 @@
   <script src="./src/audio/engine.js?v=2.2"></script>
   <script src="./src/compat/legacy.js?v=2.2"></script>
   <script src="./src/scene/runtime.js?v=2.2"></script>
+  <script src="./i18n.js"></script>
   <script src="./src/ui/studio.js?v=2.2"></script>
 </body>
 </html>

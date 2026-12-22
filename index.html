@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Noesis Studio — modo clásico</title>
+  <title data-i18n="legacy.title">Noesis Studio — modo clásico</title>
   <link rel="icon" href="./favicon.svg" type="image/x-icon">  
   <style>
     body, html { 
@@ -97,7 +97,8 @@
 
 <div id="audio-container">
   <audio id="main-audio" controls></audio>
-  <button id="record-btn">Record</button>
+  <button id="record-btn" data-i18n="legacy.record">Grabar</button>
+  <div data-lang-switch></div>
 </div>
 
 <canvas id="hydra-canvas"></canvas>
@@ -107,11 +108,19 @@
 <script src="./audio-config.js"></script>
 <script src="https://unpkg.com/hydra-synth@1.4.0"></script>
 <script src="./hydra-shared.js"></script>
+<script src="./i18n.js"></script>
 <script src="./hydra.js"></script>
 <script>
 // ===================== GRABACIÓN DE VIDEO =====================
 // Referencia al canvas (hidra en hydra-shared + hydra.js)
 const recordBtn = document.getElementById("record-btn");
+const t = (key, vars, fallback) => {
+  if (typeof vars === "string") { fallback = vars; vars = null; }
+  return window.NoesisI18n ? NoesisI18n.t(key, vars, fallback) : fallback;
+};
+document.addEventListener("noesis:langchange", () => {
+  recordBtn.textContent = isRecording ? t("legacy.recording", "Recording") : t("legacy.record", "Record");
+});
 const canvasElement = document.getElementById("hydra-canvas");
 let mediaRecorder = null;
 let recordedChunks = [];
@@ -214,7 +223,7 @@ async function startRecording() {
       console.error('Error en MediaRecorder:', event.error);
       if (isRecording) {
         stopRecording();
-        alert('❌ Error durante la grabación: ' + (event.error?.message || 'Error desconocido'));
+        alert(t("legacy.error.during", { message: event.error?.message || t("legacy.error.unknown", null, "Error desconocido") }, "❌ Error durante la grabación: " + (event.error?.message || "Error desconocido")));
       }
     };
     
@@ -241,8 +250,8 @@ async function startRecording() {
       
       // Verificar que el blob tenga tamaño correcto
       if (blob.size === 0) {
-        console.error('❌ Error: El blob está vacío');
-        alert('❌ Error: El video grabado está vacío. Intenta grabar de nuevo.');
+        console.error(t("legacy.error.empty", null, "❌ Error: El video grabado está vacío. Intenta grabar de nuevo."));
+        alert(t("legacy.error.empty", null, "❌ Error: El video grabado está vacío. Intenta grabar de nuevo."));
         return;
       }
       
@@ -267,7 +276,7 @@ async function startRecording() {
     // Timeslice más grande reduce la carga del sistema
     mediaRecorder.start(1000); // Capturar chunks cada 1 segundo (reduce carga) 
     isRecording = true;
-    recordBtn.textContent = "Recording";
+    recordBtn.textContent = t("legacy.recording", "Recording");
     recordBtn.classList.add("recording");
     
     console.log('🎬 Grabación iniciada:', {
@@ -279,8 +288,8 @@ async function startRecording() {
     });
     
   } catch (error) {
-    console.error('❌ Error al iniciar grabación:', error);
-    alert('❌ Error al iniciar grabación: ' + error.message);
+    console.error(t("legacy.error.start", null, "❌ Error al iniciar grabación:"), error);
+    alert(t("legacy.error.startMessage", { message: error.message }, "❌ Error al iniciar grabación: " + error.message));
   }
 }
 
@@ -289,7 +298,7 @@ function stopRecording() {
   if (mediaRecorder && isRecording) {
     mediaRecorder.stop();
     isRecording = false;
-    recordBtn.textContent = "Record";
+    recordBtn.textContent = t("legacy.record", "Record");
     recordBtn.classList.remove("recording");
     
     // Restaurar elementos ocultos
@@ -311,7 +320,7 @@ function cancelRecording() {
   if (mediaRecorder && isRecording) {
     mediaRecorder.stop(); // Esto guardará lo grabado hasta ahora
     isRecording = false;
-    recordBtn.textContent = "Record";
+    recordBtn.textContent = t("legacy.record", "Record");
     recordBtn.classList.remove("recording");
     
     // Restaurar elementos ocultos

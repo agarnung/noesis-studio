@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Noesis Studio — visuales audiorreactivos en el navegador</title>
-  <meta name="description" content="Hydra music recorder (Noesis Studio): estudio estático para convertir tu música en visuales Hydra reactivos: CQT, wavelets, onsets, tempo y tonalidad. 75 escenas, 6 presets, modo micrófono y grabación audio + vídeo en WebM." />
+  <title data-i18n="landing.title">Noesis Studio — visuales audiorreactivos en el navegador</title>
+  <meta name="description" data-i18n-content="landing.description" content="Hydra music recorder (Noesis Studio): estudio estático para convertir tu música en visuales Hydra reactivos: CQT, wavelets, onsets, tempo y tonalidad. 75 escenas, 6 presets, modo micrófono y grabación audio + vídeo en WebM." />
   <link rel="canonical" href="https://agarnung.github.io/noesis-studio/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://agarnung.github.io/noesis-studio/" />
-  <meta property="og:title" content="Noesis Studio — visuales audiorreactivos en el navegador" />
-  <meta property="og:description" content="Hydra music recorder (Noesis Studio): convierte una pista en visuales Hydra reactivos y graba audio + vídeo en WebM. Sin backend, sin registro y sin subir tu audio." />
+  <meta property="og:title" data-i18n-content="landing.ogTitle" content="Noesis Studio — visuales audiorreactivos en el navegador" />
+  <meta property="og:description" data-i18n-content="landing.ogDescription" content="Hydra music recorder (Noesis Studio): convierte una pista en visuales Hydra reactivos y graba audio + vídeo en WebM. Sin backend, sin registro y sin subir tu audio." />
   <meta property="og:image" content="https://agarnung.github.io/noesis-studio/docs/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Noesis Studio" />
-  <meta name="twitter:description" content="Hydra music recorder (Noesis Studio): visuales audiorreactivos con Hydra, CQT, wavelets y grabación WebM en el navegador." />
+  <meta name="twitter:description" data-i18n-content="landing.twitterDescription" content="Hydra music recorder (Noesis Studio): visuales audiorreactivos con Hydra, CQT, wavelets y grabación WebM en el navegador." />
   <meta name="twitter:image" content="https://agarnung.github.io/noesis-studio/docs/og.jpg" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <style>
@@ -112,6 +112,7 @@
       .grid { grid-template-columns: 1fr 1fr; }
       .motion-grid { grid-template-columns: 1fr; }
       nav { display: none; }
+      header .lang-switch { margin-left: auto; }
     }
     @media (max-width: 620px) {
       .grid, .shots { grid-template-columns: 1fr; }
@@ -123,123 +124,124 @@
     <header>
       <div class="brand"><span class="dot"></span> NOESIS STUDIO</div>
       <nav>
-        <a href="#features">Qué incluye</a>
-        <a href="#shots">Capturas</a>
-        <a href="https://github.com/agarnung/noesis-studio">GitHub</a>
-        <a href="https://www.buymeacoffee.com/agarnung">Apóyame (Buy Me a Coffee ☕)</a>
+        <a href="#features" data-i18n="landing.nav.features">Qué incluye</a>
+        <a href="#shots" data-i18n="landing.nav.shots">Capturas</a>
+        <a href="https://github.com/agarnung/noesis-studio" data-i18n="landing.nav.github">GitHub</a>
+        <a href="https://www.buymeacoffee.com/agarnung" data-i18n="landing.nav.support">Apóyame (Buy Me a Coffee ☕)</a>
       </nav>
+      <div data-lang-switch></div>
     </header>
 
     <main>
       <section class="hero">
         <div>
-          <div class="eyebrow">Noesis Studio · v2.2</div>
-          <h1>Tu música, convertida en visuales que reaccionan.</h1>
-          <p class="lead">
+          <div class="eyebrow" data-i18n="landing.hero.eyebrow">Noesis Studio · v2.2</div>
+          <h1 data-i18n="landing.hero.title">Tu música, convertida en visuales que reaccionan.</h1>
+          <p class="lead" data-i18n="landing.hero.lead">
             Un estudio estático que analiza tu pista con CQT, wavelets, onsets,
             tempo y tonalidad, y mueve 75 escenas Hydra en tiempo real. Carga un
             archivo o usa el micrófono y graba audio + vídeo sincronizados en
             WebM desde el navegador.
           </p>
           <div class="actions">
-            <a class="btn primary" href="./studio.html">Abrir Studio</a>
-            <a class="btn" href="https://www.youtube.com/@agarnungm">Ver vídeos</a>
-            <a class="btn" href="https://github.com/agarnung/noesis-studio">Código (GPL-3.0)</a>
-            <a class="btn" href="./legacy.html">Modo clásico</a>
+            <a class="btn primary" href="./studio.html" data-i18n="landing.hero.open">Abrir Studio</a>
+            <a class="btn" href="https://www.youtube.com/@agarnungm" data-i18n="landing.hero.videos">Ver vídeos</a>
+            <a class="btn" href="https://github.com/agarnung/noesis-studio" data-i18n="landing.hero.code">Código (GPL-3.0)</a>
+            <a class="btn" href="./legacy.html" data-i18n="landing.hero.legacy">Modo clásico</a>
           </div>
         </div>
         <div class="hero-shot">
-          <img src="./docs/screenshots/studio.png" alt="Noesis Studio con una escena Hydra audiorreactiva" />
-          <span class="tag">75 escenas · CQT + wavelets · grabación WebM</span>
+          <img src="./docs/screenshots/studio.png" alt="Noesis Studio con una escena Hydra audiorreactiva" data-i18n-alt="landing.hero.alt" />
+          <span class="tag" data-i18n="landing.hero.tag">75 escenas · CQT + wavelets · grabación WebM</span>
         </div>
       </section>
 
       <section id="motion">
-        <div class="eyebrow">Movimiento real</div>
-        <h2>El canvas es un arte visual audiorreactivo</h2>
+        <div class="eyebrow" data-i18n="landing.motion.eyebrow">Movimiento real</div>
+        <h2 data-i18n="landing.motion.title">El canvas es un arte visual audiorreactivo</h2>
         <div class="motion-grid">
-          <img src="./docs/promo/sinestesia.gif" alt="Escena Sinestesia reaccionando al audio" loading="lazy" />
+          <img src="./docs/promo/sinestesia.gif" alt="Escena Sinestesia reaccionando al audio" data-i18n-alt="landing.motion.alt" loading="lazy" />
           <div class="motion-copy">
-            <h3>El bajo mueve la escena.</h3>
-            <p>Sinestesia usa CQT, onsets y feedback. Este GIF sale del canvas real con audio sintético, no de un vídeo pregrabado.</p>
-            <p>75 escenas, 6 presets y editor en vivo para que el resultado sea tuyo.</p>
-            <p><a href="./studio.html">Probar Sinestesia</a></p>
+            <h3 data-i18n="landing.motion.subtitle">El bajo mueve la escena.</h3>
+            <p data-i18n="landing.motion.p1">Sinestesia usa CQT, onsets y feedback. Este GIF sale del canvas real con audio sintético, no de un vídeo pregrabado.</p>
+            <p data-i18n="landing.motion.p2">75 escenas, 6 presets y editor en vivo para que el resultado sea tuyo.</p>
+            <p><a href="./studio.html" data-i18n="landing.motion.cta">Probar Sinestesia</a></p>
           </div>
         </div>
       </section>
 
       <section id="features">
-        <div class="eyebrow">Qué incluye</div>
-        <h2>Un motor, 75 escenas y un editor</h2>
+        <div class="eyebrow" data-i18n="landing.features.eyebrow">Qué incluye</div>
+        <h2 data-i18n="landing.features.title">Un motor, 75 escenas y un editor</h2>
         <div class="grid">
           <div class="card">
-            <h3>CQT + wavelets</h3>
-            <p>Resolución musical en graves con CQT, transitorios con DWT Haar y textura con CWT Morlet.</p>
+            <h3 data-i18n="landing.features.cqt.title">CQT + wavelets</h3>
+            <p data-i18n="landing.features.cqt.desc">Resolución musical en graves con CQT, transitorios con DWT Haar y textura con CWT Morlet.</p>
           </div>
           <div class="card">
-            <h3>Onsets, tempo y tonalidad</h3>
-            <p>Kick, snare, hat, voz, BPM, croma y tonalidad estimada, con histeresis y suavizado.</p>
+            <h3 data-i18n="landing.features.onsets.title">Onsets, tempo y tonalidad</h3>
+            <p data-i18n="landing.features.onsets.desc">Kick, snare, hat, voz, BPM, croma y tonalidad estimada, con histeresis y suavizado.</p>
           </div>
           <div class="card">
-            <h3>75 escenas en 8 carpetas</h3>
-            <p>Básicas, ritmo, esferas, canciones, completas, shaders GLSL, geometría y texturas.</p>
+            <h3 data-i18n="landing.features.scenes.title">75 escenas en 8 carpetas</h3>
+            <p data-i18n="landing.features.scenes.desc">Básicas, ritmo, esferas, canciones, completas, shaders GLSL, geometría y texturas.</p>
           </div>
           <div class="card">
-            <h3>6 presets de motor</h3>
-            <p>Equilibrado, Punch, Subgraves, Graves, Agudos y Brillo, con foco de bandas y AGC.</p>
+            <h3 data-i18n="landing.features.presets.title">6 presets de motor</h3>
+            <p data-i18n="landing.features.presets.desc">Equilibrado, Punch, Subgraves, Graves, Agudos y Brillo, con foco de bandas y AGC.</p>
           </div>
           <div class="card">
-            <h3>Editor y HUD</h3>
-            <p>Aplica código Hydra, ajusta parámetros, importa/exporta patches y mira beat, BPM, croma y tonalidad.</p>
+            <h3 data-i18n="landing.features.editor.title">Editor y HUD</h3>
+            <p data-i18n="landing.features.editor.desc">Aplica código Hydra, ajusta parámetros, importa/exporta patches y mira beat, BPM, croma y tonalidad.</p>
           </div>
           <div class="card">
-            <h3>Grabación sincronizada</h3>
-            <p>Canvas + pista de audio en un WebM VP9/Opus. Pantalla completa y onsets por clic para conciertos.</p>
+            <h3 data-i18n="landing.features.rec.title">Grabación sincronizada</h3>
+            <p data-i18n="landing.features.rec.desc">Canvas + pista de audio en un WebM VP9/Opus. Pantalla completa y onsets por clic para conciertos.</p>
           </div>
         </div>
       </section>
 
       <section id="shots">
-        <div class="eyebrow">Capturas</div>
-        <h2>Así se ve</h2>
+        <div class="eyebrow" data-i18n="landing.shots.eyebrow">Capturas</div>
+        <h2 data-i18n="landing.shots.title">Así se ve</h2>
         <div class="shots">
           <figure>
-            <img src="./docs/screenshots/studio-scenes.png" alt="Vista de escenas con carpetas y previews animadas" loading="lazy" />
-            <figcaption>Biblioteca de 75 escenas en 8 carpetas.</figcaption>
+            <img src="./docs/screenshots/studio-scenes.png" alt="Vista de escenas con carpetas y previews animadas" data-i18n-alt="landing.shots.scenes.alt" loading="lazy" />
+            <figcaption data-i18n="landing.shots.scenes.caption">Biblioteca de 75 escenas en 8 carpetas.</figcaption>
           </figure>
           <figure>
-            <img src="./docs/screenshots/studio-aurora.png" alt="Escena Aurora con ruido y subgraves" loading="lazy" />
-            <figcaption>Aurora: ruido y subgraves.</figcaption>
+            <img src="./docs/screenshots/studio-aurora.png" alt="Escena Aurora con ruido y subgraves" data-i18n-alt="landing.shots.aurora.alt" loading="lazy" />
+            <figcaption data-i18n="landing.shots.aurora.caption">Aurora: ruido y subgraves.</figcaption>
           </figure>
           <figure>
-            <img src="./docs/screenshots/studio-esfera-ameba.png" alt="Escena Esfera ameba con esfera y graves" loading="lazy" />
-            <figcaption>Esfera ameba: esfera y graves.</figcaption>
+            <img src="./docs/screenshots/studio-esfera-ameba.png" alt="Escena Esfera ameba con esfera y graves" data-i18n-alt="landing.shots.ameba.alt" loading="lazy" />
+            <figcaption data-i18n="landing.shots.ameba.caption">Esfera ameba: esfera y graves.</figcaption>
           </figure>
           <figure>
-            <img src="./docs/screenshots/studio-eye-in-the-sky.png" alt="Escena Eye in the sky con Hydra clásico" loading="lazy" />
-            <figcaption>Eye in the sky: Hydra clásico.</figcaption>
+            <img src="./docs/screenshots/studio-eye-in-the-sky.png" alt="Escena Eye in the sky con Hydra clásico" data-i18n-alt="landing.shots.eye.alt" loading="lazy" />
+            <figcaption data-i18n="landing.shots.eye.caption">Eye in the sky: Hydra clásico.</figcaption>
           </figure>
           <figure>
-            <img src="./docs/screenshots/studio-zozobra.png" alt="Escena Zozobra con esfera 3D" loading="lazy" />
-            <figcaption>Zozobra: esfera 3D y graves.</figcaption>
+            <img src="./docs/screenshots/studio-zozobra.png" alt="Escena Zozobra con esfera 3D" data-i18n-alt="landing.shots.zozobra.alt" loading="lazy" />
+            <figcaption data-i18n="landing.shots.zozobra.caption">Zozobra: esfera 3D y graves.</figcaption>
           </figure>
           <figure>
-            <img src="./docs/screenshots/studio-hud.png" alt="HUD con bandas, onset, pitch y CQT" loading="lazy" />
-            <figcaption>HUD: bandas, onset, pitch y CQT.</figcaption>
+            <img src="./docs/screenshots/studio-hud.png" alt="HUD con bandas, onset, pitch y CQT" data-i18n-alt="landing.shots.hud.alt" loading="lazy" />
+            <figcaption data-i18n="landing.shots.hud.caption">HUD: bandas, onset, pitch y CQT.</figcaption>
           </figure>
           <figure>
-            <img src="./docs/screenshots/studio-editor.png" alt="Editor universal de escenas" loading="lazy" />
-            <figcaption>Editor universal con parámetros en vivo.</figcaption>
+            <img src="./docs/screenshots/studio-editor.png" alt="Editor universal de escenas" data-i18n-alt="landing.shots.editor.alt" loading="lazy" />
+            <figcaption data-i18n="landing.shots.editor.caption">Editor universal con parámetros en vivo.</figcaption>
           </figure>
           <figure>
-            <img src="./docs/screenshots/studio-fullscreen.png" alt="Modo pantalla completa para conciertos" loading="lazy" />
-            <figcaption>Pantalla completa para conciertos.</figcaption>
+            <img src="./docs/screenshots/studio-fullscreen.png" alt="Modo pantalla completa para conciertos" data-i18n-alt="landing.shots.fullscreen.alt" loading="lazy" />
+            <figcaption data-i18n="landing.shots.fullscreen.caption">Pantalla completa para conciertos.</figcaption>
           </figure>
         </div>
       </section>
 
       <section>
-        <div class="note">
+        <div class="note" data-i18n-html="landing.note">
           <strong>Importante:</strong> la demo no incluye audio. Carga tu propio
           archivo o usa el micrófono. Todo ocurre en tu navegador: no hay backend,
           no hay registro y no se sube tu audio. Hydra se carga desde un CDN
@@ -249,43 +251,44 @@
       </section>
 
       <section>
-        <div class="eyebrow">Empieza</div>
-        <h2>Tres formas de usarlo</h2>
+        <div class="eyebrow" data-i18n="landing.start.eyebrow">Empieza</div>
+        <h2 data-i18n="landing.start.title">Tres formas de usarlo</h2>
         <div class="grid">
           <div class="card">
-            <h3>1. Abre el Studio</h3>
-            <p>Elige una escena, carga un archivo de audio o activa el micrófono y pulsa play.</p>
-            <p><a href="./studio.html">Abrir Studio</a></p>
+            <h3 data-i18n="landing.start.one.title">1. Abre el Studio</h3>
+            <p data-i18n="landing.start.one.desc">Elige una escena, carga un archivo de audio o activa el micrófono y pulsa play.</p>
+            <p><a href="./studio.html" data-i18n="landing.start.one.cta">Abrir Studio</a></p>
           </div>
           <div class="card">
-            <h3>2. Ajusta el motor</h3>
-            <p>Prueba los presets, mueve los sliders y edita el patch en la pestaña Visual.</p>
-            <p><a href="./studio.html">Ver escenas</a></p>
+            <h3 data-i18n="landing.start.two.title">2. Ajusta el motor</h3>
+            <p data-i18n="landing.start.two.desc">Prueba los presets, mueve los sliders y edita el patch en la pestaña Visual.</p>
+            <p><a href="./studio.html" data-i18n="landing.start.two.cta">Ver escenas</a></p>
           </div>
           <div class="card">
-            <h3>3. Graba</h3>
-            <p>Pulsa Grabar para descargar un WebM con audio y vídeo sincronizados.</p>
-            <p><a href="./studio.html">Grabar ahora</a></p>
+            <h3 data-i18n="landing.start.three.title">3. Graba</h3>
+            <p data-i18n="landing.start.three.desc">Pulsa Grabar para descargar un WebM con audio y vídeo sincronizados.</p>
+            <p><a href="./studio.html" data-i18n="landing.start.three.cta">Grabar ahora</a></p>
           </div>
         </div>
       </section>
     </main>
 
     <footer>
-      <p>
+      <p data-i18n-html="landing.footer.made">
         Hecho por <a href="https://github.com/agarnung">Alejandro Garnung Menéndez</a>.
         Código abierto bajo <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>.
         Hydra es de <a href="https://hydra.ojack.xyz/">Olivia Jack</a> (AGPL-3.0); los
         patches de terceros conservan sus licencias originales.
       </p>
       <p>
-        <a href="https://github.com/agarnung/noesis-studio">Repositorio</a> ·
-        <a href="https://www.buymeacoffee.com/agarnung">Buy Me a Coffee</a> ·
-        <a href="https://www.youtube.com/@agarnungm">YouTube</a> ·
-        <a href="./legal.html">Legal y términos</a> ·
-        <a href="./legacy.html">Modo clásico</a>
+        <a href="https://github.com/agarnung/noesis-studio" data-i18n="landing.footer.repo">Repositorio</a> ·
+        <a href="https://www.buymeacoffee.com/agarnung" data-i18n="landing.footer.support">Buy Me a Coffee</a> ·
+        <a href="https://www.youtube.com/@agarnungm" data-i18n="landing.footer.youtube">YouTube</a> ·
+        <a href="./legal.html" data-i18n="landing.footer.legal">Legal y términos</a> ·
+        <a href="./legacy.html" data-i18n="landing.footer.legacy">Modo clásico</a>
       </p>
     </footer>
   </div>
+  <script src="./i18n.js"></script>
 </body>
 </html>

@@ -30,7 +30,7 @@ jobs:
           cp -r src scenes patches assets _site/
           cp -r docs/previews docs/screenshots docs/promo _site/docs/
           cp docs/og.jpg _site/docs/og.jpg
-          cp favicon.svg audio-config.js hydra-shared.js hydra_live.js hydra.js _site/
+          cp favicon.svg audio-config.js hydra-shared.js hydra_live.js hydra.js i18n.js _site/
           cp README.md LICENSE _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

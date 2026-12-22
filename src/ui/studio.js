@@ -9,6 +9,7 @@
   "use strict";
 
   const $ = (id) => document.getElementById(id);
+  const t = (key, vars, fallback) => (window.NoesisI18n ? NoesisI18n.t(key, vars, fallback) : (fallback != null ? fallback : key));
 
   const state = {
     engine: null,
@@ -49,49 +50,68 @@
   };
 
   const METERS = [
-    ["rms", "RMS", (f) => f.rmsNorm],
-    ["sub", "Sub", (f) => f.bands.sub],
-    ["bass", "Bajo", (f) => f.bands.bass],
-    ["mid", "Medio", (f) => f.bands.mid],
-    ["high", "Agudo", (f) => f.bands.high],
-    ["onset", "Onset", (f) => f.onset.value],
-    ["beat", "Beat", (f) => f.tempo.beat],
-    ["kick", "Kick", (f) => f.onset.kick],
-    ["snare", "Snare", (f) => f.onset.snare],
-    ["hat", "Hat", (f) => f.onset.hat],
-    ["voice", "Voz", (f) => f.onset.voice],
-    ["transient", "Transiente", (f) => f.wavelet.transient]
+    ["rms", "studio.meter.rms", (f) => f.rmsNorm],
+    ["sub", "studio.meter.sub", (f) => f.bands.sub],
+    ["bass", "studio.meter.bass", (f) => f.bands.bass],
+    ["mid", "studio.meter.mid", (f) => f.bands.mid],
+    ["high", "studio.meter.high", (f) => f.bands.high],
+    ["onset", "studio.meter.onset", (f) => f.onset.value],
+    ["beat", "studio.meter.beat", (f) => f.tempo.beat],
+    ["kick", "studio.meter.kick", (f) => f.onset.kick],
+    ["snare", "studio.meter.snare", (f) => f.onset.snare],
+    ["hat", "studio.meter.hat", (f) => f.onset.hat],
+    ["voice", "studio.meter.voice", (f) => f.onset.voice],
+    ["transient", "studio.meter.transient", (f) => f.wavelet.transient]
   ];
 
   const DIAGNOSTICS = [
-    ["pitch", "Pitch", (f) => `${(f.pitchHz || 0).toFixed(1)} Hz`],
-    ["cqtpeak", "CQT pico", (f) => `${(f.cqtPeakHz || 0).toFixed(1)} Hz`],
-    ["centroid", "Centroide", (f) => `${(f.centroidHz || 0).toFixed(1)} Hz`],
-    ["zcr", "ZCR", (f) => f.zcr.toFixed(3)],
-    ["flatness", "Flatness", (f) => f.flatness.toFixed(3)],
-    ["cqtbins", "CQT bins", (f) => (f.cqt ? f.cqt.freqs.length : 0)],
-    ["fft", "FFT", (f) => `${f.fftSize} @ ${Math.round(f.sampleRate)} Hz`],
-    ["bpm", "BPM", (f) => `${((f.tempo && f.tempo.bpm) || 0).toFixed(1)} (${Math.round(((f.tempo && f.tempo.confidence) || 0) * 100)}%)`],
-    ["key", "Tonalidad", (f) => (f.key ? `${f.key.name} (${Math.round((f.key.confidence || 0) * 100)}%)` : "—")],
-    ["render", "Render", () => `${Math.round(state.renderScale * state.autoScale * 100)}%`]
+    ["pitch", "studio.diag.pitch", (f) => `${(f.pitchHz || 0).toFixed(1)} Hz`],
+    ["cqtpeak", "studio.diag.cqtPeak", (f) => `${(f.cqtPeakHz || 0).toFixed(1)} Hz`],
+    ["centroid", "studio.diag.centroid", (f) => `${(f.centroidHz || 0).toFixed(1)} Hz`],
+    ["zcr", "studio.diag.zcr", (f) => f.zcr.toFixed(3)],
+    ["flatness", "studio.diag.flatness", (f) => f.flatness.toFixed(3)],
+    ["cqtbins", "studio.diag.cqtBins", (f) => (f.cqt ? f.cqt.freqs.length : 0)],
+    ["fft", "studio.diag.fft", (f) => `${f.fftSize} @ ${Math.round(f.sampleRate)} Hz`],
+    ["bpm", "studio.diag.bpm", (f) => `${((f.tempo && f.tempo.bpm) || 0).toFixed(1)} (${Math.round(((f.tempo && f.tempo.confidence) || 0) * 100)}%)`],
+    ["key", "studio.diag.key", (f) => (f.key ? `${f.key.name} (${Math.round((f.key.confidence || 0) * 100)}%)` : "—")],
+    ["render", "studio.diag.render", () => `${Math.round(state.renderScale * state.autoScale * 100)}%`]
   ];
 
   const ENGINE_CONTROLS = [
-    { path: "inputGain", label: "Ganancia in", type: "range", min: 0.5, max: 8, step: 0.1, tip: "Multiplica la señal antes del análisis. Súbela si la escena apenas reacciona; bájala si satura." },
-    { path: "liveGain", label: "Ganancia live", type: "range", min: 0.2, max: 4, step: 0.05, tip: "Ganancia exclusiva del micrófono. Bájala si el ruido ambiente dispara las visuales." },
-    { path: "liveHighpassHz", label: "Grave live", type: "range", min: 20, max: 300, step: 5, tip: "Elimina retumbe y ruido de baja frecuencia del micrófono. Súbelo en habitaciones ruidosas." },
-    { path: "smoothing", label: "Suavizado", type: "range", min: 0, max: 1, step: 0.01, tip: "Suaviza los impulsos para que no corten el movimiento anterior. 0 = crudo, 1 = muy suave." },
-    { path: "useWorker", label: "Worker", type: "checkbox", tip: "Procesa el análisis en un hilo aparte para no competir con el render." },
-    { path: "fftSize", label: "FFT", type: "select", options: [2048, 4096, 8192, 16384], tip: "Resolución frecuencial. Más grande = más detalle en graves, más latencia." },
-    { path: "features.cqt.fmin", label: "CQT mín", type: "range", min: 20, max: 200, step: 1, tip: "Frecuencia más grave del CQT. Súbela para ignorar ruido de sala." },
-    { path: "features.cqt.fmax", label: "CQT máx", type: "range", min: 100, max: 8000, step: 10, tip: "Frecuencia más aguda del CQT. Puedes bajarla hasta 100 Hz para analizar solo graves." },
-    { path: "features.cqt.binsPerOctave", label: "CQT bins", type: "range", min: 3, max: 24, step: 1, tip: "Resolución musical del CQT. 12 = semitonos; más bins = más detalle." },
-    { path: "features.cqt.cycles", label: "CQT ciclos", type: "range", min: 1, max: 12, step: 1, tip: "Ciclos por bin. Más ciclos = mejor separación de notas, más coste." },
-    { path: "features.onset.sensitivity", label: "Onset", type: "range", min: 0.5, max: 5, step: 0.05, tip: "Sensibilidad general a golpes. Súbela para percusión; bájala si dispara con ruido." },
-    { path: "features.onset.bassSensitivity", label: "Grave", type: "range", min: 0.5, max: 5, step: 0.05, tip: "Sensibilidad al bombo y bajos. Súbela para que el kick mueva la escena." },
-    { path: "features.pitch.minHz", label: "Pitch mín", type: "range", min: 30, max: 200, step: 1, tip: "Nota más grave que detecta YIN. Súbela para ignorar ruido grave." },
-    { path: "features.pitch.maxHz", label: "Pitch máx", type: "range", min: 100, max: 5000, step: 10, tip: "Nota más aguda que detecta YIN. Puedes bajarla hasta 100 Hz para graves; el motor la mantiene por encima de Pitch mín." }
+    { path: "inputGain", labelKey: "studio.engine.inputGain", type: "range", min: 0.5, max: 8, step: 0.1, tipKey: "studio.engine.inputGainTip" },
+    { path: "liveGain", labelKey: "studio.engine.liveGain", type: "range", min: 0.2, max: 4, step: 0.05, tipKey: "studio.engine.liveGainTip" },
+    { path: "liveHighpassHz", labelKey: "studio.engine.liveHighpass", type: "range", min: 20, max: 300, step: 5, tipKey: "studio.engine.liveHighpassTip" },
+    { path: "smoothing", labelKey: "studio.engine.smoothing", type: "range", min: 0, max: 1, step: 0.01, tipKey: "studio.engine.smoothingTip" },
+    { path: "useWorker", labelKey: "studio.engine.worker", type: "checkbox", tipKey: "studio.engine.workerTip" },
+    { path: "fftSize", labelKey: "studio.engine.fftSize", type: "select", options: [2048, 4096, 8192, 16384], tipKey: "studio.engine.fftSizeTip" },
+    { path: "features.cqt.fmin", labelKey: "studio.engine.cqtMin", type: "range", min: 20, max: 200, step: 1, tipKey: "studio.engine.cqtMinTip" },
+    { path: "features.cqt.fmax", labelKey: "studio.engine.cqtMax", type: "range", min: 100, max: 8000, step: 10, tipKey: "studio.engine.cqtMaxTip" },
+    { path: "features.cqt.binsPerOctave", labelKey: "studio.engine.cqtBins", type: "range", min: 3, max: 24, step: 1, tipKey: "studio.engine.cqtBinsTip" },
+    { path: "features.cqt.cycles", labelKey: "studio.engine.cqtCycles", type: "range", min: 1, max: 12, step: 1, tipKey: "studio.engine.cqtCyclesTip" },
+    { path: "features.onset.sensitivity", labelKey: "studio.engine.onset", type: "range", min: 0.5, max: 5, step: 0.05, tipKey: "studio.engine.onsetTip" },
+    { path: "features.onset.bassSensitivity", labelKey: "studio.engine.bassSens", type: "range", min: 0.5, max: 5, step: 0.05, tipKey: "studio.engine.bassSensTip" },
+    { path: "features.pitch.minHz", labelKey: "studio.engine.pitchMin", type: "range", min: 30, max: 200, step: 1, tipKey: "studio.engine.pitchMinTip" },
+    { path: "features.pitch.maxHz", labelKey: "studio.engine.pitchMax", type: "range", min: 100, max: 5000, step: 10, tipKey: "studio.engine.pitchMaxTip" }
   ];
+
+  const FOLDER_KEYS = {
+    "básicas": "studio.folder.basics",
+    "canciones": "studio.folder.songs",
+    "completas": "studio.folder.complete",
+    "esferas": "studio.folder.spheres",
+    "geometría": "studio.folder.geometry",
+    "ritmo": "studio.folder.rhythm",
+    "shaders": "studio.folder.shaders",
+    "texturas": "studio.folder.textures"
+  };
+
+  const PARAM_KEYS = {
+    "Arco de color": "studio.param.colorArc",
+    "Empuje de bajo": "studio.param.bassPush",
+    "Feedback": "studio.param.feedback",
+    "Máscara por golpe": "studio.param.onsetMask",
+    "Velocidad": "studio.param.speed"
+  };
 
   const DEFAULT_BANDS = {
     sub: [20, 60], bass: [60, 120], lowMid: [120, 400], mid: [400, 1200],
@@ -99,15 +119,15 @@
   };
 
   const PRESETS = [
-    { id: "balanced", label: "Equilibrado", tip: "Punto de partida: responde a graves y agudos sin saturar.", config: {
+    { id: "balanced", labelKey: "studio.preset.balanced", tipKey: "studio.preset.balancedTip", config: {
       inputGain: 2.5, liveGain: 1.2, liveHighpassHz: 80, smoothing: 0.15, bandFocus: "balanced", bandAgc: 0.2, fftSize: 4096,
       features: { bands: DEFAULT_BANDS, onset: { sensitivity: 1.6, bassSensitivity: 1.8, hysteresis: 0.55 }, pitch: { minHz: 55, maxHz: 2500 }, cqt: { fmin: 32.7, fmax: 4186 } }
     } },
-    { id: "punch", label: "Punch", tip: "Ataque rápido para percusión: golpes marcados y movimiento inmediato.", config: {
+    { id: "punch", labelKey: "studio.preset.punch", tipKey: "studio.preset.punchTip", config: {
       inputGain: 4.0, liveGain: 1.8, liveHighpassHz: 60, smoothing: 0.08, bandFocus: "bass", bandAgc: 0.1, fftSize: 2048,
       features: { bands: DEFAULT_BANDS, onset: { sensitivity: 2.8, bassSensitivity: 3.2, hysteresis: 0.45 }, pitch: { minHz: 40, maxHz: 1000 }, cqt: { fmin: 30, fmax: 2000 } }
     } },
-    { id: "sub", label: "Subgraves", tip: "Solo 20–120 Hz: sub, bajo y bombo. Para techno, hip-hop y sistemas con subwoofer.", config: {
+    { id: "sub", labelKey: "studio.preset.sub", tipKey: "studio.preset.subTip", config: {
       inputGain: 3.4, liveGain: 1.5, liveHighpassHz: 20, smoothing: 0.2, bandFocus: "sub", bandAgc: 0.35, fftSize: 8192,
       features: {
         bands: { sub: [20, 50], bass: [50, 110], lowMid: [110, 250], mid: [250, 600], highMid: [600, 1500], high: [1500, 4000], air: [4000, 10000] },
@@ -116,7 +136,7 @@
         pitch: { minHz: 30, maxHz: 300 }
       }
     } },
-    { id: "bass", label: "Graves", tip: "Prioriza bombo y bajo; ignora agudos y reduce el ruido de sala.", config: {
+    { id: "bass", labelKey: "studio.preset.bass", tipKey: "studio.preset.bassTip", config: {
       inputGain: 3.2, liveGain: 1.4, liveHighpassHz: 45, smoothing: 0.12, bandFocus: "bass", bandAgc: 0.25, fftSize: 4096,
       features: {
         bands: { sub: [20, 50], bass: [50, 160], lowMid: [160, 400], mid: [400, 1200], highMid: [1200, 3000], high: [3000, 8000], air: [8000, 16000] },
@@ -125,7 +145,7 @@
         pitch: { minHz: 40, maxHz: 500 }
       }
     } },
-    { id: "treble", label: "Agudos", tip: "Responde solo a frecuencias altas: voces, platillos y aire.", config: {
+    { id: "treble", labelKey: "studio.preset.treble", tipKey: "studio.preset.trebleTip", config: {
       inputGain: 3.0, liveGain: 1.5, liveHighpassHz: 180, smoothing: 0.15, bandFocus: "treble", bandAgc: 0.2, fftSize: 4096,
       features: {
         bands: { sub: [20, 60], bass: [60, 140], lowMid: [140, 400], mid: [400, 1500], highMid: [1500, 4000], high: [3000, 12000], air: [10000, 20000] },
@@ -134,7 +154,7 @@
         pitch: { minHz: 300, maxHz: 4000 }
       }
     } },
-    { id: "brillo", label: "Brillo", tip: "Solo 4–20 kHz: platillos, voces y aire. Sensible al siseo y al ruido de sala.", config: {
+    { id: "brillo", labelKey: "studio.preset.brillo", tipKey: "studio.preset.brilloTip", config: {
       inputGain: 3.2, liveGain: 1.5, liveHighpassHz: 600, smoothing: 0.12, bandFocus: "brillo", bandAgc: 0.15, fftSize: 4096,
       features: {
         bands: { sub: [20, 60], bass: [60, 150], lowMid: [150, 500], mid: [500, 1500], highMid: [1500, 4000], high: [4000, 10000], air: [10000, 20000] },
@@ -175,6 +195,17 @@
     const m = Math.floor(s / 60);
     const r = Math.floor(s % 60);
     return `${m}:${String(r).padStart(2, "0")}`;
+  }
+
+  function folderLabel(value) {
+    const key = FOLDER_KEYS[value];
+    return key ? t(key, null, value) : value;
+  }
+
+  function paramLabel(def, name) {
+    const raw = (def && def.label) || name;
+    const key = (def && def.labelKey) || PARAM_KEYS[raw];
+    return key ? t(key, null, raw) : raw;
   }
 
   function getPath(obj, path) {
@@ -222,7 +253,7 @@
       if (!state.audioSrc || !state.playRequested || state.mode === "live") return;
       state.audioError = true;
       state.audioReady = false;
-      toast("No se pudo cargar el audio. Selecciona un archivo o revisa la URL.", true);
+      toast(t("studio.toast.audioError"), true);
       updateBadges();
     });
     return el;
@@ -258,7 +289,7 @@
 
   async function ensureFileEngine() {
     if (!state.audioSrc) {
-      toast("Selecciona un archivo de audio primero.", true);
+      toast(t("studio.toast.selectAudio"), true);
       return null;
     }
     if (state.engine.mode === "file" && state.engine.initialized) {
@@ -306,13 +337,13 @@
         state.audioEl.pause();
       }
     } catch (err) {
-      toast(`No se pudo reproducir: ${err.message || err}`, true);
+      toast(t("studio.toast.playError", { message: err.message || err }), true);
     }
   }
 
   async function startLive() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      toast("Este navegador no soporta captura de audio.", true);
+      toast(t("studio.toast.noCapture"), true);
       return;
     }
     let stream = null;
@@ -333,10 +364,10 @@
       await ensureLiveEngine(stream);
       await state.engine.resume();
       state.engine.start();
-      toast("Entrada en vivo activa. La guitarra tiñe el color y mueve los golpes.");
+      toast(t("studio.toast.liveActive"));
     } catch (err) {
       if (stream) stream.getTracks().forEach((t) => t.stop());
-      toast(`No se pudo acceder al micrófono: ${err.message || err}`, true);
+      toast(t("studio.toast.micError", { message: err.message || err }), true);
     }
   }
 
@@ -348,18 +379,18 @@
     const badgeAudio = $("badge-audio");
     const badgeScene = $("badge-scene");
 
-    let label = "sin audio";
-    if (state.mode === "live") label = "live";
-    else if (state.audioError && state.playRequested) label = "audio no encontrado";
+    let label = t("studio.audio.none");
+    if (state.mode === "live") label = t("studio.audio.live");
+    else if (state.audioError && state.playRequested) label = t("studio.audio.notFound");
     else if (state.audioReady && state.audioEl) {
-      label = state.audioEl.paused ? "audio en pausa" : "audio";
+      label = state.audioEl.paused ? t("studio.audio.paused") : t("studio.audio.playing");
     }
     audioState.textContent = label;
     pillAudio.classList.toggle("live", state.mode === "live" || (state.audioEl && !state.audioEl.paused));
     pillLive.classList.toggle("live", state.mode === "live");
     pillRec.classList.toggle("rec", state.recording);
     badgeAudio.textContent = label;
-    badgeScene.textContent = state.current ? state.current.title : "sin escena";
+    badgeScene.textContent = state.current ? state.current.title : t("studio.scene.none");
   }
 
   function buildEngineControls() {
@@ -368,13 +399,14 @@
       const row = document.createElement("div");
       row.className = "control" + (def.type === "checkbox" ? " check" : "");
       const label = document.createElement("label");
-      label.textContent = def.label;
+      label.textContent = t(def.labelKey);
       label.htmlFor = `engine-${def.path}`;
       const out = document.createElement("output");
-      if (def.tip) {
-        row.title = def.tip;
-        label.title = def.tip;
-        out.title = def.tip;
+      if (def.tipKey) {
+        const tip = t(def.tipKey);
+        row.title = tip;
+        label.title = tip;
+        out.title = tip;
       }
       row.appendChild(label);
       if (def.type !== "checkbox") row.appendChild(out);
@@ -399,8 +431,8 @@
         input.step = String(def.step);
       }
       input.id = `engine-${def.path}`;
-      input.setAttribute("aria-label", def.label);
-      if (def.tip) input.title = def.tip;
+      input.setAttribute("aria-label", t(def.labelKey));
+      if (def.tipKey) input.title = t(def.tipKey);
       row.appendChild(input);
       container.appendChild(row);
       state.controls.set(def.path, { def, input, out, type: def.type });
@@ -447,9 +479,9 @@
     const scaleRow = document.createElement("div");
     scaleRow.className = "control";
     const scaleLabel = document.createElement("label");
-    scaleLabel.textContent = "Escala de render";
+    scaleLabel.textContent = t("studio.perf.scale");
     scaleLabel.htmlFor = "perf-render-scale";
-    scaleLabel.title = "Resolución interna del canvas. Bájala para ganar FPS sin cambiar el tamaño de la ventana.";
+    scaleLabel.title = t("studio.perf.scaleTip");
     const scaleOut = document.createElement("output");
     const scaleInput = document.createElement("input");
     scaleInput.type = "range";
@@ -458,7 +490,7 @@
     scaleInput.max = "1.5";
     scaleInput.step = "0.05";
     scaleInput.value = String(state.renderScale);
-    scaleInput.title = "Resolución interna del canvas. Bájala para ganar FPS.";
+    scaleInput.title = t("studio.perf.scaleShortTip");
     scaleOut.textContent = `${Math.round(state.renderScale * 100)}%`;
     scaleInput.addEventListener("input", () => {
       state.renderScale = Number(scaleInput.value);
@@ -475,15 +507,15 @@
     const autoRow = document.createElement("div");
     autoRow.className = "control";
     const autoLabel = document.createElement("label");
-    autoLabel.textContent = "Auto calidad";
+    autoLabel.textContent = t("studio.perf.auto");
     autoLabel.htmlFor = "perf-auto-quality";
-    autoLabel.title = "Baja la resolución automáticamente si el FPS cae.";
+    autoLabel.title = t("studio.perf.autoTip");
     const autoOut = document.createElement("output");
     const autoInput = document.createElement("input");
     autoInput.type = "checkbox";
     autoInput.id = "perf-auto-quality";
     autoInput.checked = state.autoQuality;
-    autoInput.title = "Baja la resolución automáticamente si el FPS cae.";
+    autoInput.title = t("studio.perf.autoTip");
     autoOut.textContent = state.autoQuality ? "on" : "off";
     autoInput.addEventListener("change", () => {
       state.autoQuality = autoInput.checked;
@@ -508,21 +540,24 @@
       button.classList.toggle("active", button.dataset.preset === preset.id);
     });
     try { localStorage.setItem("noesis.preset", preset.id); } catch (err) { /* ignore */ }
-    if (!opts || !opts.silent) toast(`Preset: ${preset.label}`);
+    if (!opts || !opts.silent) toast(t("studio.preset", { name: t(preset.labelKey) }));
   }
 
   function buildPresets() {
     const row = $("preset-row");
     if (!row) return;
+    const activePreset = (() => {
+      try { return localStorage.getItem("noesis.preset") || "balanced"; } catch (err) { return "balanced"; }
+    })();
     PRESETS.forEach((preset) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "preset-btn";
       button.dataset.preset = preset.id;
-      button.textContent = preset.label;
-      button.title = preset.tip;
-      button.setAttribute("aria-label", `Preset ${preset.label}`);
-      button.classList.toggle("active", preset.id === "balanced");
+      button.textContent = t(preset.labelKey);
+      button.title = t(preset.tipKey);
+      button.setAttribute("aria-label", t("studio.presetAria", { name: t(preset.labelKey) }));
+      button.classList.toggle("active", preset.id === activePreset);
       button.addEventListener("click", () => applyPreset(preset));
       row.appendChild(button);
     });
@@ -535,7 +570,7 @@
       const row = document.createElement("div");
       row.className = "meter-row";
       const name = document.createElement("span");
-      name.textContent = label;
+      name.textContent = t(label);
       const track = document.createElement("div");
       track.className = "meter-track";
       const fill = document.createElement("div");
@@ -554,7 +589,7 @@
       const row = document.createElement("div");
       row.className = "meter-row";
       const name = document.createElement("span");
-      name.textContent = label;
+      name.textContent = t(label);
       const track = document.createElement("div");
       track.className = "meter-track";
       track.style.background = "transparent";
@@ -653,7 +688,7 @@
         sctx.fillRect(i * barW, sh - h, Math.max(1, barW - 1), h);
       }
     } else {
-      drawCanvasMessage(sctx, spectrum, "Sin señal\ncarga audio o micrófono");
+      drawCanvasMessage(sctx, spectrum, t("studio.canvas.noSignal"));
     }
 
     const engine = state.engine;
@@ -675,7 +710,7 @@
       }
       wctx.stroke();
     } else {
-      drawCanvasMessage(wctx, wave, "Sin onda\nesperando audio");
+      drawCanvasMessage(wctx, wave, t("studio.canvas.noWave"));
     }
   }
 
@@ -710,7 +745,7 @@
     const li = document.createElement("li");
     li.className = "scene-item" + (state.current && state.current.id === scene.id ? " active" : "");
     li.dataset.id = scene.id;
-    li.title = `Cargar ${scene.title || scene.id}${scene.folderTitle ? ` · ${scene.folderTitle}` : ""}`;
+    li.title = t("studio.scene.loadTitle", { name: `${scene.title || scene.id}${scene.folderTitle ? ` · ${folderLabel(scene.folderTitle)}` : ""}` });
     const initials = (scene.title || scene.id || "?").slice(0, 2).toUpperCase();
     const thumb = document.createElement("div");
     thumb.className = "thumb";
@@ -739,7 +774,7 @@
     name.textContent = scene.title || scene.id;
     const tags = document.createElement("div");
     tags.className = "scene-tags";
-    tags.textContent = (scene.tags || []).join(" · ") || (scene.audio ? scene.audio : "sin audio");
+    tags.textContent = (scene.tags || []).join(" · ") || (scene.audio ? scene.audio : t("studio.scene.audioFallback"));
     meta.appendChild(name);
     meta.appendChild(tags);
     li.appendChild(thumb);
@@ -791,7 +826,7 @@
       header.className = "scene-group";
       const title = document.createElement("span");
       title.className = "scene-group-title";
-      title.textContent = (scenes[0] && scenes[0].folderTitle) || folder;
+      title.textContent = folderLabel((scenes[0] && scenes[0].folderTitle) || folder);
       const count = document.createElement("span");
       count.className = "scene-group-count";
       count.textContent = String(scenes.length);
@@ -826,7 +861,7 @@
     if (!names.length) {
       const hint = document.createElement("div");
       hint.className = "code-status";
-      hint.textContent = "Esta escena no declara parámetros.";
+      hint.textContent = t("studio.scene.noParams");
       container.appendChild(hint);
       return;
     }
@@ -836,9 +871,10 @@
       const row = document.createElement("div");
       row.className = "control" + (def.type === "checkbox" ? " check" : "");
       const label = document.createElement("label");
-      label.textContent = def.label || name;
+      const labelText = paramLabel(def, name);
+      label.textContent = labelText;
       label.htmlFor = `param-${name}`;
-      const tip = def.tip || `Ajusta ${def.label || name} en vivo para esta escena.`;
+      const tip = def.tip || t("studio.scene.paramTip", { name: labelText });
       row.title = tip;
       label.title = tip;
       row.appendChild(label);
@@ -849,12 +885,12 @@
       if (def.type === "checkbox") {
         input = document.createElement("input");
         input.type = "checkbox";
-        input.title = def.tip || `Activa o desactiva ${def.label || name}.`;
+        input.title = def.tip || t("studio.scene.checkboxTip", { name: labelText });
         input.checked = !!value;
         input.addEventListener("change", () => state.runtime.setParam(name, input.checked));
       } else if (def.type === "select") {
         input = document.createElement("select");
-        input.title = def.tip || `Elige ${def.label || name}.`;
+        input.title = def.tip || t("studio.scene.selectTip", { name: labelText });
         (def.options || []).forEach((opt) => {
           const o = document.createElement("option");
           o.value = String(opt);
@@ -887,7 +923,7 @@
         });
       }
       input.id = `param-${name}`;
-      input.setAttribute("aria-label", def.label || name);
+      input.setAttribute("aria-label", labelText);
       row.appendChild(input);
       container.appendChild(row);
       if (out && def.type !== "checkbox") out.textContent = typeof value === "number" ? value.toFixed(2) : String(value);
@@ -899,8 +935,11 @@
     $("scene-audio").value = (scene && scene.audio) || "";
     $("scene-tags").value = scene && scene.tags ? scene.tags.join(", ") : "";
     $("scene-status").textContent = scene
-      ? `id: ${scene.id} · ${scene.visual && scene.visual.file ? scene.visual.file : "código inline"}`
-      : "Selecciona una escena.";
+      ? t("studio.scene.status", {
+        id: scene.id,
+        file: scene.visual && scene.visual.file ? scene.visual.file : t("studio.scene.inlineCode")
+      })
+      : t("studio.scene.select");
   }
 
   function captureThumb(scene) {
@@ -928,9 +967,9 @@
         document.body.appendChild(a);
         a.click();
         setTimeout(() => document.body.removeChild(a), 200);
-        toast("Fotograma PNG descargado.");
+        toast(t("studio.toast.snapshot"));
       } catch (err) {
-        toast(`No se pudo capturar el frame: ${err.message || err}`, true);
+        toast(t("studio.toast.snapshotError", { message: err.message || err }), true);
       }
     });
   }
@@ -951,7 +990,7 @@
       result = await state.runtime.load(scene);
     } catch (err) {
       setCodeStatus(err);
-      toast(`No se pudo cargar la escena: ${err.message || err}`, true);
+      toast(t("studio.toast.sceneLoadError", { message: err.message || err }), true);
       return null;
     }
     $("code-editor").value = state.runtime.code || "";
@@ -963,9 +1002,9 @@
     updateBadges();
     syncUrl();
     if (state.runtime.lastError) {
-      toast(`Error al aplicar la escena: ${state.runtime.lastError.message}`, true);
+      toast(t("studio.toast.sceneApplyError", { message: state.runtime.lastError.message }), true);
     } else {
-      toast(`Escena cargada: ${scene.title || scene.id}`);
+      toast(t("studio.toast.sceneLoaded", { name: scene.title || scene.id }));
     }
     [1200, 2400, 3800].forEach((delay) => {
       setTimeout(() => {
@@ -979,10 +1018,10 @@
     const el = $("code-status");
     if (!error) {
       el.className = "code-status ok";
-      el.textContent = "Patch aplicado correctamente.";
+      el.textContent = t("studio.code.ok");
     } else {
       el.className = "code-status error";
-      el.textContent = `Error: ${error.message || error}`;
+      el.textContent = t("studio.code.error", { message: error.message || error });
     }
   }
 
@@ -1018,7 +1057,7 @@
         await loadScene(preferred);
       }
     } catch (err) {
-      toast("No se pudo cargar scenes/index.json. Usa Importar JSON.", true);
+      toast(t("studio.toast.indexError"), true);
       state.scenes = [];
       renderSceneList();
     }
@@ -1041,13 +1080,13 @@
   function exportPatch() {
     const code = $("code-editor").value;
     if (!code.trim()) {
-      toast("No hay código Hydra para exportar.", true);
+      toast(t("studio.toast.patchNoCode"), true);
       return;
     }
     const id = ((state.current && state.current.id) || "patch").replace(/[^a-z0-9-_]/gi, "-").toLowerCase();
     const name = `${id}.js`;
     download(name, code, "text/javascript");
-    toast(`Patch exportado: ${name}`);
+    toast(t("studio.toast.patchExported", { name }));
   }
 
   async function importPatch(file) {
@@ -1056,9 +1095,9 @@
       const text = await file.text();
       $("code-editor").value = text;
       applyCode();
-      toast(`Patch importado: ${file.name}`);
+      toast(t("studio.toast.patchImported", { name: file.name }));
     } catch (err) {
-      toast(`No se pudo importar el patch: ${err.message || err}`, true);
+      toast(t("studio.toast.patchImportError", { message: err.message || err }), true);
     }
   }
 
@@ -1077,7 +1116,7 @@
     scene.id = (scene.id || "custom").replace(/[^a-z0-9-_]/gi, "-").toLowerCase();
     const name = `${scene.id || "scene"}.json`;
     download(name, JSON.stringify(scene, null, 2));
-    toast(`Escena exportada: ${name}`);
+    toast(t("studio.toast.sceneExported", { name }));
   }
 
   function importScene(file) {
@@ -1085,16 +1124,16 @@
     reader.onload = async () => {
       try {
         const scene = JSON.parse(String(reader.result));
-        if (!scene || typeof scene !== "object") throw new Error("JSON inválido");
+        if (!scene || typeof scene !== "object") throw new Error(t("studio.scene.invalidJson", null, "JSON inválido"));
         const existing = state.scenes.findIndex((s) => s.id === scene.id);
         if (existing >= 0) state.scenes[existing] = scene;
         else state.scenes.push(scene);
         if (window.Noesis) window.Noesis.scenes = state.scenes;
         renderSceneList();
         await loadScene(scene);
-        toast(`Escena importada: ${scene.title || scene.id}`);
+        toast(t("studio.toast.sceneImported", { name: scene.title || scene.id }));
       } catch (err) {
-        toast(`No se pudo importar: ${err.message || err}`, true);
+        toast(t("studio.toast.importError", { message: err.message || err }), true);
       }
     };
     reader.readAsText(file);
@@ -1102,17 +1141,17 @@
 
   function startRecording() {
     if (!state.engine || !state.engine.initialized) {
-      toast("Reproduce audio o activa el micrófono antes de grabar.", true);
+      toast(t("studio.toast.recordNoAudio"), true);
       return;
     }
     if (state.recording) return;
     if (typeof MediaRecorder === "undefined") {
-      toast("Este navegador no soporta MediaRecorder.", true);
+      toast(t("studio.toast.recordUnsupported"), true);
       return;
     }
     const stream = state.engine.getRecordingStream(state.canvas, 60);
     if (!stream) {
-      toast("No se pudo crear el stream de grabación.", true);
+      toast(t("studio.toast.recordStreamError"), true);
       return;
     }
     const mimeCandidates = [
@@ -1133,7 +1172,7 @@
           // ignore
         }
       });
-      toast(`No se pudo iniciar la grabación: ${err.message || err}`, true);
+      toast(t("studio.toast.recordStartError", { message: err.message || err }), true);
       return;
     }
     state.chunks = [];
@@ -1159,11 +1198,11 @@
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
       }, 200);
-      toast(`Grabación guardada (${(blob.size / 1024 / 1024).toFixed(1)} MB)`);
+      toast(t("studio.toast.recordSaved", { size: (blob.size / 1024 / 1024).toFixed(1) }));
       state.recording = false;
       $("record-btn").classList.remove("recording");
-      $("record-btn").textContent = "Grabar";
-      $("record-state").textContent = "listo";
+      $("record-btn").textContent = t("studio.record.start");
+      $("record-state").textContent = t("studio.record.ready");
       updateBadges();
     };
     try {
@@ -1181,8 +1220,8 @@
     }
     state.recording = true;
     $("record-btn").classList.add("recording");
-    $("record-btn").textContent = "Detener";
-    $("record-state").textContent = "grabando";
+    $("record-btn").textContent = t("studio.record.stop");
+    $("record-state").textContent = t("studio.record.recording");
     updateBadges();
   }
 
@@ -1224,20 +1263,20 @@
     const input = $("onset-click");
     if (input) input.checked = state.onsetClick;
     const source = $("onset-state");
-    if (source) source.textContent = state.onsetClick ? "Clic izquierdo" : "Audio";
+    if (source) source.textContent = state.onsetClick ? t("studio.onsetClickSource") : t("studio.onsetAudio");
     const hint = $("onset-hint");
     if (hint) {
       hint.textContent = state.onsetClick
-        ? "Activado: el clic izquierdo genera un impulso que sustituye a las bandas y onsets del audio. La escena responde al clic, no a la canción."
-        : "Desactivado: la escena responde al audio. Actívalo para sustituir la reactividad por el clic izquierdo.";
+        ? t("studio.onsetHintOn")
+        : t("studio.onsetHintOffShort");
     }
     const stage = $("stage");
     if (stage) stage.classList.toggle("onset-click", state.onsetClick);
     try { localStorage.setItem("noesis.onsetClick", state.onsetClick ? "1" : "0"); } catch (err) { /* ignore */ }
     if (!opts || !opts.silent) {
       toast(state.onsetClick
-        ? "Onsets por clic activados: el clic sustituye a las bandas y onsets del audio; el audio sigue sonando."
-        : "Onsets por clic desactivados: vuelve la reactividad del audio.");
+        ? t("studio.onsetHintOnShort")
+        : t("studio.onsetHintOffShort"));
     }
   }
 
@@ -1377,8 +1416,8 @@
     const code = $("code-editor").value;
     const result = state.runtime.apply(code);
     setCodeStatus(result.ok ? null : result.error);
-    if (!result.ok) toast(`Error de código: ${result.error.message}`, true);
-    else toast("Patch aplicado.");
+    if (!result.ok) toast(t("studio.toast.codeError", { message: result.error.message }), true);
+    else toast(t("studio.toast.patchApplied"));
   }
 
   function setupTabs() {
@@ -1421,7 +1460,7 @@
         state.audioEl.src = state.audioSrc;
       }
       $("badge-audio").textContent = file.name;
-      toast(`Audio cargado: ${file.name}`);
+      toast(t("studio.toast.audioLoaded", { name: file.name }));
       updateBadges();
       syncUrl();
     });
@@ -1435,7 +1474,7 @@
       state.audioReady = false;
       state.playRequested = false;
       if (state.audioEl) state.audioEl.src = url;
-      toast(`Audio configurado: ${url}`);
+      toast(t("studio.toast.audioConfigured", { url }));
       updateBadges();
       syncUrl();
     });
@@ -1454,7 +1493,7 @@
       await state.runtime.reload();
       $("code-editor").value = state.runtime.code || "";
       setCodeStatus(state.runtime.lastError);
-      toast("Escena recargada.");
+      toast(t("studio.toast.sceneReloaded"));
     });
     $("save-scene").addEventListener("click", saveScene);
     $("scene-import-btn").addEventListener("click", () => $("scene-import").click());
@@ -1484,6 +1523,45 @@
     });
   }
 
+  function refreshLanguage() {
+    const engineControls = $("engine-controls");
+    if (engineControls) engineControls.querySelectorAll(".control").forEach((el) => el.remove());
+    state.controls.clear();
+    if (state.engine) buildEngineControls();
+
+    const presetRow = $("preset-row");
+    if (presetRow) presetRow.innerHTML = "";
+    buildPresets();
+
+    const perfControls = $("perf-controls");
+    if (perfControls) perfControls.querySelectorAll(".control").forEach((el) => el.remove());
+    if (state.engine) buildPerfControls();
+
+    const meters = $("meters");
+    if (meters) meters.innerHTML = "";
+    const diagnostics = $("diagnostics");
+    if (diagnostics) diagnostics.innerHTML = "";
+    state.meterEls.clear();
+    buildMeters();
+
+    renderSceneList();
+    if (state.current) {
+      buildSceneParams(state.current);
+      updateSceneFields(state.current);
+    }
+    updateBadges();
+    setOnsetClick(state.onsetClick, { silent: true });
+    $("record-btn").textContent = state.recording ? t("studio.record.stop") : t("studio.record.start");
+    if (state.recording) $("record-state").textContent = t("studio.record.recording");
+    if (state.runtime) setCodeStatus(state.runtime.lastError);
+    if (state.engine) {
+      syncEngineControls();
+      drawSpectrum(state.engine.features || {});
+    }
+  }
+
+  document.addEventListener("noesis:langchange", refreshLanguage);
+
   async function boot() {
     if (
       typeof Hydra === "undefined" ||
@@ -1492,7 +1570,7 @@
       typeof NoesisSceneRuntime === "undefined" ||
       typeof NoesisCompat === "undefined"
     ) {
-      toast("No se pudieron cargar Hydra o el motor. Revisa la conexión y recarga.", true);
+      toast(t("studio.toast.hydraError"), true);
       return;
     }
     state.canvas = $("hydra-canvas");
@@ -1609,7 +1687,7 @@
       await loadScene(scene);
     }
     updateBadges();
-    toast("Noesis Studio listo. Selecciona una escena y carga tu audio.");
+    toast(t("studio.toast.ready"));
   }
 
   if (document.readyState === "loading") {

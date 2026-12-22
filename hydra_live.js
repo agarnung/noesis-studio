@@ -4,6 +4,7 @@
 
 const micBtn = document.getElementById("live-mic-btn");
 const micStatus = document.getElementById("live-mic-status");
+const t = (key, vars, fallback) => window.NoesisI18n ? NoesisI18n.t(key, vars, fallback) : fallback;
 
 // freqMinHz/freqMaxHz: solo MAPEO de color (grave→agudo en el arco H). La detección de pitch usa siempre ~55 Hz…freqMaxHz.
 // hueMinDeg / hueMaxDeg (0–360): arco H del grave al agudo (ej. verdes–azules: 90→240).
@@ -20,9 +21,10 @@ HydraShared.setLiveMode();
 
 async function startLiveInput() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    const msg = "Este navegador no soporta captura de audio (getUserMedia).";
+    const msg = t("studio.live.unsupported", null, "Este navegador no soporta captura de audio (getUserMedia).");
     if (micStatus) {
       micStatus.textContent = msg;
+      micStatus.dataset.i18nKey = "studio.live.unsupported";
     }
     console.error(msg);
     return;
@@ -42,15 +44,18 @@ async function startLiveInput() {
     await HydraShared.resumeAudioContextIfNeeded();
     if (micBtn) {
       micBtn.disabled = true;
-      micBtn.textContent = "Entrada activa";
+      micBtn.textContent = t("studio.live.buttonActive", null, "Entrada activa");
     }
     if (micStatus) {
-      micStatus.textContent = "Analizando audio en vivo.";
+      micStatus.textContent = t("studio.live.analyzing", null, "Analizando audio en vivo.");
+      micStatus.dataset.i18nKey = "studio.live.analyzing";
     }
   } catch (err) {
     console.error(err);
     if (micStatus) {
-      micStatus.textContent = `No se pudo acceder al micrófono: ${err.message || err}`;
+      micStatus.textContent = t("studio.live.error", { message: err.message || err }, `No se pudo acceder al micrófono: ${err.message || err}`);
+      micStatus.dataset.i18nKey = "studio.live.error";
+      micStatus.dataset.message = err.message || String(err);
     }
   }
 }
@@ -60,6 +65,19 @@ if (micBtn) {
     startLiveInput();
   });
 }
+
+document.addEventListener("noesis:langchange", () => {
+  if (micBtn && micBtn.disabled) {
+    micBtn.textContent = t("studio.live.buttonActive", null, "Entrada activa");
+  }
+  if (micStatus && micStatus.dataset.i18nKey) {
+    micStatus.textContent = t(
+      micStatus.dataset.i18nKey,
+      { message: micStatus.dataset.message || "" },
+      micStatus.textContent
+    );
+  }
+});
 
 document.addEventListener("keydown", (e) => {
   if (e.key !== "r" && e.key !== "R") {
