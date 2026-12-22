@@ -6,7 +6,7 @@ largo sigue en build_video.py; este script genera un corte de 60-75 s para YouTu
 Reddit, Mastodon y LinkedIn.
 
     python3 build_promo.py --force
-    python3 build_promo.py --force --output hydra-promo.mp4
+    python3 build_promo.py --force --output noesis-promo.mp4
 """
 from __future__ import annotations
 
@@ -30,8 +30,8 @@ SHOTS = WORK / "shots"
 CLIPS = WORK / "clips"
 CONCAT = WORK / "concat.txt"
 HTML_FILE = ROOT / "promo-slides.html"
-DEFAULT_OUTPUT = ROOT / "hydra-promo.mp4"
-DEFAULT_SRT = ROOT / "hydra-promo.srt"
+DEFAULT_OUTPUT = ROOT / "noesis-promo.mp4"
+DEFAULT_SRT = ROOT / "noesis-promo.srt"
 VOICE = "es-MX-JorgeNeural"
 RATE = "-4%"
 PITCH = "-4Hz"

@@ -184,7 +184,7 @@ capturada o a las iniciales.
 
 ## Verificación
 
-- `npm test` ejecuta **25 tests**: FFT, CQT (incluido silencio), DWT, CWT,
+- `npm test` ejecuta **48 tests**: FFT, CQT (incluido silencio), DWT, CWT,
   YIN, onset, tempo/BPM, croma/tonalidad, FeatureExtractor (incluido
   enable/disable), AudioEngine (defaults/overrides), compatibilidad, runtime de
   escenas y validación de escenas.
@@ -211,5 +211,5 @@ los mensajes pendientes del worker se ignoran. `setOnsetSource("audio")` restaur
 reactividad del audio. El audio sigue conectado al `recordDest` y se puede grabar.
 - Las 75 escenas (45 antiguas + 30 nuevas) se cargaron en el navegador sin errores;
   `tools/check-reactivity.js` reporta **75/75 reactivas** (silencio vs. 110/1760 Hz);
-  `npm test` incluye 43 tests, incluido el test de regresión del backtest.
+  `npm test` incluye 48 tests, incluido el test de regresión del backtest.
 - La grabación produjo un WebM VP9+Opus con pistas de audio y vídeo.
