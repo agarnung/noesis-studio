@@ -3,6 +3,9 @@ node_modules/
 .venv/
 video-edit/.venv/
 
+# generated benchmark report (derived from results.json)
+docs/SCENE-BENCHMARK.md
+
 # generated benchmark table (derived from results.json)
 docs/scene-benchmark/results.csv
 

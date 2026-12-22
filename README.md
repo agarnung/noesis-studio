@@ -84,13 +84,11 @@ escenas universal, manteniendo compatibilidad con todas las canciones antiguas:
 - **Regenerar previews animadas:** `npm run previews` (requiere `ffmpeg`).
 - **Comprobar reactividad:** `node tools/check-reactivity.js` (reporta escenas que no responden; ahora 75/75). Si el puerto 8126 está ocupado, se pueden usar `NOESIS_REACT_PORT=8136 NOESIS_REACT_CDP_PORT=9466`.
 - **Backtest con Last Window:** `npm run backtest` (8 pistas, FFT + CQT, mediana/p95,
-  línea base JSON y test de regresión; ver `docs/ENGINE-BACKTEST.md`).
+  línea base JSON y test de regresión; genera un informe local).
 - **Benchmark de escenas en sincronía:** `npm run benchmark:scenes` (Demucs + Chrome
-  headless con audio real, correlación/latencia/jitter/fades; ver
-  `docs/SCENE-BENCHMARK.md`).
+  headless con audio real, correlación/latencia/jitter/fades; genera un informe local).
 - **Benchmark multipista:** `npm run benchmark:scenes:multi` (3 pistas, 3 presets).
-- **FPS de escenas pesadas:** `npm run fps` (headless, 1280×800; ver
-  `docs/PERFORMANCE.md`).
+- **FPS de escenas pesadas:** `npm run fps` (headless, 1280×800).
 - **GitHub Pages:** el workflow `.github/workflows/pages.yml` monta `_site/` con la
   landing, `studio.html`, `live.html` y el modo clásico. Pages debe usar
   **Source: GitHub Actions**; la URL publicada es
@@ -192,11 +190,9 @@ corte promocional (≈1:40, capturas reales del Studio y GIF) se generan con
 `noesis-promo.mp4`) no se versionan por tamaño; pueden publicarse en YouTube o en un
 Release y enlazarse desde la ficha del proyecto.
 
-La documentación técnica está en [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md),
-la auditoría de bugs/correcciones en [`docs/AUDIT.md`](./docs/AUDIT.md), la
-auditoría de interfaz en [`docs/UI-AUDIT.md`](./docs/UI-AUDIT.md), el backtest
-del motor con Last Window en [`docs/ENGINE-BACKTEST.md`](./docs/ENGINE-BACKTEST.md),
-el benchmark de escenas en [`docs/SCENE-BENCHMARK.md`](./docs/SCENE-BENCHMARK.md).
+La documentación técnica está en [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
+Los informes de backtest, benchmark y rendimiento se generan localmente con los
+comandos anteriores y no se versionan.
 
 The project is **two-fold** (modo clásico, sigue disponible):
 
