@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monta un vídeo promocional corto de Hydra Music Recorder.
+"""Monta un vídeo promocional corto de Noesis Studio.
 
 Usa capturas reales del Studio y del canvas, narración TTS y ffmpeg. El vídeo
 largo sigue en build_video.py; este script genera un corte de 60-75 s para YouTube,
@@ -41,7 +41,7 @@ HEIGHT = 1080
 
 PROMO_SLIDES = [
     dict(
-        id="p01", kicker="HYDRA MUSIC RECORDER", title="Tu música se ve",
+        id="p01", kicker="NOESIS STUDIO", title="Tu música se ve",
         mode="cover",
         body='''
         <div class="cover-copy">
@@ -55,7 +55,7 @@ PROMO_SLIDES = [
         </div>
         <figure class="cover-shot"><img src="../docs/promo/studio-hero.png" alt=""></figure>
         ''',
-        narr="Esto es Hydra Music Recorder: sube una canción y obtén visuales que siguen el bajo, los golpes y el tempo. Todo en el navegador, sin backend.",
+        narr="Esto es Noesis Studio: sube una canción y obtén visuales que siguen el bajo, los golpes y el tempo. Todo en el navegador, sin backend.",
     ),
     dict(
         id="p02", kicker="EL PROBLEMA", title="Un visualizador genérico no reacciona",
@@ -78,7 +78,7 @@ PROMO_SLIDES = [
         image="../docs/promo/studio-scenes.png", mode="split",
         body='''
         <div>
-          <div class="eyebrow">HYDRA MUSIC RECORDER</div>
+          <div class="eyebrow">NOESIS STUDIO</div>
           <h2>Todo en una página.</h2>
           <p class="lead">Motor, biblioteca de escenas y estudio comparten el mismo estado de audio.</p>
           <ul class="clean">
@@ -90,7 +90,7 @@ PROMO_SLIDES = [
         </div>
         <figure class="shot"><img src="../docs/promo/studio-scenes.png" alt=""><figcaption>La biblioteca de escenas.</figcaption></figure>
         ''',
-        narr="Hydra Music Recorder une motor, 75 escenas y estudio. Todo comparte el mismo estado de audio y la misma interpretación del sonido.",
+        narr="Noesis Studio une motor, 75 escenas y estudio. Todo comparte el mismo estado de audio y la misma interpretación del sonido.",
     ),
     dict(
         id="p04", kicker="EL MOTOR", title="CQT + wavelets + onsets",
@@ -204,13 +204,13 @@ PROMO_SLIDES = [
         image="../docs/promo/zozobra-still.png", mode="cover",
         body='''
         <div class="cover-copy">
-          <div class="eyebrow">HYDRA MUSIC RECORDER</div>
+          <div class="eyebrow">NOESIS STUDIO</div>
           <h1>Tu canción. Tus visuales.</h1>
           <p class="lead">75 escenas, 6 presets y grabación audio + vídeo en el navegador.</p>
           <div class="chips">
             <span>GPL-3.0</span><span>Sin backend</span><span>Sin registro</span><span>Hecho con Hydra</span>
           </div>
-          <p class="tiny">agarnung.github.io/hydra-music-recorder/studio.html</p>
+          <p class="tiny">agarnung.github.io/noesis-studio/studio.html</p>
         </div>
         <figure class="cover-shot"><img src="../docs/promo/zozobra-still.png" alt=""></figure>
         ''',

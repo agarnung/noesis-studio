@@ -1,5 +1,5 @@
 {
-  "name": "hydra-music-recorder",
+  "name": "noesis-studio",
   "version": "2.2.0",
   "description": "Unified audio-reactive Hydra framework: CQT + wavelets + onset detection, scene editor and synced recording.",
   "scripts": {

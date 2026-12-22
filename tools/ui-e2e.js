@@ -163,7 +163,7 @@ async function main() {
     assert.equal(value.aboutHidden, false, "about modal should open");
     const links = await evaluate("Array.from(document.querySelectorAll('.about-links a')).map((a) => a.href)");
     for (const href of [
-      "https://github.com/agarnung/hydra-music-recorder",
+      "https://github.com/agarnung/noesis-studio",
       "https://www.buymeacoffee.com/agarnung",
       "https://hydra.ojack.xyz/"
     ]) {
