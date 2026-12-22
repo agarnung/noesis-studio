@@ -10,7 +10,7 @@ SLIDES = [
           <div class="chips">
             <span>FFT</span><span>CQT</span><span>Wavelets</span><span>Onset</span><span>Chroma</span><span>Web Worker</span>
           </div>
-          <p class="tiny">Hydra Music Recorder · 2026</p>
+          <p class="tiny">Noesis Studio · 2026</p>
         </div>
         <figure class="cover-shot"><img src="../docs/screenshots/studio.png" alt=""></figure>
         ''',

@@ -1,16 +1,16 @@
-## hydra-music-recorder
+## Noesis Studio
 
 A simple framework to customize Hydra visuals and record it along with music. 
 
 
-![hydra-music-recorder](./assets/hydra-music-recorder.png)
+![Noesis Studio](./assets/noesis-studio.png)
 
 Using  [Hydra](https://hydra.ojack.xyz/) to create audio-reactive visuals and generate music videos automatically.
 
-**Demo online (GitHub Pages):** https://agarnung.github.io/hydra-music-recorder/studio.html
-· **Landing:** https://agarnung.github.io/hydra-music-recorder/
-· **Legal:** https://agarnung.github.io/hydra-music-recorder/legal.html
-· **Repo:** https://github.com/agarnung/hydra-music-recorder
+**Demo online (GitHub Pages):** https://agarnung.github.io/noesis-studio/studio.html
+· **Landing:** https://agarnung.github.io/noesis-studio/
+· **Legal:** https://agarnung.github.io/noesis-studio/legal.html
+· **Repo:** https://github.com/agarnung/noesis-studio
 
 > La demo de Pages es 100 % estática. No incluye audio: carga tu propio archivo
 > o usa el micrófono. El modo `studio.html` necesita Chrome/Chromium con WebGL2
@@ -95,7 +95,7 @@ canciones antiguas:
 - **Publicar en GitHub Pages:** el workflow `.github/workflows/pages.yml` monta
   `_site/` con la landing, `studio.html`, `live.html` y el modo clásico. Activa
   Pages con **Source: GitHub Actions** y abre
-  `https://agarnung.github.io/hydra-music-recorder/`.
+  `https://agarnung.github.io/noesis-studio/`.
 
 ### Escenas
 
