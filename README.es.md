@@ -36,8 +36,8 @@ HTTPS.
 | ![Sinestesia](docs/screenshots/studio-sinestesia.png) | ![Zozobra](docs/screenshots/studio-zozobra.png) |
 | **HUD** | **Editor** |
 | ![HUD](docs/screenshots/studio-hud.png) | ![Editor](docs/screenshots/studio-editor.png) |
-
-![Modo pantalla completa para conciertos](docs/screenshots/studio-fullscreen.png)
+| **Pantalla completa** | **Panel de audio** |
+| ![Pantalla completa](docs/screenshots/studio-fullscreen.png) | ![Panel de audio](docs/screenshots/studio-audio-compact.png) |
 
 ## Lo más destacado
 

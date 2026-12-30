@@ -35,8 +35,8 @@ required. Microphone and recording need Chrome/Chromium with WebGL2 over HTTPS.
 | ![Sinestesia](docs/screenshots/studio-sinestesia.png) | ![Zozobra](docs/screenshots/studio-zozobra.png) |
 | **HUD** | **Editor** |
 | ![HUD](docs/screenshots/studio-hud.png) | ![Editor](docs/screenshots/studio-editor.png) |
-
-![Fullscreen mode for live shows](docs/screenshots/studio-fullscreen.png)
+| **Fullscreen** | **Audio panel** |
+| ![Fullscreen](docs/screenshots/studio-fullscreen.png) | ![Audio panel](docs/screenshots/studio-audio-compact.png) |
 
 ## Highlights
 
